@@ -1,7 +1,7 @@
 {
  "meeting": "Qatar Grand Prix",
  "year": "2026",
- "aggiornato": "2026-11-27T16:45:31Z",
+ "aggiornato": "2026-11-28T19:02:36Z",
  "items": [
   {
    "n": "6",
@@ -18,6 +18,26 @@
     "type": "penalita",
     "doc": "https://www.fia.com/system/files/decision-document/2026_qatar_grand_prix_-_infringement_-_car_6_-_unsafe_act.pdf"
    }
+  },
+  {
+   "n": "5",
+   "tla": "BOR",
+   "session": "Qualifying",
+   "utc": "2026-11-28T18:35:59",
+   "when": "after",
+   "msg": "FIA STEWARDS: TURN 16 INCIDENT INVOLVING CARS 5 (BOR) AND 51 (CAM) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (21:32:40)",
+   "reason": "IMPEDING",
+   "decision": null
+  },
+  {
+   "n": "51",
+   "tla": "CAM",
+   "session": "Qualifying",
+   "utc": "2026-11-28T18:35:59",
+   "when": "after",
+   "msg": "FIA STEWARDS: TURN 16 INCIDENT INVOLVING CARS 5 (BOR) AND 51 (CAM) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (21:32:40)",
+   "reason": "IMPEDING",
+   "decision": null
   }
  ]
 }
