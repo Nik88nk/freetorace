@@ -1,7 +1,7 @@
 {
  "meeting": "Qatar Grand Prix",
  "year": "2026",
- "aggiornato": "2026-11-28T19:02:36Z",
+ "aggiornato": "2026-11-28T20:14:32Z",
  "items": [
   {
    "n": "6",
@@ -27,7 +27,15 @@
    "when": "after",
    "msg": "FIA STEWARDS: TURN 16 INCIDENT INVOLVING CARS 5 (BOR) AND 51 (CAM) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (21:32:40)",
    "reason": "IMPEDING",
-   "decision": null
+   "decision": {
+    "utc": null,
+    "session": "Qualifying",
+    "msg": "NO FURTHER ACTION FOR CAR 5 (BOR)",
+    "type": "nessuna azione",
+    "others": [
+     "CAM"
+    ]
+   }
   },
   {
    "n": "51",
@@ -37,7 +45,13 @@
    "when": "after",
    "msg": "FIA STEWARDS: TURN 16 INCIDENT INVOLVING CARS 5 (BOR) AND 51 (CAM) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (21:32:40)",
    "reason": "IMPEDING",
-   "decision": null
+   "decision": {
+    "utc": null,
+    "session": "Qualifying",
+    "msg": "FIA STEWARDS: 3-PLACE GRID DROP FOR CAR 51 (CAM) - IMPEDING",
+    "type": "penalita",
+    "doc": "https://www.fia.com/system/files/decision-document/2026_qatar_grand_prix_-_infringement_-_car_51_-_unnecessarily_impeding_of_car_5.pdf"
+   }
   }
  ]
 }
