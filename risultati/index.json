@@ -1,5 +1,14 @@
 [
  {
+  "name": "2026_Lusail_Practice_3",
+  "kind": "practice",
+  "meeting": "Qatar Grand Prix",
+  "location": "Lusail",
+  "year": "2026",
+  "session": "Practice 3",
+  "start": "2026-11-28T17:30:00"
+ },
+ {
   "name": "2026_Lusail_Practice_2",
   "kind": "practice",
   "meeting": "Qatar Grand Prix",
