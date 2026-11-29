@@ -1,5 +1,15 @@
 [
  {
+  "name": "2026_Lusail_Race",
+  "start": "2026-11-29T19:00:00",
+  "year": "2026",
+  "meeting": "Qatar Grand Prix",
+  "session": "Race",
+  "it": "Qatar Grand Prix 2026 · Gara",
+  "en": "2026 Qatar Grand Prix · Race",
+  "laps": 57
+ },
+ {
   "name": "2026_Lusail_Qualifying",
   "start": "2026-11-28T21:00:00",
   "year": "2026",
