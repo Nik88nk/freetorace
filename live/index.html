@@ -454,7 +454,7 @@ const T = {
   qHead:'Best lap · minisectors and sectors', q3Head:'gap to pole', pole:'pole', noTime:'no time', fpHead:'Best lap · pace · laps · tyre', push:'PUSH', box:'PIT', lapsU:'laps',
   ahd:'Ahead', bhd:'Behind', follow:'Follow', unfollow:'Unfollow',
   perLap:'s/lap', trIn:'closing in', trAway:'pulling away', trUp:'closing', trBack:'dropping back', onN:'over N laps', trWait:'after 3 laps seen', gapH:'Gap at the end of each lap', gapNoteR:'from the feed, lap by lap', gapNoteL:'laps seen since the app opened', tyH:'Tyres', tyNow:'now', tyNew:'new', tyUsed:'used ({n} laps old)', tyStop:'stop on lap N', tyTot:'N laps',
-  lastLap:'Last lap', paceK:'Pace 5 laps', onX:'vs NAME', toX:'to NAME', stints:'Stints', ghost:'If he stops now he rejoins', behind:'behind', aheadOf:'ahead of', by:'by',
+  lastLap:'Last lap', paceK:'Pace 5 laps', onX:'vs NAME', toX:'to NAME', nowI:'now', stints:'Stints', ghost:'If he stops now he rejoins', behind:'behind', aheadOf:'ahead of', by:'by',
   plM:'pit loss measured in this race', plD:'estimated pit loss (not measured yet)', lapAbbr:'L', noLaps:'No complete laps yet.', noGhost:'Rejoin position: shown under green flag, with the gap to the leader.',
   track:{'1':'Track clear','2':'Yellow','4':'Safety Car','5':'Red flag','6':'VSC','7':'VSC ending'}},
  it:{gapLeader:'Dal primo', gapAhead:'Da chi precede', driver:'Pilota', gap:'Distacco', gapBest:'Dal migliore', last:'Ultimo', tyre:'Gomma',
@@ -488,7 +488,7 @@ const T = {
   qHead:'Miglior tempo · minisettori e settori', q3Head:'distacco dalla pole', pole:'pole', noTime:'senza tempo', fpHead:'Miglior tempo · passo · giri · gomma', push:'GIRO', box:'BOX', lapsU:'giri',
   ahd:'Davanti', bhd:'Dietro', follow:'Segui', unfollow:'Non seguire',
   perLap:'s/giro', trIn:'ti avvicini', trAway:'si allontana', trUp:'si avvicina', trBack:'si allontana', onN:'su N giri', trWait:'dopo 3 giri visti', gapH:'Distacco a fine giro', gapNoteR:'dal feed, giro per giro', gapNoteL:'giri visti da quando l’app è aperta', tyH:'Gomme', tyNow:'ora', tyNew:'nuova', tyUsed:'usata ({n} giri)', tyStop:'sosta al giro N', tyTot:'N giri',
-  lastLap:'Ultimo giro', paceK:'Passo 5 giri', onX:'su NAME', toX:'da NAME', stints:'Stint', ghost:'Se si ferma ora rientra', behind:'dietro', aheadOf:'davanti a', by:'di',
+  lastLap:'Ultimo giro', paceK:'Passo 5 giri', onX:'su NAME', toX:'da NAME', nowI:'adesso', stints:'Stint', ghost:'Se si ferma ora rientra', behind:'dietro', aheadOf:'davanti a', by:'di',
   plM:'perdita ai box misurata in questa gara', plD:'perdita ai box stimata (non ancora misurata)', lapAbbr:'g.', noLaps:'Ancora nessun giro completo.', noGhost:'Posizione di rientro: si mostra con bandiera verde, col distacco dal primo.',
   track:{'1':'Pista libera','2':'Gialla','4':'Safety Car','5':'Bandiera rossa','6':'VSC','7':'Fine VSC'}}};
 const store = {get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -506,7 +506,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261130-212447';
+const BUILD = '20261130-213746';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1210,7 +1210,9 @@ function feedDot(){
 setInterval(feedDot, 1000);
 const fmtLap = s => Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0');
 const fmtLap3 = s => Math.floor(s/60)+':'+(s%60).toFixed(3).padStart(6,'0');
-const tyreHtml = (d, age=true) => d.tyre && TYRE[d.tyre] ? `<i class="ti" style="border-color:${TYRE[d.tyre][0]};color:${TYRE[d.tyre][0]}">${TYRE[d.tyre][1]}</i>${age && d.age!=null ? `<span class="age">${d.age}</span>` : ''}` : '';
+// 30.11 sera (Nikita, «approvo»): i giri sulla gomma in classifica sono gli stessi dell'etichetta e della scheda (tyreNow)
+const tyreHtml = (d, age=true) => { if(!(d.tyre && TYRE[d.tyre])) return ''; const a = age ? (d.stints ? tyreNow(d) : d.age) : null;
+  return `<i class="ti" style="border-color:${TYRE[d.tyre][0]};color:${TYRE[d.tyre][0]}">${TYRE[d.tyre][1]}</i>${a!=null ? `<span class="age">${a}</span>` : ''}`; };
 // passo degli ultimi 5 giri puliti: i 4 piu' veloci fra i primi 10
 function paceHtml(ds){
   const top = ds.filter(d => !d.out && d.pos<=10).map(d => [d, pace5(d.n)]).filter(x => x[1]!=null).sort((a,b)=>a[1]-b[1]).slice(0,4);
@@ -1284,6 +1286,9 @@ function gapHist(d, o, ahd){
   const out = {}; if(!o) return out;
   const [a, b] = ahd ? [d, o] : [o, d];   // intervallo di a verso b, dai giri di a
   for(const r of Object.values(LAPS.rec[a.n]||{})) if(r.ah===b.n && r.iv!=null) out[r.lap] = r.iv;
+  // 30.11 sera (Nikita, «approvo»): solo i giri consecutivi fino all'ultimo; se la coppia cambia la storia riparte da capo
+  const ls = Object.keys(out).map(Number).sort((x, y) => y - x);
+  for(let i = 1; i < ls.length; i++) if(ls[i] !== ls[i-1] - 1){ for(const l of ls.slice(i)) delete out[l]; break; }
   out._n = a.n; return out;
 }
 // variazione media per giro sugli ultimi k giri consecutivi, k fino a 5 e almeno 3 (in diretta l'app vede solo i giri da
@@ -1301,7 +1306,7 @@ function trendHtml(d, h, ahd){
 }
 // giri sulla gomma: dai treni (trains), cioe' dal giro della sosta, non dal TotalLaps del feed che al traguardo resta
 // indietro di uno (Lusail 2026, ANT g.30: HARD TotalLaps 18, giri fatti 30 - 11 = 19)
-const tyreNow = d => { const tr = trains(d); return tr.length ? tr[tr.length-1].laps : d.age; };
+function tyreNow(d){ const tr = trains(d); return tr.length ? tr[tr.length-1].laps : d.age; }
 // distacco da chi precede, per l'etichetta: in gara l'intervallo del feed, altrimenti la differenza fra i migliori tempi
 function aheadGap(d, ds, race){
   const ahead = ds.find(x => x.pos===d.pos-1 && !x.out); if(!ahead) return null;
@@ -1316,7 +1321,7 @@ function tipRender(ds, race){
   const el = $('#mapTip'), d = tipN && isLive() && !sheetN && ds.find(x => x.n===tipN);
   if(!d){ tipN = null; el.classList.remove('on'); el._h = ''; return; }
   const g = d.pos===1 ? null : aheadGap(d, ds, race);
-  const h = `<b>P${d.pos<99?d.pos:''} ${esc(d.tla)}</b> <span class="g tn">${d.pos===1 ? 'Leader' : g ? esc(g.v) : '—'}</span>${g ? `<small>${esc(t('toX').replace('NAME', g.o.tla))}</small>` : '<small>&nbsp;</small>'}${d.tyre && TYRE[d.tyre] ? `${tyreHtml({tyre:d.tyre}, false)} <span class="g tn">${tyreNow(d) ?? ''}</span>` : ''}`;
+  const h = `<b>P${d.pos<99?d.pos:''} ${esc(d.tla)}</b> <span class="g tn">${d.pos===1 ? 'Leader' : g ? esc(g.v) : '—'}</span>${g ? `<small>${esc(t('toX').replace('NAME', g.o.tla))}${race ? ' · ' + t('nowI') : ''}</small>` : '<small>&nbsp;</small>'}${d.tyre && TYRE[d.tyre] ? `${tyreHtml({tyre:d.tyre}, false)} <span class="g tn">${tyreNow(d) ?? ''}</span>` : ''}`;
   if(el._h !== h){ el.innerHTML = h; el._h = h; }
   el.style.borderLeftColor = d.color; el.classList.add('on');
 }
@@ -1327,7 +1332,7 @@ function sheetRender(ds, race){
   if(!d){ box.classList.remove('on'); sheetN = null; return; }
   box.classList.add('on');
   const ahead = ds.find(x => x.pos===d.pos-1 && !x.out), pd = pace5(d.n), pa = ahead ? pace5(ahead.n) : null;
-  const sub = [esc((d.team||'').replace(/ F1 Team$/,''))]; if(race && ahead && d.int) sub.push(esc(d.int) + ' ' + esc(t('toX').replace('NAME', ahead.tla)));
+  const sub = [esc((d.team||'').replace(/ F1 Team$/,''))]; if(race && ahead && d.int) sub.push('<span style="white-space:nowrap">' + esc(d.int) + ' ' + esc(t('toX').replace('NAME', ahead.tla)) + ' · ' + t('nowI') + '</span>');   // 30.11 sera: intervallo istantaneo, la tabella e' a fine giro
   const kpi = (h, v, s='') => `<div class="kpi"><small>${h}</small><b class="tn">${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
   let h = `<div class="grab"></div><div class="sh1"><span class="pp">P${d.pos<99?d.pos:''}</span><span style="width:5px;height:38px;background:${d.color};border-radius:2px"></span><div style="flex:1;min-width:0"><b>${esc(d.tla)}</b><small>${sub.join(' · ')}</small></div><span class="ty">${tyreHtml({tyre:d.tyre, age:tyreNow(d)})}</span><button class="fol${folN===d.n?' on':''}" data-fol="1">${folN===d.n ? t('unfollow') : t('follow')}</button><button class="x" data-close="1" aria-label="×">×</button></div>`;
   const dp = pd!=null && pa!=null ? pd - pa : null;
@@ -1343,7 +1348,9 @@ function sheetRender(ds, race){
     const ha = gapHist(d, ahead, true), hb = gapHist(d, behind, false);
     const tk = (lb, o, hh, ahd) => `<div class="kpi"><small>${lb}</small><b class="tn">${gapK(o, ahd)}</b>${o ? trendHtml(d, hh, ahd) : ''}</div>`;
     h += `<div class="kpis k2 tw">${tk(t('ahd'), ahead, ha, true)}${tk(t('bhd'), behind, hb, false)}</div>`;
-    const ls = [...new Set([...Object.keys(ha), ...Object.keys(hb)].filter(k => k!=='_n').map(Number))].sort((a,b)=>a-b).slice(-6);
+    // colonne: giri consecutivi fino all'ultimo con un valore, al massimo 6, senza colonne vuote in testa
+    const ks = [...Object.keys(ha), ...Object.keys(hb)].filter(k => k!=='_n').map(Number), ls = [];
+    if(ks.length){ const L = Math.max(...ks); for(let l = Math.max(L - 5, Math.min(...ks)); l <= L; l++) if(ls.length || l in ha || l in hb) ls.push(l); }
     if(ls.length){
       const pad = '<span class="nc"></span>'.repeat(6 - ls.length), v = (hh, l) => hh[l]!=null ? `<span>${hh[l].toFixed(3)}</span>` : '<span class="nc">–</span>';
       const row = (o, hh) => o ? `<div class="r"><span style="color:${o.color}">${esc(o.tla)}</span>${pad}${ls.map(l => v(hh, l)).join('')}</div>` : '';
