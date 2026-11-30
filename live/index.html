@@ -338,17 +338,29 @@ header .ev small.stale{color:#ff6b6b;text-transform:none;letter-spacing:0;font-w
 .exp .er b{color:var(--text)}.exp .lbl{padding:5px 12px 3px;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#ff6b6b;font-weight:900;border-top:1px solid var(--line2)}
 .uffT{font-size:11px;color:var(--dim2);text-align:center;padding:10px 12px 16px}
 /* scheda pilota */
-#drv{position:fixed;inset:0;z-index:40;display:none}#drv.on{display:block}
+#drv{position:fixed;inset:0;z-index:46;display:none}#drv.on{display:block}
 #drv .shade{position:absolute;inset:0;background:#000a}
 #drv .sheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:85vh;overflow:auto;background:var(--panel);border-top:3px solid var(--accent);border-radius:16px 16px 0 0;padding:6px 14px calc(env(safe-area-inset-bottom) + 14px);box-shadow:0 -10px 30px #000}
 #drv .grab{width:40px;height:4px;border-radius:2px;background:#3a4250;margin:2px auto 8px}
 #drv .sh1{display:flex;align-items:center;gap:10px}#drv .sh1 .pp{font-size:30px;font-weight:900;line-height:1}#drv .sh1 b{font-size:22px;font-weight:900}#drv .sh1 small{display:block;color:var(--dim);font-size:12px}
+#drv .fol{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;font:inherit;font-size:13px;font-weight:700;padding:6px 10px;cursor:pointer;white-space:nowrap}#drv .fol.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#drv .kpis.k2{margin-top:-4px}#drv .kpi b small{display:inline;font-size:11px;font-weight:700;margin-right:4px}
 #drv .x{background:none;border:none;color:var(--dim);font:inherit;font-size:22px;padding:0 4px;cursor:pointer}
 #drv .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
 #drv .kpi{background:var(--panel2);border-radius:8px;padding:6px 8px}#drv .kpi small{display:block;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.7px}#drv .kpi b{font-size:16px}
 #drv .cmp{font-size:12px}#drv .cmp .r{display:grid;grid-template-columns:38px repeat(5,1fr);gap:4px;text-align:right;padding:3px 0;border-bottom:1px solid var(--line2)}
 #drv .cmp .r span:first-child{text-align:left;font-weight:900}#drv .cmp .r.h{color:var(--dim);font-size:10px}#drv .cmp .r .nc{color:var(--dim2)}
 #drv .stl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;margin-top:8px;color:var(--dim)}
+#drv .tr{display:block;font-size:12px;font-weight:700;margin-top:2px}#drv .tr.cl{color:var(--green)}#drv .tr.op{color:#ff8a3d}#drv .tr.na{color:var(--dim2);font-weight:400}
+#drv .sec{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);font-weight:700;margin:12px 0 4px;display:flex;justify-content:space-between;gap:8px}#drv .sec i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;text-align:right}
+#drv .gt{font-size:12px}#drv .gt .r{display:grid;grid-template-columns:38px repeat(6,1fr);gap:2px;text-align:right;padding:3px 0;border-bottom:1px solid var(--line2)}#drv .gt .r span:first-child{text-align:left;font-weight:900}#drv .gt .r.h{color:var(--dim);font-size:10px}#drv .gt .nc{color:var(--dim2)}
+#drv .gst{display:flex;flex-direction:column;gap:6px}#drv .gsr{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;font-size:13px}#drv .gsr .ti{margin:0}
+#drv .gsr .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}#drv .gsr .bar i{position:absolute;top:0;bottom:0;border-radius:4px}#drv .gsr small{color:var(--dim)}
+#drv .kpis.tw{grid-template-columns:1fr 1fr}#drv .sops{font-size:12px;color:var(--dim);margin-top:10px}#drv .sops b{color:var(--text)}
+#mapTip{display:none;position:absolute;z-index:3;transform:translate(-50%,-100%);background:#0f1218f2;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:4px 8px;font-size:12px;white-space:nowrap;box-shadow:0 4px 14px #000a;cursor:pointer;line-height:1.3}
+#mapTip.on{display:block}#mapTip b{font-size:14px;font-weight:900}#mapTip .g{font-weight:700}#mapTip small{color:var(--dim);display:block;font-size:10px}#mapTip .ti{width:18px;height:18px;font-size:9px;vertical-align:-4px}
+#mapTip:after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--line)}
+#mapTip.dn{transform:translate(-50%,0)}#mapTip.dn:after{bottom:auto;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--line)}
 #drv .ghost{margin-top:10px;background:#101c2e;border:1px solid #1e3a66;border-radius:8px;padding:8px 10px;font-size:13px}#drv .ghost b{color:var(--blue)}
 #drv .none{color:var(--dim2);font-size:12px;margin-top:6px}
 </style>
@@ -387,7 +399,7 @@ header .ev small.stale{color:#ff6b6b;text-transform:none;letter-spacing:0;font-w
     <div class="uffT" id="uffT" data-t="uff" style="display:none"></div>
   </div>
   <div class="pane" id="p-strat"><div id="strat"></div><div class="uffT" data-t="uff"></div></div>
-  <div id="mapHold" style="display:none"><div id="mapBox"><canvas id="map"></canvas><button id="v3d">3D</button><button id="mapX" aria-label="×">×</button><div class="note" id="mapNote"></div></div></div>
+  <div id="mapHold" style="display:none"><div id="mapBox"><canvas id="map"></canvas><div id="mapTip"></div><button id="v3d">3D</button><button id="mapX" aria-label="×">×</button><div class="note" id="mapNote"></div></div></div>
   <div class="pane" id="p-rc"><div id="rc"></div></div>
   <div class="pane" id="p-set">
     <div class="set"><h4 data-t="delayH"></h4><div class="delay"><button data-d="-10">−10</button><button data-d="-1">−1</button><b id="delayV" class="tn">0 s</b><button data-d="1">+1</button><button data-d="10">+10</button></div>
@@ -440,7 +452,9 @@ const T = {
   hdSec:'Sectors', hdLast:'Last lap', hdStops:'Stops', air:'air', trk:'track', dry:'dry', wet:'wet', rain:'rain', stale:'data stopped N s ago · reconnecting…',
   uff:'Free to Race · unofficial, not associated with the Formula 1 companies', cut:'elimination zone', koIn:'Knocked out in', koBoth:'Knocked out in Q1 and Q2', outIn:'Out in', open:'▾ open', close:'▴ close',
   qHead:'Best lap · minisectors and sectors', q3Head:'gap to pole', pole:'pole', noTime:'no time', fpHead:'Best lap · pace · laps · tyre', push:'PUSH', box:'PIT', lapsU:'laps',
-  lastLap:'Last lap', paceK:'Pace 5 laps', onX:'vs NAME', toX:'to NAME', stints:'Stints', ghost:'If he stops now he rejoins', behind:'behind', aheadOf:'ahead of', by:'by',
+  ahd:'Ahead', bhd:'Behind', follow:'Follow', unfollow:'Unfollow',
+  perLap:'s/lap', trIn:'closing in', trAway:'pulling away', trUp:'closing', trBack:'dropping back', onN:'over N laps', trWait:'after 3 laps seen', gapH:'Gap at the end of each lap', gapNoteR:'from the feed, lap by lap', gapNoteL:'laps seen since the app opened', tyH:'Tyres', tyNow:'now', tyNew:'new', tyUsed:'used ({n} laps old)', tyStop:'stop on lap N', tyTot:'N laps',
+  lastLap:'Last lap', paceK:'Pace 5 laps', onX:'vs NAME', toX:'to NAME', nowI:'now', stints:'Stints', ghost:'If he stops now he rejoins', behind:'behind', aheadOf:'ahead of', by:'by',
   plM:'pit loss measured in this race', plD:'estimated pit loss (not measured yet)', lapAbbr:'L', noLaps:'No complete laps yet.', noGhost:'Rejoin position: shown under green flag, with the gap to the leader.',
   track:{'1':'Track clear','2':'Yellow','4':'Safety Car','5':'Red flag','6':'VSC','7':'VSC ending'}},
  it:{gapLeader:'Dal primo', gapAhead:'Da chi precede', driver:'Pilota', gap:'Distacco', gapBest:'Dal migliore', last:'Ultimo', tyre:'Gomma',
@@ -472,7 +486,9 @@ const T = {
   hdSec:'Settori', hdLast:'Ult. giro', hdStops:'Soste', air:'aria', trk:'asfalto', dry:'asciutta', wet:'bagnata', rain:'pioggia', stale:'dati fermi da N s · ricollego…',
   uff:'Free to Race · non ufficiale, non associato alle società di Formula 1', cut:'zona eliminazione', koIn:'Eliminati in', koBoth:'Eliminati in Q1 e Q2', outIn:'Fuori in', open:'▾ apri', close:'▴ chiudi',
   qHead:'Miglior tempo · minisettori e settori', q3Head:'distacco dalla pole', pole:'pole', noTime:'senza tempo', fpHead:'Miglior tempo · passo · giri · gomma', push:'GIRO', box:'BOX', lapsU:'giri',
-  lastLap:'Ultimo giro', paceK:'Passo 5 giri', onX:'su NAME', toX:'da NAME', stints:'Stint', ghost:'Se si ferma ora rientra', behind:'dietro', aheadOf:'davanti a', by:'di',
+  ahd:'Davanti', bhd:'Dietro', follow:'Segui', unfollow:'Non seguire',
+  perLap:'s/giro', trIn:'ti avvicini', trAway:'si allontana', trUp:'si avvicina', trBack:'si allontana', onN:'su N giri', trWait:'dopo 3 giri visti', gapH:'Distacco a fine giro', gapNoteR:'dal feed, giro per giro', gapNoteL:'giri visti da quando l’app è aperta', tyH:'Gomme', tyNow:'ora', tyNew:'nuova', tyUsed:'usata ({n} giri)', tyStop:'sosta al giro N', tyTot:'N giri',
+  lastLap:'Ultimo giro', paceK:'Passo 5 giri', onX:'su NAME', toX:'da NAME', nowI:'adesso', stints:'Stint', ghost:'Se si ferma ora rientra', behind:'dietro', aheadOf:'davanti a', by:'di',
   plM:'perdita ai box misurata in questa gara', plD:'perdita ai box stimata (non ancora misurata)', lapAbbr:'g.', noLaps:'Ancora nessun giro completo.', noGhost:'Posizione di rientro: si mostra con bandiera verde, col distacco dal primo.',
   track:{'1':'Pista libera','2':'Gialla','4':'Safety Car','5':'Bandiera rossa','6':'VSC','7':'Fine VSC'}}};
 const store = {get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -490,7 +506,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261122-121315';
+const BUILD = '20261130-231129';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -552,7 +568,7 @@ function apply(topic, data, when){
   // in diretta il feed passa a una sessione nuova (31.10, FP3 Messico: l'app aperta da FP2 sommava i tempi di FP2 a quelli
   // di FP3): via tutto e ci si ricollega per avere lo stato completo, come fa il programma (f1cruscotto.py, resub)
   if(topic==='SessionInfo' && !DEMO){ const k0 = (ST.SessionInfo||{}).Key, k1 = (data||{}).Key;
-    if(k0!=null && k1!=null && k0!==k1){ resetState(); sheetN = selNum = null; prevFlag = undefined; viaReset();
+    if(k0!=null && k1!=null && k0!==k1){ resetState(); sheetN = selNum = folN = null; prevFlag = undefined; viaReset();
       if(ws && ws.readyState===1){ retry = 0; try{ ws.close(); }catch(e){} } } }
   if(topic==='Position'){                       // posizioni vere (sessioni OpenF1): storico per auto, per interpolare
     for(const snap of asList(data && data.Position)){ const ts = Date.parse(snap && snap.Timestamp)/1000 || when;
@@ -599,7 +615,13 @@ function lapsUpd(upd, when){
     if(prev==null || lap>prev){
       const first = prev==null && lap>1;
       const sts = asList((((ST.TimingAppData||{}).Lines||{})[n]||{}).Stints), cs = sts[sts.length-1];
-      (LAPS.rec[n] || (LAPS.rec[n] = {}))[lap] = {lap, c:cs ? String(cs.Compound||'').toUpperCase() : '', t:secs((line.LastLapTime||{}).Value), pin:!first && fl.in && !fl.out, pout:!first && fl.out, bad:fl.bad, partial:first};
+      const rc = (LAPS.rec[n] || (LAPS.rec[n] = {}))[lap] = {lap, c:cs ? String(cs.Compound||'').toUpperCase() : '', t:secs((line.LastLapTime||{}).Value), pin:!first && fl.in && !fl.out, pout:!first && fl.out, bad:fl.bad, partial:first};
+      // 30.11 (andamento dei distacchi): intervallo al traguardo e chi stava davanti. E' quello gia' nello stato quando
+      // NumberOfLaps cresce: il feed lo manda 0,1-0,3 s prima. Quello che arriva ~2,5 s dopo e' gia' del primo
+      // minisettore del giro nuovo (Lusail 2026, giri 25-30: le differenze fra i valori «prima» tornano al millesimo
+      // con le differenze dei tempi sul giro, ANT-RUS e PIA-ANT). Non al primo giro visto (aperta a giro in corso).
+      const iv = String((line.IntervalToPositionAhead||{}).Value||''), p = parseInt(line.Position);
+      if(prev!=null && !isNaN(p) && p > 1 && !/L/i.test(iv)){ rc.iv = secs(iv); rc.ah = Object.keys(full).find(m => parseInt((full[m]||{}).Position)===p-1) || null; }
       LAPS.last[n] = lap; LAPS.fl[n] = newFl(); if(prev!=null) LAPS.at[n] = when;
     } else if('LastLapTime' in u){ const r = (LAPS.rec[n]||{})[lap]; if(r && r.t==null) r.t = secs((line.LastLapTime||{}).Value); }
   }
@@ -1064,6 +1086,7 @@ function render(){
   safe('righe', () => { $('#rows').innerHTML = kind==='race' ? raceRows(ds) : kind==='quali' ? (part>=3 ? q3Html(ds) : qualiHtml(ds, part)) : kind==='fp' ? fpHtml(ds) : ''; });
   $('#uffT').style.display = live ? '' : 'none';
   safe('scheda', () => sheetRender(ds, race));
+  safe('segui', folKeep);
   safe('mappa', placeMap);
   $('#idle').innerHTML = live ? '' : idleHtml();
   $('#ris').style.display = live || DEMO ? 'none' : '';
@@ -1142,12 +1165,29 @@ function preStart(){
   return t0!=null && t0 - n < 3*3600e3 && n - t0 < 3*3600e3;
 }
 // classifica della diretta: un tocco apre la scheda del pilota (e lo evidenzia sulla mappa)
-let sheetN = null, koOpen = false;
+// 27.11 (Nikita: «la app non e' per niente interattiva»): la scheda si apre anche toccando l'auto sulla mappa; «Segui»
+// tiene l'auto evidenziata sulla mappa e la sua riga in vista nella classifica anche a scheda chiusa, finche' non si
+// tocca «Non seguire». Chiusura con la × o toccando fuori dalla scheda.
+let sheetN = null, koOpen = false, folN = null, folPos = null, usrScroll = 0;
+function sheetOpen(n){ selNum = sheetN = n; render(); }
+function sheetClose(){ sheetN = null; selNum = folN; folPos = null; render(); folKeep(); }
 $('#rows').addEventListener('click', e => {
   if(e.target.closest('[data-kox]')){ koOpen = !koOpen; render(); return; }
-  const r = e.target.closest('[data-n]'); if(!r) return; selNum = sheetN = r.dataset.n; render();
+  const r = e.target.closest('[data-n]'); if(!r) return; sheetOpen(r.dataset.n);
 });
-$('#drv').addEventListener('click', e => { if(e.target.closest('[data-close]')){ sheetN = selNum = null; render(); } });
+$('#drv').addEventListener('click', e => {
+  if(e.target.closest('[data-fol]')){ folN = folN===sheetN ? null : sheetN; sheetClose(); return; }
+  if(e.target.closest('[data-close]')) sheetClose(); });
+// riga dell'auto seguita in vista: si sposta la classifica solo se la riga e' fuori, a scheda chiusa, nella pagina dei
+// tempi, e non nei 4 s dopo che chi guarda ha fatto scorrere la pagina lui
+['touchstart', 'wheel', 'keydown'].forEach(k => $('main').addEventListener(k, () => usrScroll = performance.now(), {passive:true}));
+function folKeep(){
+  if(!folN || sheetN || tab!=='times' || performance.now() - usrScroll < 4000) return;
+  const r = $('#rows').querySelector(`[data-n="${CSS.escape(folN)}"]`); if(!r) return;
+  const m = $('main'), a = m.getBoundingClientRect(), b = r.getBoundingClientRect();
+  if(b.height && b.top >= a.top && b.bottom <= a.bottom) return;
+  m.scrollTop += (b.top + b.height/2) - (a.top + a.height/2);
+}
 
 // ---------------- in sessione: pallino del feed, passo, gara, qualifica, libere, scheda pilota ----------------
 // Pallino verde: i dati arrivano. Rosso con avviso solo se il collegamento si perde: socket chiuso, o nessun messaggio
@@ -1170,7 +1210,10 @@ function feedDot(){
 setInterval(feedDot, 1000);
 const fmtLap = s => Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0');
 const fmtLap3 = s => Math.floor(s/60)+':'+(s%60).toFixed(3).padStart(6,'0');
-const tyreHtml = (d, age=true) => d.tyre && TYRE[d.tyre] ? `<i class="ti" style="border-color:${TYRE[d.tyre][0]};color:${TYRE[d.tyre][0]}">${TYRE[d.tyre][1]}</i>${age && d.age!=null ? `<span class="age">${d.age}</span>` : ''}` : '';
+// 30.11 sera (Nikita, «approvo»): nella classifica di gara (now=true) i giri dalla sosta, come etichetta e scheda (tyreNow);
+// in qualifica e libere l'eta' della gomma del feed, come prima
+const tyreHtml = (d, age=true, now=false) => { if(!(d.tyre && TYRE[d.tyre])) return ''; const a = age ? (now && d.stints ? tyreNow(d) : d.age) : null;
+  return `<i class="ti" style="border-color:${TYRE[d.tyre][0]};color:${TYRE[d.tyre][0]}">${TYRE[d.tyre][1]}</i>${a!=null ? `<span class="age">${a}</span>` : ''}`; };
 // passo degli ultimi 5 giri puliti: i 4 piu' veloci fra i primi 10
 function paceHtml(ds){
   const top = ds.filter(d => !d.out && d.pos<=10).map(d => [d, pace5(d.n)]).filter(x => x[1]!=null).sort((a,b)=>a[1]-b[1]).slice(0,4);
@@ -1194,7 +1237,7 @@ function raceRows(ds){
       : `<span class="g tn">${esc(d.gap)}<small>${d.int ? '↑ '+esc(d.int) : '&nbsp;'}</small></span>`;
     const sec = d.out ? `<span class="sx"><span class="tg">${t('retired')}</span></span>` : d.inPit ? `<span class="sx"><span class="tg box">${t('box')}</span></span>`
       : `<span class="sx">${[0,1,2].map(i => sx[i] && !secOld(d.n, sx[i].at) ? `<span class="c${sx[i].c}">${esc(sx[i].v)}</span>` : '<span class="ce">–</span>').join('')}</span>`;
-    return `<div class="r1 ${selNum===d.n?'sel':''}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span>${gap}${sec}<span class="l tn ${d.lastOb?'ob':d.lastPb?'pb':''}">${esc(d.last)}</span><span class="ty tn">${tyreHtml(d)}</span><span class="so tn">${d.pits}</span></div>`;
+    return `<div class="r1 ${selNum===d.n?'sel':''}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span>${gap}${sec}<span class="l tn ${d.lastOb?'ob':d.lastPb?'pb':''}">${esc(d.last)}</span><span class="ty tn">${tyreHtml(d, true, true)}</span><span class="so tn">${d.pits}</span></div>`;
   }).join('');
 }
 // minisettori del giro in corso, con sotto il tempo di ogni settore: quello del giro prima resta grigio finche' non arriva il nuovo
@@ -1238,16 +1281,85 @@ function fpHtml(ds){
     return `<div class="qw fp${selNum===d.n?' sel':''}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span style="height:16px;border-radius:2px;background:${d.color}"></span><span class="t">${esc(d.tla)}${qTag(d)}</span>
       <span class="bt tn">${esc(d.best) || '—'}${x!=null && p1!=null && x>p1 ? `<small>+${(x-p1).toFixed(3)}</small>` : ''}</span><span class="gp tn">${pc!=null ? fmtLap(pc) : ''}</span><span class="lp tn">${d.laps ?? ''}</span><span class="ty">${tyreHtml(d)}</span>${msHtml(d)}</div>`; }).join('');
 }
+// 30.11 (Nikita, «procedi»): andamento dei distacchi. Storia degli intervalli al traguardo (lapsUpd: iv e ah, chi stava
+// davanti), solo i giri in cui la coppia era la stessa di adesso; per chi sta dietro, i suoi giri verso questa auto
+function gapHist(d, o, ahd){
+  const out = {}; if(!o) return out;
+  const [a, b] = ahd ? [d, o] : [o, d];   // intervallo di a verso b, dai giri di a
+  for(const r of Object.values(LAPS.rec[a.n]||{})) if(r.ah===b.n && r.iv!=null) out[r.lap] = r.iv;
+  // 30.11 sera (Nikita, «approvo»): solo i giri consecutivi fino all'ultimo; se la coppia cambia la storia riparte da capo
+  const ls = Object.keys(out).map(Number).sort((x, y) => y - x);
+  for(let i = 1; i < ls.length; i++) if(ls[i] !== ls[i-1] - 1){ for(const l of ls.slice(i)) delete out[l]; break; }
+  out._n = a.n; return out;
+}
+// variazione media per giro sugli ultimi k giri consecutivi, k fino a 5 e almeno 3 (in diretta l'app vede solo i giri da
+// quando e' aperta: con meno di 3 il dato manca); l'ultimo valore deve essere del giro in corso o di quello prima
+function gapTrend(d, h){
+  const ls = Object.keys(h).filter(k => k!=='_n').map(Number); if(!ls.length) return null;
+  const last = Math.max(...ls); if(last < (LAPS.last[h._n]||0) - 1) return null;
+  let k = 0; while(k < 5 && (last-k-1) in h) k++;
+  return k < 3 ? null : {r:(h[last]-h[last-k])/k, k};
+}
+function trendHtml(d, h, ahd){
+  const g = gapTrend(d, h); if(!g) return `<span class="tr na">— · ${t('trWait')}</span>`;
+  const cl = g.r < 0, w = ahd ? (cl ? t('trIn') : t('trAway')) : (cl ? t('trUp') : t('trBack'));
+  return `<span class="tr ${cl?'cl':'op'}">${cl?'▼':'▲'} ${Math.abs(g.r).toFixed(2)} ${t('perLap')} · ${w}</span><span class="tr na">${t('onN').replace('N', g.k)}</span>`;
+}
+// giri sulla gomma: dai treni (trains), cioe' dal giro della sosta, non dal TotalLaps del feed che al traguardo resta
+// indietro di uno (Lusail 2026, ANT g.30: HARD TotalLaps 18, giri fatti 30 - 11 = 19)
+function tyreNow(d){ const tr = trains(d); return tr.length ? tr[tr.length-1].laps : d.age; }
+// 30.11 notte (Nikita, approvato): in gara i giri dalla sosta; in qualifica e libere l'eta' della gomma del feed, come la classifica
+const tyreLaps = (d, race) => race ? tyreNow(d) : d.age;
+// distacco da chi precede, per l'etichetta: in gara l'intervallo del feed, altrimenti la differenza fra i migliori tempi
+function aheadGap(d, ds, race){
+  const ahead = ds.find(x => x.pos===d.pos-1 && !x.out); if(!ahead) return null;
+  if(race){ const i = String(d.int||'').trim(); return i && !d.out ? {v:/^\+/.test(i) || /L/i.test(i) ? i : '+'+i, o:ahead} : null; }
+  const part = +((ST.TimingData||{}).SessionPart) || 1, bt = x => secs((ST.SessionInfo||{}).Type==='Qualifying' ? partBest(x, part) : x.best);
+  const a = bt(d), b = bt(ahead); return a!=null && b!=null ? {v:'+' + Math.abs(a - b).toFixed(3), o:ahead} : null;
+}
+// 30.11: etichetta al primo tocco sul pallino (posizione, sigla, distacco da chi precede, gomma e giri); secondo tocco o
+// tocco sull'etichetta = scheda; tocco altrove = via l'etichetta. Il contenuto si rifa' a ogni render, la posizione in drawMap
+let tipN = null;
+function tipRender(ds, race){
+  const el = $('#mapTip'), d = tipN && isLive() && !sheetN && ds.find(x => x.n===tipN);
+  if(!d){ tipN = null; el.classList.remove('on'); el._h = ''; return; }
+  const g = d.pos===1 ? null : aheadGap(d, ds, race);
+  const h = `<b>P${d.pos<99?d.pos:''} ${esc(d.tla)}</b> <span class="g tn">${d.pos===1 ? 'Leader' : g ? esc(g.v) : '—'}</span>${g ? `<small>${esc(t('toX').replace('NAME', g.o.tla))}${race ? ' · ' + t('nowI') : ''}</small>` : '<small>&nbsp;</small>'}${d.tyre && TYRE[d.tyre] ? `${tyreHtml({tyre:d.tyre}, false)} <span class="g tn">${tyreLaps(d, race) ?? ''}</span>` : ''}`;
+  if(el._h !== h){ el.innerHTML = h; el._h = h; }
+  el.style.borderLeftColor = d.color; el.classList.add('on');
+}
 // scheda pilota: ultimo giro, passo su chi precede, ultimi 5 giri a confronto, stint, rientro se si fermasse ora (solo gara)
 function sheetRender(ds, race){
+  safe('etichetta', () => tipRender(ds, race));
   const box = $('#drv'), d = sheetN && isLive() && ds.find(x => x.n===sheetN);
   if(!d){ box.classList.remove('on'); sheetN = null; return; }
   box.classList.add('on');
   const ahead = ds.find(x => x.pos===d.pos-1 && !x.out), pd = pace5(d.n), pa = ahead ? pace5(ahead.n) : null;
-  const sub = [esc((d.team||'').replace(/ F1 Team$/,''))]; if(race && ahead && d.int) sub.push(esc(d.int) + ' ' + esc(t('toX').replace('NAME', ahead.tla)));
+  const sub = [esc((d.team||'').replace(/ F1 Team$/,''))]; if(race && ahead && d.int) sub.push('<span style="white-space:nowrap">' + esc(d.int) + ' ' + esc(t('toX').replace('NAME', ahead.tla)) + ' · ' + t('nowI') + '</span>');   // 30.11 sera: intervallo istantaneo, la tabella e' a fine giro
   const kpi = (h, v, s='') => `<div class="kpi"><small>${h}</small><b class="tn">${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
-  let h = `<div class="grab"></div><div class="sh1"><span class="pp">P${d.pos<99?d.pos:''}</span><span style="width:5px;height:38px;background:${d.color};border-radius:2px"></span><div style="flex:1;min-width:0"><b>${esc(d.tla)}</b><small>${sub.join(' · ')}</small></div><span class="ty">${tyreHtml(d)}</span><button class="x" data-close="1" aria-label="×">×</button></div>`;
+  let h = `<div class="grab"></div><div class="sh1"><span class="pp">P${d.pos<99?d.pos:''}</span><span style="width:5px;height:38px;background:${d.color};border-radius:2px"></span><div style="flex:1;min-width:0"><b>${esc(d.tla)}</b><small>${sub.join(' · ')}</small></div><span class="ty">${tyreHtml({tyre:d.tyre, age:tyreLaps(d, race)})}</span><button class="fol${folN===d.n?' on':''}" data-fol="1">${folN===d.n ? t('unfollow') : t('follow')}</button><button class="x" data-close="1" aria-label="×">×</button></div>`;
   const dp = pd!=null && pa!=null ? pd - pa : null;
+  // davanti e dietro: in gara l'intervallo del feed (quello di chi segue e' il suo verso questa auto), altrimenti la
+  // differenza fra i migliori tempi (in qualifica quelli della parte in corso)
+  const behind = ds.find(x => x.pos===d.pos+1 && !x.out), part = +((ST.TimingData||{}).SessionPart) || 1;
+  const bt = x => secs((ST.SessionInfo||{}).Type==='Qualifying' ? partBest(x, part) : x.best);
+  const gapK = (o, ah) => { if(!o) return '—'; let v = '—';
+    if(race){ const i = String((ah ? d : o).int||'').trim(); if(i && !d.out) v = esc(/^\+/.test(i) || /L/i.test(i) ? i : '+'+i); }
+    else { const a = bt(d), b = bt(o); if(a!=null && b!=null) v = '+' + Math.abs(a - b).toFixed(3); }
+    return `<small style="color:${o.color}">${esc(o.tla)}</small>${v}`; };
+  if(race){
+    const ha = gapHist(d, ahead, true), hb = gapHist(d, behind, false);
+    const tk = (lb, o, hh, ahd) => `<div class="kpi"><small>${lb}</small><b class="tn">${gapK(o, ahd)}</b>${o ? trendHtml(d, hh, ahd) : ''}</div>`;
+    h += `<div class="kpis k2 tw">${tk(t('ahd'), ahead, ha, true)}${tk(t('bhd'), behind, hb, false)}</div>`;
+    // colonne: giri consecutivi fino all'ultimo con un valore, al massimo 6, senza colonne vuote in testa
+    const ks = [...Object.keys(ha), ...Object.keys(hb)].filter(k => k!=='_n').map(Number), ls = [];
+    if(ks.length){ const L = Math.max(...ks); for(let l = Math.max(L - 5, Math.min(...ks)); l <= L; l++) if(ls.length || l in ha || l in hb) ls.push(l); }
+    if(ls.length){
+      const pad = '<span class="nc"></span>'.repeat(6 - ls.length), v = (hh, l) => hh[l]!=null ? `<span>${hh[l].toFixed(3)}</span>` : '<span class="nc">–</span>';
+      const row = (o, hh) => o ? `<div class="r"><span style="color:${o.color}">${esc(o.tla)}</span>${pad}${ls.map(l => v(hh, l)).join('')}</div>` : '';
+      h += `<div class="sec">${t('gapH')}<i>${DEMO ? t('gapNoteR') : t('gapNoteL')}</i></div><div class="gt"><div class="r h"><span></span>${pad}${ls.map(l => `<span>${t('lapAbbr')}${l}</span>`).join('')}</div>${row(ahead, ha)}${row(behind, hb)}</div>`;
+    }
+  } else h += `<div class="kpis k2">${kpi(t('ahd'), gapK(ahead, true))}${kpi(t('bhd'), gapK(behind, false))}${kpi(t('lapsU'), d.laps ?? '—')}</div>`;
   h += `<div class="kpis">${kpi(t('lastLap'), esc(d.last) || '—')}${kpi(t('paceK'), pd!=null ? fmtLap(pd) : '—')}${ahead ? kpi(t('onX').replace('NAME', esc(ahead.tla)), dp!=null ? (dp>0?'+':'')+dp.toFixed(2)+' s' : '—') : kpi(t('lapsU'), d.laps ?? '—')}</div>`;
   const mine = Object.values(LAPS.rec[d.n]||{}).filter(r => r.t).sort((a,b)=>a.lap-b.lap).slice(-5);
   if(mine.length){
@@ -1257,11 +1369,17 @@ function sheetRender(ds, race){
       <div class="r"><span style="color:${d.color}">${esc(d.tla)}</span>${mine.map(r => cell(d.n, r.lap)).join('')}</div>`
       + (ahead ? `<div class="r"><span style="color:${ahead.color}">${esc(ahead.tla)}</span>${mine.map(r => cell(ahead.n, r.lap)).join('')}</div>` : '') + `</div>`;
   } else h += `<div class="none">${t('noLaps')}</div>`;
-  // stint: uno per gomma montata; «TyresNotChanged» si unisce al precedente, come nel programma
-  const sts = []; for(const s of d.stints){ if(!s) continue; const c = String(s.Compound||'').toUpperCase(), n = s.TotalLaps||0;
-    if(String(s.TyresNotChanged)==='1' && sts.length) sts[sts.length-1].n = Math.max(sts[sts.length-1].n, n); else sts.push({c, n}); }
-  if(sts.length) h += `<div class="stl">${t('stints')}: ${sts.map(s => `<span class="ty">${tyreHtml({tyre:s.c, age:s.n})}</span>`).join(' → ')}</div>`;
+  // 30.11 gomme: la gomma attuale e gli stint prima, su una barra lunga quanto la gara, col giro della sosta (trains:
+  // «TyresNotChanged» unito al precedente, giri fatti davvero nella sessione)
+  const tr = trains(d);
+  if(tr.length){
+    const lt = +((ST.LapCount||{}).TotalLaps) || 0, tot = Math.max(lt, tr.reduce((a, x) => a + x.laps, 0), 1); let a0 = 0;
+    const rs = tr.map((x, i) => { const r = {x, a:a0, now:i===tr.length-1}; a0 += x.laps; r.b = a0; return r; }).reverse();
+    h += `<div class="sec">${t('tyH')}<i>${lt ? t('tyTot').replace('N', lt) : ''}</i></div><div class="gst">` + rs.map(r =>
+      `<div class="gsr"><span>${tyreHtml({tyre:r.x.c}, false)}</span><span class="bar"><i style="left:${(r.a/tot*100).toFixed(2)}%;width:${(r.x.laps/tot*100).toFixed(2)}%;background:${tyreBg(r.x.c)}"></i></span><span><b class="tn">${r.now ? tyreLaps(d, race) ?? r.x.laps : r.x.laps}</b> <small>${t('lapsU')} · ${r.x.nw ? t('tyNew') : t('tyUsed').replace('{n}', r.x.age0)} · ${r.now ? t('tyNow') : t('tyStop').replace('N', r.b)}</small></span></div>`).join('') + `</div>`;
+  }
   if(race){
+    h += `<div class="sops">${t('hdStops')}: <b>${d.pits}</b></div>`;
     const g = ghost(d, ds);
     h += g ? `<div class="ghost">${t('ghost')} <b>P${g.pos}</b>${g.beh ? `, ${t('behind')} ${esc(g.beh[0].tla)} ${t('by')} ${(g.tgt-g.beh[1]).toFixed(1)} s` : ''}${g.aft ? `, ${t('aheadOf')} ${esc(g.aft[0].tla)} ${t('by')} ${(g.aft[1]-g.tgt).toFixed(1)} s` : ''}<br><small class="dim">${g.pl.m ? t('plM') : t('plD')}: ${g.pl.v.toFixed(1)} s</small></div>`
            : `<div class="none">${t('noGhost')}</div>`;
@@ -1511,7 +1629,27 @@ function placeMap(){
 }
 // la mappa dei tempi a tutto schermo (con la 3D), chiusa con la ×
 function mapFull(on){ $('#mapBox').classList.toggle('full', on); geo = null; }
-$('#map').addEventListener('click', () => { if(!$('#mapBox').classList.contains('full')) mapFull(true); });
+// 27.11: un tocco vicino a un'auto (entro 18 px dal pallino) apre la sua scheda; altrove, come prima, la mappa a tutto schermo
+// 30.11 (Nikita, «procedi»): il primo tocco sul pallino mostra l'etichetta, il secondo (o il tocco sull'etichetta) apre la
+// scheda; con l'etichetta aperta un tocco fuori la toglie e basta, senza etichetta la mappa va a tutto schermo come prima
+let mapHit = [];
+$('#map').addEventListener('click', e => {
+  const r = $('#map').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let n = null, bd = 18*18; for(const h of mapHit){ const q = (h[1]-x)**2 + (h[2]-y)**2; if(q < bd){ bd = q; n = h[0]; } }
+  if(n!=null && isLive()){ if(tipN===n){ tipN = null; sheetOpen(n); } else { tipN = n; render(); } return; }
+  if(tipN!=null){ tipN = null; render(); return; }
+  if(!$('#mapBox').classList.contains('full')) mapFull(true); });
+$('#mapTip').addEventListener('click', e => { e.stopPropagation(); const n = tipN; tipN = null; if(n!=null) sheetOpen(n); });
+// tocco fuori dalla mappa (classifica, schede, barra): via l'etichetta
+document.addEventListener('click', e => { if(tipN!=null && !e.target.closest('#map, #mapTip')){ tipN = null; render(); } }, true);
+// posizione dell'etichetta sopra l'auto (sotto, se l'auto e' in alto), dentro la mappa; la freccia resta sull'auto
+function tipPlace(hits, W){
+  const el = $('#mapTip'); if(!el.classList.contains('on')) return;
+  const h = hits.find(x => x[0]===tipN); if(!h){ el.style.visibility = 'hidden'; return; }
+  const w = el.offsetWidth, dn = h[2] < el.offsetHeight + 22, L = Math.max(w/2 + 4, Math.min(W - w/2 - 4, h[1]));
+  el.classList.toggle('dn', dn); el.style.visibility = '';
+  el.style.left = L + 'px'; el.style.top = (dn ? h[2] + 16 : h[2] - 16) + 'px'; el.style.setProperty('--ax', (h[1] - L + w/2) + 'px');
+}
 $('#mapX').onclick = e => { e.stopPropagation(); mapFull(false); };
 $$('#gapMode [data-g]').forEach(b => b.onclick = () => { gapMode=b.dataset.g; $$('#gapMode [data-g]').forEach(x=>x.classList.toggle('on',x===b)); render(); });
 
@@ -2089,7 +2227,7 @@ function drawMap(){
     const nv = leftAt(G, f); return {f, xy:G.at(f), lab: s.side > 0 ? nv : [-nv[0], -nv[1]]}; };   // nomi a pettine, a lati alterni
   if(gsl && (gph.pre || now < gph.s0 + 10)){ const f=((gsl.pole+4)/gsl.len%1+1)%1, p=G.at(f), nv=leftAt(G, f), h=Math.max(9*0.85, Math.min(26*0.85, 130*G.k))/2+1;   // linea di partenza, davanti alla pole
     g.strokeStyle='#ffffff'; g.lineWidth=2; g.beginPath(); g.moveTo(p[0]-nv[0]*h, p[1]-nv[1]*h); g.lineTo(p[0]+nv[0]*h, p[1]+nv[1]*h); g.stroke(); }
-  const dots = [], labs = [];
+  const dots = [], labs = [], hits = [];
   for(const d of ds){
     if(d.out) continue;
     let xy, lab = null;
@@ -2154,10 +2292,13 @@ function drawMap(){
     const on = selNum===d.n, faded = selNum && !on;
     g.globalAlpha = faded ? .3 : 1;
     g.fillStyle=d.color; g.beginPath(); g.arc(xy[0],xy[1],on?8:lab?4.5:6,0,7); g.fill(); g.strokeStyle='#05070a'; g.lineWidth=1.5; g.stroke();
-    dots.push(xy); if(!faded) labs.push({d, xy, lab, on});
+    if(tipN===d.n){ g.beginPath(); g.arc(xy[0],xy[1],11,0,7); g.strokeStyle='#fff'; g.lineWidth=2; g.stroke(); }   // auto dell'etichetta
+    dots.push(xy); hits.push([d.n, xy[0], xy[1]]); if(!faded) labs.push({d, xy, lab, on});
   }
+  mapHit = hits;
   g.globalAlpha=1;
   mapLabels(g, labs, dots, r.width, r.height);
+  tipPlace(hits, r.width);
 }
 // Sigle sulla mappa (22.11, audit del 15.11 R2: sigle una sopra l'altra in griglia, alla prima curva e nei gruppi).
 // Si mettono dopo tutti i pallini, in ordine di importanza (l'auto scelta, poi la classifica), ciascuna nel primo di sei
