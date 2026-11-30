@@ -506,7 +506,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261130-230544';
+const BUILD = '20261130-231129';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1308,6 +1308,8 @@ function trendHtml(d, h, ahd){
 // giri sulla gomma: dai treni (trains), cioe' dal giro della sosta, non dal TotalLaps del feed che al traguardo resta
 // indietro di uno (Lusail 2026, ANT g.30: HARD TotalLaps 18, giri fatti 30 - 11 = 19)
 function tyreNow(d){ const tr = trains(d); return tr.length ? tr[tr.length-1].laps : d.age; }
+// 30.11 notte (Nikita, approvato): in gara i giri dalla sosta; in qualifica e libere l'eta' della gomma del feed, come la classifica
+const tyreLaps = (d, race) => race ? tyreNow(d) : d.age;
 // distacco da chi precede, per l'etichetta: in gara l'intervallo del feed, altrimenti la differenza fra i migliori tempi
 function aheadGap(d, ds, race){
   const ahead = ds.find(x => x.pos===d.pos-1 && !x.out); if(!ahead) return null;
@@ -1322,7 +1324,7 @@ function tipRender(ds, race){
   const el = $('#mapTip'), d = tipN && isLive() && !sheetN && ds.find(x => x.n===tipN);
   if(!d){ tipN = null; el.classList.remove('on'); el._h = ''; return; }
   const g = d.pos===1 ? null : aheadGap(d, ds, race);
-  const h = `<b>P${d.pos<99?d.pos:''} ${esc(d.tla)}</b> <span class="g tn">${d.pos===1 ? 'Leader' : g ? esc(g.v) : '—'}</span>${g ? `<small>${esc(t('toX').replace('NAME', g.o.tla))}${race ? ' · ' + t('nowI') : ''}</small>` : '<small>&nbsp;</small>'}${d.tyre && TYRE[d.tyre] ? `${tyreHtml({tyre:d.tyre}, false)} <span class="g tn">${tyreNow(d) ?? ''}</span>` : ''}`;
+  const h = `<b>P${d.pos<99?d.pos:''} ${esc(d.tla)}</b> <span class="g tn">${d.pos===1 ? 'Leader' : g ? esc(g.v) : '—'}</span>${g ? `<small>${esc(t('toX').replace('NAME', g.o.tla))}${race ? ' · ' + t('nowI') : ''}</small>` : '<small>&nbsp;</small>'}${d.tyre && TYRE[d.tyre] ? `${tyreHtml({tyre:d.tyre}, false)} <span class="g tn">${tyreLaps(d, race) ?? ''}</span>` : ''}`;
   if(el._h !== h){ el.innerHTML = h; el._h = h; }
   el.style.borderLeftColor = d.color; el.classList.add('on');
 }
@@ -1335,7 +1337,7 @@ function sheetRender(ds, race){
   const ahead = ds.find(x => x.pos===d.pos-1 && !x.out), pd = pace5(d.n), pa = ahead ? pace5(ahead.n) : null;
   const sub = [esc((d.team||'').replace(/ F1 Team$/,''))]; if(race && ahead && d.int) sub.push('<span style="white-space:nowrap">' + esc(d.int) + ' ' + esc(t('toX').replace('NAME', ahead.tla)) + ' · ' + t('nowI') + '</span>');   // 30.11 sera: intervallo istantaneo, la tabella e' a fine giro
   const kpi = (h, v, s='') => `<div class="kpi"><small>${h}</small><b class="tn">${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
-  let h = `<div class="grab"></div><div class="sh1"><span class="pp">P${d.pos<99?d.pos:''}</span><span style="width:5px;height:38px;background:${d.color};border-radius:2px"></span><div style="flex:1;min-width:0"><b>${esc(d.tla)}</b><small>${sub.join(' · ')}</small></div><span class="ty">${tyreHtml({tyre:d.tyre, age:tyreNow(d)})}</span><button class="fol${folN===d.n?' on':''}" data-fol="1">${folN===d.n ? t('unfollow') : t('follow')}</button><button class="x" data-close="1" aria-label="×">×</button></div>`;
+  let h = `<div class="grab"></div><div class="sh1"><span class="pp">P${d.pos<99?d.pos:''}</span><span style="width:5px;height:38px;background:${d.color};border-radius:2px"></span><div style="flex:1;min-width:0"><b>${esc(d.tla)}</b><small>${sub.join(' · ')}</small></div><span class="ty">${tyreHtml({tyre:d.tyre, age:tyreLaps(d, race)})}</span><button class="fol${folN===d.n?' on':''}" data-fol="1">${folN===d.n ? t('unfollow') : t('follow')}</button><button class="x" data-close="1" aria-label="×">×</button></div>`;
   const dp = pd!=null && pa!=null ? pd - pa : null;
   // davanti e dietro: in gara l'intervallo del feed (quello di chi segue e' il suo verso questa auto), altrimenti la
   // differenza fra i migliori tempi (in qualifica quelli della parte in corso)
@@ -1374,7 +1376,7 @@ function sheetRender(ds, race){
     const lt = +((ST.LapCount||{}).TotalLaps) || 0, tot = Math.max(lt, tr.reduce((a, x) => a + x.laps, 0), 1); let a0 = 0;
     const rs = tr.map((x, i) => { const r = {x, a:a0, now:i===tr.length-1}; a0 += x.laps; r.b = a0; return r; }).reverse();
     h += `<div class="sec">${t('tyH')}<i>${lt ? t('tyTot').replace('N', lt) : ''}</i></div><div class="gst">` + rs.map(r =>
-      `<div class="gsr"><span>${tyreHtml({tyre:r.x.c}, false)}</span><span class="bar"><i style="left:${(r.a/tot*100).toFixed(2)}%;width:${(r.x.laps/tot*100).toFixed(2)}%;background:${tyreBg(r.x.c)}"></i></span><span><b class="tn">${r.x.laps}</b> <small>${t('lapsU')} · ${r.x.nw ? t('tyNew') : t('tyUsed').replace('{n}', r.x.age0)} · ${r.now ? t('tyNow') : t('tyStop').replace('N', r.b)}</small></span></div>`).join('') + `</div>`;
+      `<div class="gsr"><span>${tyreHtml({tyre:r.x.c}, false)}</span><span class="bar"><i style="left:${(r.a/tot*100).toFixed(2)}%;width:${(r.x.laps/tot*100).toFixed(2)}%;background:${tyreBg(r.x.c)}"></i></span><span><b class="tn">${r.now ? tyreLaps(d, race) ?? r.x.laps : r.x.laps}</b> <small>${t('lapsU')} · ${r.x.nw ? t('tyNew') : t('tyUsed').replace('{n}', r.x.age0)} · ${r.now ? t('tyNow') : t('tyStop').replace('N', r.b)}</small></span></div>`).join('') + `</div>`;
   }
   if(race){
     h += `<div class="sops">${t('hdStops')}: <b>${d.pits}</b></div>`;
