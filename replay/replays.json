@@ -240,6 +240,16 @@
   "laps": 26
  },
  {
+  "name": "2025_Yas_Island_Race",
+  "start": "2025-12-07T13:00:00+00:00",
+  "year": "2025",
+  "meeting": "Abu Dhabi Grand Prix",
+  "session": "Race",
+  "it": "Abu Dhabi Grand Prix 2025 · Gara",
+  "en": "2025 Abu Dhabi Grand Prix · Race",
+  "laps": 58
+ },
+ {
   "name": "2025_Lusail_Race",
   "start": "2025-11-30T16:00:00+00:00",
   "year": "2025",
