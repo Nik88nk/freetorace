@@ -506,7 +506,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261130-213746';
+const BUILD = '20261130-230544';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1210,8 +1210,9 @@ function feedDot(){
 setInterval(feedDot, 1000);
 const fmtLap = s => Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0');
 const fmtLap3 = s => Math.floor(s/60)+':'+(s%60).toFixed(3).padStart(6,'0');
-// 30.11 sera (Nikita, «approvo»): i giri sulla gomma in classifica sono gli stessi dell'etichetta e della scheda (tyreNow)
-const tyreHtml = (d, age=true) => { if(!(d.tyre && TYRE[d.tyre])) return ''; const a = age ? (d.stints ? tyreNow(d) : d.age) : null;
+// 30.11 sera (Nikita, «approvo»): nella classifica di gara (now=true) i giri dalla sosta, come etichetta e scheda (tyreNow);
+// in qualifica e libere l'eta' della gomma del feed, come prima
+const tyreHtml = (d, age=true, now=false) => { if(!(d.tyre && TYRE[d.tyre])) return ''; const a = age ? (now && d.stints ? tyreNow(d) : d.age) : null;
   return `<i class="ti" style="border-color:${TYRE[d.tyre][0]};color:${TYRE[d.tyre][0]}">${TYRE[d.tyre][1]}</i>${a!=null ? `<span class="age">${a}</span>` : ''}`; };
 // passo degli ultimi 5 giri puliti: i 4 piu' veloci fra i primi 10
 function paceHtml(ds){
@@ -1236,7 +1237,7 @@ function raceRows(ds){
       : `<span class="g tn">${esc(d.gap)}<small>${d.int ? '↑ '+esc(d.int) : '&nbsp;'}</small></span>`;
     const sec = d.out ? `<span class="sx"><span class="tg">${t('retired')}</span></span>` : d.inPit ? `<span class="sx"><span class="tg box">${t('box')}</span></span>`
       : `<span class="sx">${[0,1,2].map(i => sx[i] && !secOld(d.n, sx[i].at) ? `<span class="c${sx[i].c}">${esc(sx[i].v)}</span>` : '<span class="ce">–</span>').join('')}</span>`;
-    return `<div class="r1 ${selNum===d.n?'sel':''}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span>${gap}${sec}<span class="l tn ${d.lastOb?'ob':d.lastPb?'pb':''}">${esc(d.last)}</span><span class="ty tn">${tyreHtml(d)}</span><span class="so tn">${d.pits}</span></div>`;
+    return `<div class="r1 ${selNum===d.n?'sel':''}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span>${gap}${sec}<span class="l tn ${d.lastOb?'ob':d.lastPb?'pb':''}">${esc(d.last)}</span><span class="ty tn">${tyreHtml(d, true, true)}</span><span class="so tn">${d.pits}</span></div>`;
   }).join('');
 }
 // minisettori del giro in corso, con sotto il tempo di ogni settore: quello del giro prima resta grigio finche' non arriva il nuovo
