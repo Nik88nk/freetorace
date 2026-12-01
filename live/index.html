@@ -506,7 +506,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261130-232412';
+const BUILD = '20261201-210811';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1574,8 +1574,7 @@ function wkDoc(name){                   // il documento dei risultati, letto una
     .then(j => { RIS.docs[name] = j; WKP.delete(name); render(); });
 }
 function wkHtml(w){
-  const t0 = w.sessions[0].d;
-  const fp = (RIS.idx || []).filter(x => /^Practice \d/.test(x.session) && Math.abs(Date.parse(x.start) - t0) < 5*86400e3).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+  const fp = (RIS.idx || []).filter(x => /^Practice \d/.test(x.session) && sameGp(x, w)).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   // passo: le Libere 2 se ci sono (la simulazione di gara), se no l'ultima sessione di libere con i long run
   const ok = [];
   for(const x of fp){ const d = wkDoc(x.name); if(d === undefined) return $('#strat')._h || ''; if(d && d.passo && Object.keys(d.passo).length) ok.push([x, d]); }
@@ -1584,14 +1583,14 @@ function wkHtml(w){
   const after = nums.length ? t('wkPr') + ' ' + (nums.length > 1 ? nums.slice(0, -1).join(', ') + t('wkAnd') + nums[nums.length - 1] : nums[0]) : '';
   let h = `<div class="wkt"><div class="k">Weekend · ${esc(gpName(w.name))}</div><h2>${t('wkTitle')}</h2><p>${doc ? t('wkAfter').replace('{s}', after) : t('wkWait')}</p></div>`;
   if(doc) h += wkPace(doc, use);
-  return `<div class="wkw">${h + wkSets(t0)}</div>`;
+  return `<div class="wkw">${h + wkSets(w)}</div>`;
 }
 // set di gomme nuovi montati nel weekend (risultati/gomme.json, uno solo per l'ultimo weekend); solo i titolari dell'ultima sessione
 const WKG = {at: 0, d: null};
-function wkSets(t0){
+function wkSets(w){
   if(Date.now() - WKG.at > 60e3){ WKG.at = Date.now();
     fetch('../risultati/gomme.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { const was = JSON.stringify(WKG.d); WKG.d = j; if(JSON.stringify(j) !== was) render(); }); }
-  const g = WKG.d, its = (RIS.idx || []).filter(x => Math.abs(Date.parse(x.start) - t0) < 5*86400e3).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+  const g = WKG.d, its = (RIS.idx || []).filter(x => sameGp(x, w)).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   const last = its[its.length - 1]; if(!g || !g.piloti || !last || g.meeting !== last.meeting || String(g.year) !== String(last.year)) return '';
   const doc = wkDoc(last.name); if(!doc || !doc.drivers) return '';
   const D = doc.drivers, ord = [...new Set((doc.arrivo || doc.griglia || doc.classifica || []).map(x => String(x.n)).concat(Object.keys(D)))].filter(n => D[n]);
@@ -1661,7 +1660,7 @@ async function loadNext(){
   try{ const r = await (await fetch('https://api.jolpi.ca/ergast/f1/current/races/?limit=40')).json(); const now=Date.now(), out=[], wks=[];
     for(const race of r.MRData.RaceTable.Races){
       const c = race.Circuit || {}, loc = c.Location || {};
-      const wk = {name:race.raceName, cid:c.circuitId||'', lat:parseFloat(loc.lat), lon:parseFloat(loc.long), circuit:c.circuitName||'', place:[loc.locality, loc.country].filter(Boolean).join(', '), sessions:[]};
+      const wk = {name:race.raceName, year:+race.season || 0, cid:c.circuitId||'', lat:parseFloat(loc.lat), lon:parseFloat(loc.long), circuit:c.circuitName||'', place:[loc.locality, loc.country].filter(Boolean).join(', '), sessions:[]};
       for(const [k,lbl] of [['FirstPractice','Practice 1'],['SecondPractice','Practice 2'],['ThirdPractice','Practice 3'],['SprintQualifying','Sprint Qualifying'],['Sprint','Sprint'],['Qualifying','Qualifying'],['','Race']]){
         const x = k ? race[k] : {date:race.date, time:race.time}; if(!x || !x.date) continue;
         const d = Date.parse(x.date+'T'+(x.time||'12:00:00Z')); wk.sessions.push({d, s:lbl});
@@ -2701,10 +2700,18 @@ async function loadRis(){
 setInterval(() => { if(!document.hidden && !isLive()) loadRis(); }, 300e3);
 setInterval(() => { if(!document.hidden && postWait(String((ST.SessionInfo||{}).SessionStatus || curStatus()))) loadRis(); }, 60e3);   // fine sessione: si aspetta la sua pubblicazione
 document.addEventListener('visibilitychange', () => { if(!document.hidden && !isLive()) loadRis(); });
+// 01.12 (I3): risultati e weekend si abbinano per GP (anno + nome del GP, o anno + circuito), mai per vicinanza di date:
+// con due GP in settimane consecutive la gara del Qatar (29.11) cadeva entro 5 giorni dalla FP1 di Abu Dhabi (4.12)
+// e la fila delle sessioni di Abu Dhabi mostrava «✓ Gara» col risultato del Qatar. Il circuito serve quando i nomi
+// differiscono (calendario «Brazilian Grand Prix», risultati «São Paulo Grand Prix»).
+function sameGp(x, w){
+  if(!x || !w || !w.year || String(x.year) !== String(w.year)) return false;
+  if(x.meeting === w.name) return true;
+  const k = rpKey(x); return k != null && k === (JOL_KEY[w.cid] ?? null);
+}
 function risWeek(){                     // risultati del weekend in programma, o dell'ultimo weekend pubblicato
   if(!RIS.idx.length) return {same: false, items: []};
-  const near = x => weekend && Math.abs(Date.parse(x.start) - weekend.sessions[0].d) < 5*86400e3;
-  const same = RIS.idx.filter(near).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+  const same = RIS.idx.filter(x => sameGp(x, weekend)).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   if(same.length) return {same: true, items: same};
   const k = RIS.idx[0].year + RIS.idx[0].meeting;
   return {same: false, items: RIS.idx.filter(x => x.year + x.meeting === k).sort((a, b) => (a.start || '').localeCompare(b.start || ''))};
