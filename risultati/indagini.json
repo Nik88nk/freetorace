@@ -1,7 +1,7 @@
 {
  "meeting": "Abu Dhabi Grand Prix",
  "year": "2026",
- "aggiornato": "2026-12-04T14:02:30Z",
+ "aggiornato": "2026-12-04T15:58:16Z",
  "items": [
   {
    "n": "10",
@@ -11,7 +11,13 @@
    "when": "after",
    "msg": "FIA STEWARDS: TURN 4 INCIDENT INVOLVING CARS 10 (GAS) AND 27 (HUL) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (17:08:20)",
    "reason": "IMPEDING",
-   "decision": null
+   "decision": {
+    "utc": null,
+    "session": "Practice 2",
+    "msg": "FIA STEWARDS: REPRIMAND FOR CAR 10 (GAS) - IMPEDING",
+    "type": "ammonimento",
+    "doc": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_unnecessarily_impeding_of_car_27.pdf"
+   }
   },
   {
    "n": "27",
@@ -21,7 +27,15 @@
    "when": "after",
    "msg": "FIA STEWARDS: TURN 4 INCIDENT INVOLVING CARS 10 (GAS) AND 27 (HUL) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (17:08:20)",
    "reason": "IMPEDING",
-   "decision": null
+   "decision": {
+    "utc": null,
+    "session": "Practice 2",
+    "msg": "NO FURTHER ACTION FOR CAR 27 (HUL)",
+    "type": "nessuna azione",
+    "others": [
+     "GAS"
+    ]
+   }
   },
   {
    "n": "18",
