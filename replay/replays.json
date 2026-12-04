@@ -1,5 +1,15 @@
 [
  {
+  "name": "2026_Yas_Marina_Practice_2",
+  "start": "2026-12-04T17:00:00",
+  "year": "2026",
+  "meeting": "Abu Dhabi Grand Prix",
+  "session": "Practice 2",
+  "it": "Abu Dhabi Grand Prix 2026 · Libere 2",
+  "en": "2026 Abu Dhabi Grand Prix · Practice 2",
+  "laps": 33
+ },
+ {
   "name": "2026_Yas_Marina_Practice_1",
   "start": "2026-12-04T13:30:00",
   "year": "2026",
