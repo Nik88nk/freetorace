@@ -1,5 +1,14 @@
 [
  {
+  "name": "2026_Yas_Marina_Practice_2",
+  "kind": "practice",
+  "meeting": "Abu Dhabi Grand Prix",
+  "location": "Yas Marina",
+  "year": "2026",
+  "session": "Practice 2",
+  "start": "2026-12-04T17:00:00"
+ },
+ {
   "name": "2026_Yas_Marina_Practice_1",
   "kind": "practice",
   "meeting": "Abu Dhabi Grand Prix",

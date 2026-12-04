@@ -1,6 +1,47 @@
 {
  "meeting": "Abu Dhabi Grand Prix",
  "year": "2026",
- "aggiornato": "2026-12-04T10:32:45Z",
- "items": []
+ "aggiornato": "2026-12-04T14:02:30Z",
+ "items": [
+  {
+   "n": "10",
+   "tla": "GAS",
+   "session": "Practice 2",
+   "utc": "2026-12-04T13:14:16",
+   "when": "after",
+   "msg": "FIA STEWARDS: TURN 4 INCIDENT INVOLVING CARS 10 (GAS) AND 27 (HUL) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (17:08:20)",
+   "reason": "IMPEDING",
+   "decision": null
+  },
+  {
+   "n": "27",
+   "tla": "HUL",
+   "session": "Practice 2",
+   "utc": "2026-12-04T13:14:16",
+   "when": "after",
+   "msg": "FIA STEWARDS: TURN 4 INCIDENT INVOLVING CARS 10 (GAS) AND 27 (HUL) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (17:08:20)",
+   "reason": "IMPEDING",
+   "decision": null
+  },
+  {
+   "n": "18",
+   "tla": "STR",
+   "session": "Practice 2",
+   "utc": "2026-12-04T13:58:46",
+   "when": "after",
+   "msg": "FIA STEWARDS: TURN 2 INCIDENT INVOLVING CARS 18 (STR) AND 81 (PIA) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (17:53:59)",
+   "reason": "IMPEDING",
+   "decision": null
+  },
+  {
+   "n": "81",
+   "tla": "PIA",
+   "session": "Practice 2",
+   "utc": "2026-12-04T13:58:46",
+   "when": "after",
+   "msg": "FIA STEWARDS: TURN 2 INCIDENT INVOLVING CARS 18 (STR) AND 81 (PIA) WILL BE INVESTIGATED AFTER THE SESSION - IMPEDING (17:53:59)",
+   "reason": "IMPEDING",
+   "decision": null
+  }
+ ]
 }
