@@ -1,5 +1,15 @@
 [
  {
+  "name": "2026_Yas_Marina_Qualifying",
+  "start": "2026-12-05T18:00:00",
+  "year": "2026",
+  "meeting": "Abu Dhabi Grand Prix",
+  "session": "Qualifying",
+  "it": "Abu Dhabi Grand Prix 2026 · Qualifica",
+  "en": "2026 Abu Dhabi Grand Prix · Qualifying",
+  "laps": 20
+ },
+ {
   "name": "2026_Yas_Marina_Practice_3",
   "start": "2026-12-05T14:30:00",
   "year": "2026",
