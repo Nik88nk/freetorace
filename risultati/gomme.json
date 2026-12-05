@@ -1,7 +1,7 @@
 {
  "meeting": "Abu Dhabi Grand Prix",
  "year": "2026",
- "aggiornato": "2026-12-05T11:32:27Z",
+ "aggiornato": "2026-12-05T15:09:47Z",
  "sessioni": [
   {
    "name": "2026_Yas_Marina_Practice_1",
@@ -14,6 +14,10 @@
   {
    "name": "2026_Yas_Marina_Practice_3",
    "session": "Practice 3"
+  },
+  {
+   "name": "2026_Yas_Marina_Qualifying",
+   "session": "Qualifying"
   }
  ],
  "piloti": {
@@ -21,7 +25,7 @@
    "tla": "NOR",
    "nuovi": {
     "MEDIUM": 2,
-    "SOFT": 3,
+    "SOFT": 8,
     "HARD": 1
    },
    "sessioni": {
@@ -36,6 +40,9 @@
     "Practice 3": {
      "HARD": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 5
     }
    }
   },
@@ -44,7 +51,7 @@
    "nuovi": {
     "HARD": 1,
     "MEDIUM": 2,
-    "SOFT": 3
+    "SOFT": 7
    },
    "sessioni": {
     "Practice 1": {
@@ -57,6 +64,9 @@
     },
     "Practice 3": {
      "SOFT": 2
+    },
+    "Qualifying": {
+     "SOFT": 4
     }
    }
   },
@@ -64,7 +74,7 @@
    "tla": "BOR",
    "nuovi": {
     "HARD": 1,
-    "SOFT": 3,
+    "SOFT": 6,
     "MEDIUM": 2
    },
    "sessioni": {
@@ -79,6 +89,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 3
     }
    }
   },
@@ -86,7 +99,7 @@
    "tla": "GAS",
    "nuovi": {
     "MEDIUM": 2,
-    "SOFT": 3,
+    "SOFT": 7,
     "HARD": 1
    },
    "sessioni": {
@@ -101,6 +114,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 4
     }
    }
   },
@@ -109,7 +125,7 @@
    "nuovi": {
     "HARD": 1,
     "MEDIUM": 2,
-    "SOFT": 3
+    "SOFT": 6
    },
    "sessioni": {
     "Practice 1": {
@@ -122,6 +138,9 @@
     },
     "Practice 3": {
      "SOFT": 2
+    },
+    "Qualifying": {
+     "SOFT": 3
     }
    }
   },
@@ -129,7 +148,7 @@
    "tla": "ANT",
    "nuovi": {
     "HARD": 1,
-    "SOFT": 3,
+    "SOFT": 8,
     "MEDIUM": 2
    },
    "sessioni": {
@@ -144,6 +163,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 5
     }
    }
   },
@@ -151,7 +173,7 @@
    "tla": "LEC",
    "nuovi": {
     "HARD": 1,
-    "SOFT": 3,
+    "SOFT": 7,
     "MEDIUM": 2
    },
    "sessioni": {
@@ -166,6 +188,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 4
     }
    }
   },
@@ -174,7 +199,7 @@
    "nuovi": {
     "HARD": 1,
     "MEDIUM": 2,
-    "SOFT": 3
+    "SOFT": 6
    },
    "sessioni": {
     "Practice 1": {
@@ -187,6 +212,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 3
     }
    }
   },
@@ -194,7 +222,7 @@
    "tla": "HUL",
    "nuovi": {
     "MEDIUM": 2,
-    "SOFT": 3,
+    "SOFT": 7,
     "HARD": 1
    },
    "sessioni": {
@@ -209,6 +237,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 4
     }
    }
   },
@@ -216,7 +247,7 @@
    "tla": "LAW",
    "nuovi": {
     "HARD": 1,
-    "SOFT": 3,
+    "SOFT": 7,
     "MEDIUM": 3
    },
    "sessioni": {
@@ -231,6 +262,9 @@
     "Practice 3": {
      "MEDIUM": 2,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 4
     }
    }
   },
@@ -277,7 +311,7 @@
    "tla": "LIN",
    "nuovi": {
     "HARD": 1,
-    "SOFT": 3,
+    "SOFT": 6,
     "MEDIUM": 1
    },
    "sessioni": {
@@ -290,6 +324,9 @@
     },
     "Practice 3": {
      "SOFT": 2
+    },
+    "Qualifying": {
+     "SOFT": 3
     }
    }
   },
@@ -297,7 +334,7 @@
    "tla": "COL",
    "nuovi": {
     "MEDIUM": 2,
-    "SOFT": 3,
+    "SOFT": 7,
     "HARD": 1
    },
    "sessioni": {
@@ -312,6 +349,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 4
     }
    }
   },
@@ -319,7 +359,7 @@
    "tla": "HAM",
    "nuovi": {
     "HARD": 1,
-    "SOFT": 3,
+    "SOFT": 7,
     "MEDIUM": 2
    },
    "sessioni": {
@@ -334,6 +374,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 4
     }
    }
   },
@@ -341,7 +384,7 @@
    "tla": "CAM",
    "nuovi": {
     "HARD": 1,
-    "SOFT": 3,
+    "SOFT": 6,
     "MEDIUM": 2
    },
    "sessioni": {
@@ -356,6 +399,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 3
     }
    }
   },
@@ -364,7 +410,7 @@
    "nuovi": {
     "HARD": 1,
     "MEDIUM": 2,
-    "SOFT": 4
+    "SOFT": 7
    },
    "sessioni": {
     "Practice 1": {
@@ -377,6 +423,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 3
     }
    }
   },
@@ -398,7 +447,7 @@
    "nuovi": {
     "HARD": 1,
     "MEDIUM": 2,
-    "SOFT": 3
+    "SOFT": 6
    },
    "sessioni": {
     "Practice 1": {
@@ -411,6 +460,9 @@
     },
     "Practice 3": {
      "SOFT": 2
+    },
+    "Qualifying": {
+     "SOFT": 3
     }
    }
   },
@@ -418,7 +470,7 @@
    "tla": "PIA",
    "nuovi": {
     "MEDIUM": 2,
-    "SOFT": 3,
+    "SOFT": 8,
     "HARD": 1
    },
    "sessioni": {
@@ -433,6 +485,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 5
     }
    }
   },
@@ -440,7 +495,7 @@
    "tla": "BEA",
    "nuovi": {
     "HARD": 1,
-    "SOFT": 3,
+    "SOFT": 7,
     "MEDIUM": 2
    },
    "sessioni": {
@@ -455,6 +510,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 4
     }
    }
   },
@@ -462,7 +520,7 @@
    "tla": "HAD",
    "nuovi": {
     "MEDIUM": 1,
-    "SOFT": 3
+    "SOFT": 7
    },
    "sessioni": {
     "Practice 2": {
@@ -471,6 +529,9 @@
     },
     "Practice 3": {
      "SOFT": 2
+    },
+    "Qualifying": {
+     "SOFT": 4
     }
    }
   },
@@ -478,7 +539,7 @@
    "tla": "ALO",
    "nuovi": {
     "MEDIUM": 1,
-    "SOFT": 3
+    "SOFT": 6
    },
    "sessioni": {
     "Practice 2": {
@@ -487,6 +548,9 @@
     },
     "Practice 3": {
      "SOFT": 2
+    },
+    "Qualifying": {
+     "SOFT": 3
     }
    }
   },
@@ -494,7 +558,7 @@
    "tla": "STR",
    "nuovi": {
     "MEDIUM": 1,
-    "SOFT": 3
+    "SOFT": 6
    },
    "sessioni": {
     "Practice 2": {
@@ -503,6 +567,9 @@
     },
     "Practice 3": {
      "SOFT": 2
+    },
+    "Qualifying": {
+     "SOFT": 3
     }
    }
   },
@@ -510,7 +577,7 @@
    "tla": "RUS",
    "nuovi": {
     "MEDIUM": 2,
-    "SOFT": 2
+    "SOFT": 7
    },
    "sessioni": {
     "Practice 2": {
@@ -520,6 +587,9 @@
     "Practice 3": {
      "MEDIUM": 1,
      "SOFT": 1
+    },
+    "Qualifying": {
+     "SOFT": 5
     }
    }
   }
