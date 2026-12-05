@@ -1,7 +1,7 @@
 {
  "meeting": "Abu Dhabi Grand Prix",
  "year": "2026",
- "aggiornato": "2026-12-05T15:09:47Z",
+ "aggiornato": "2026-12-05T16:02:59Z",
  "items": [
   {
    "n": "10",
@@ -79,7 +79,13 @@
    "when": "after",
    "msg": "FIA STEWARDS: PIT LANE INCIDENT INVOLVING CAR 87 (BEA) WILL BE INVESTIGATED AFTER THE SESSION - UNSAFE RELEASE (18:43:35)",
    "reason": "UNSAFE RELEASE",
-   "decision": null
+   "decision": {
+    "utc": null,
+    "session": "Qualifying",
+    "msg": "FIA STEWARDS: FINE FOR CAR 87 (BEA) - UNSAFE RELEASE",
+    "type": "penalita",
+    "doc": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_87_-_unsafe_release.pdf"
+   }
   }
  ]
 }
