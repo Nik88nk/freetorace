@@ -1,7 +1,7 @@
 {
  "meeting": "Abu Dhabi Grand Prix",
  "year": "2026",
- "aggiornato": "2026-12-06T14:33:28Z",
+ "aggiornato": "2026-12-06T15:07:41Z",
  "items": [
   {
    "n": "10",
@@ -145,6 +145,16 @@
     "msg": "FIA STEWARDS: TURN 7 INCIDENT INVOLVING CAR 6 (HAD) NO FURTHER ACTION - LEAVING THE TRACK AND GAINING AN ADVANTAGE (17:39:21)",
     "type": "nessuna azione"
    }
+  },
+  {
+   "n": "1",
+   "tla": "NOR",
+   "session": "Race",
+   "utc": "2026-12-06T14:37:00",
+   "when": "after",
+   "msg": "FIA STEWARDS: TURN 6 INCIDENT INVOLVING CAR 1 (NOR) WILL BE INVESTIGATED AFTER THE RACE - LEAVING THE TRACK AND GAINING AN ADVANTAGE (18:28:59)",
+   "reason": "LEAVING THE TRACK AND GAINING AN ADVANTAGE",
+   "decision": null
   }
  ]
 }
