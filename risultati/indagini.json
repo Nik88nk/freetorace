@@ -1,7 +1,7 @@
 {
  "meeting": "Abu Dhabi Grand Prix",
  "year": "2026",
- "aggiornato": "2026-12-06T15:07:41Z",
+ "aggiornato": "2026-12-06T17:31:20Z",
  "items": [
   {
    "n": "10",
@@ -95,7 +95,13 @@
    "when": "after",
    "msg": "FIA STEWARDS: INCIDENT INVOLVING CAR 51 (CAM) WILL BE INVESTIGATED AFTER THE RACE - FAILING TO FOLLOW RACE DIRECTORS INSTRUCTIONS – PRACTICE START INFRINGEMENT (16:24:15)",
    "reason": "FAILING TO FOLLOW RACE DIRECTORS INSTRUCTIONS – PRACTICE START INFRINGEMENT",
-   "decision": null
+   "decision": {
+    "utc": null,
+    "session": "Race",
+    "msg": "FIA STEWARDS: NO FURTHER ACTION FOR CAR 51 (CAM) - FAILING TO FOLLOW RACE DIRECTORS INSTRUCTIONS – PRACTICE START INFRINGEMENT",
+    "type": "nessuna azione",
+    "doc": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_51_-_alleged_failing_to_follow_race_directors_instructions_-_practice_starts.pdf"
+   }
   },
   {
    "n": "41",
