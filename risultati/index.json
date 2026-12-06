@@ -1,5 +1,14 @@
 [
  {
+  "name": "2026_Yas_Marina_Race",
+  "kind": "race",
+  "meeting": "Abu Dhabi Grand Prix",
+  "location": "Yas Marina",
+  "year": "2026",
+  "session": "Race",
+  "start": "2026-12-06T17:00:00"
+ },
+ {
   "name": "2026_Yas_Marina_Qualifying",
   "kind": "quali",
   "meeting": "Abu Dhabi Grand Prix",

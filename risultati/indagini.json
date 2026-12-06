@@ -1,7 +1,7 @@
 {
  "meeting": "Abu Dhabi Grand Prix",
  "year": "2026",
- "aggiornato": "2026-12-05T16:02:59Z",
+ "aggiornato": "2026-12-06T14:33:28Z",
  "items": [
   {
    "n": "10",
@@ -85,6 +85,65 @@
     "msg": "FIA STEWARDS: FINE FOR CAR 87 (BEA) - UNSAFE RELEASE",
     "type": "penalita",
     "doc": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_87_-_unsafe_release.pdf"
+   }
+  },
+  {
+   "n": "51",
+   "tla": "CAM",
+   "session": "Race",
+   "utc": "2026-12-06T12:27:07",
+   "when": "after",
+   "msg": "FIA STEWARDS: INCIDENT INVOLVING CAR 51 (CAM) WILL BE INVESTIGATED AFTER THE RACE - FAILING TO FOLLOW RACE DIRECTORS INSTRUCTIONS – PRACTICE START INFRINGEMENT (16:24:15)",
+   "reason": "FAILING TO FOLLOW RACE DIRECTORS INSTRUCTIONS – PRACTICE START INFRINGEMENT",
+   "decision": null
+  },
+  {
+   "n": "41",
+   "tla": "LIN",
+   "session": "Race",
+   "utc": "2026-12-06T13:12:24",
+   "when": "now",
+   "msg": "FIA STEWARDS: TURN 6 INCIDENT INVOLVING CARS 41 (LIN) AND 10 (GAS) - CAUSING A COLLISION - UNDER INVESTIGATION (17:04:14)",
+   "reason": null,
+   "decision": {
+    "utc": "2026-12-06T13:13:37",
+    "session": "Race",
+    "msg": "NO FURTHER ACTION FOR CAR 41 (LIN)",
+    "type": "nessuna azione",
+    "others": [
+     "GAS"
+    ]
+   }
+  },
+  {
+   "n": "10",
+   "tla": "GAS",
+   "session": "Race",
+   "utc": "2026-12-06T13:12:24",
+   "when": "now",
+   "msg": "FIA STEWARDS: TURN 6 INCIDENT INVOLVING CARS 41 (LIN) AND 10 (GAS) - CAUSING A COLLISION - UNDER INVESTIGATION (17:04:14)",
+   "reason": null,
+   "decision": {
+    "utc": "2026-12-06T13:13:37",
+    "session": "Race",
+    "msg": "FIA STEWARDS: 5 SECOND TIME PENALTY FOR CAR 10 (GAS) - CAUSING A COLLISION (17:04:14)",
+    "type": "penalita",
+    "doc": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_causing_a_collision_with_car_41.pdf"
+   }
+  },
+  {
+   "n": "6",
+   "tla": "HAD",
+   "session": "Race",
+   "utc": "2026-12-06T13:41:04",
+   "when": "now",
+   "msg": "FIA STEWARDS: TURN 7 INCIDENT INVOLVING CAR 6 (HAD) UNDER INVESTIGATION - LEAVING THE TRACK AND GAINING AN ADVANTAGE (17:39:21)",
+   "reason": "LEAVING THE TRACK AND GAINING AN ADVANTAGE",
+   "decision": {
+    "utc": "2026-12-06T13:42:30",
+    "session": "Race",
+    "msg": "FIA STEWARDS: TURN 7 INCIDENT INVOLVING CAR 6 (HAD) NO FURTHER ACTION - LEAVING THE TRACK AND GAINING AN ADVANTAGE (17:39:21)",
+    "type": "nessuna azione"
    }
   }
  ]
