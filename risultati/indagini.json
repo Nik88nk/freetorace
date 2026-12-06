@@ -1,7 +1,7 @@
 {
  "meeting": "Abu Dhabi Grand Prix",
  "year": "2026",
- "aggiornato": "2026-12-06T17:31:20Z",
+ "aggiornato": "2026-12-06T18:12:20Z",
  "items": [
   {
    "n": "10",
@@ -160,7 +160,13 @@
    "when": "after",
    "msg": "FIA STEWARDS: TURN 6 INCIDENT INVOLVING CAR 1 (NOR) WILL BE INVESTIGATED AFTER THE RACE - LEAVING THE TRACK AND GAINING AN ADVANTAGE (18:28:59)",
    "reason": "LEAVING THE TRACK AND GAINING AN ADVANTAGE",
-   "decision": null
+   "decision": {
+    "utc": null,
+    "session": "Race",
+    "msg": "FIA STEWARDS: 5 SECOND TIME PENALTY FOR CAR 1 (NOR) - LEAVING THE TRACK AND GAINING AN ADVANTAGE",
+    "type": "penalita",
+    "doc": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf"
+   }
   }
  ]
 }
