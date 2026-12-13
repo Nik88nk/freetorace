@@ -363,6 +363,53 @@ header .ev small.stale{color:#ff6b6b;text-transform:none;letter-spacing:0;font-w
 #mapTip.dn{transform:translate(-50%,0)}#mapTip.dn:after{bottom:auto;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--line)}
 #drv .ghost{margin-top:10px;background:#101c2e;border:1px solid #1e3a66;border-radius:8px;padding:8px 10px;font-size:13px}#drv .ghost b{color:var(--blue)}
 #drv .none{color:var(--dim2);font-size:12px;margin-top:6px}
+/* ===== tablet in orizzontale (13.12, Nikita sul mockup app_tablet 1a/1b): da 900 px di larghezza, piu' largo che alto e
+   alto almeno 560 px (body.tl). Schede in una barra a sinistra, stato del collegamento e ritardo TV nella testata, scheda del
+   pilota come pannello a destra. In gara (body.tlr): classifica a sinistra, mappa grande e sotto tre riquadri fissi.
+   Il telefono (classi assenti) non cambia. ===== */
+#tbx{display:none}
+body.tl{padding-left:calc(env(safe-area-inset-left) + 88px)}
+body.tl nav{position:fixed;left:0;top:0;bottom:0;z-index:5;width:calc(env(safe-area-inset-left) + 88px);flex-direction:column;gap:4px;border-top:0;border-right:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 64px) 6px calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 6px)}
+body.tl nav::before{content:"";position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:calc(env(safe-area-inset-left) + 24px);width:40px;height:40px;border-radius:9px;background:url(icon-192.png) center/cover}
+body.tl nav button{flex:none;padding:10px 2px;border-radius:10px;line-height:1.15;text-align:center;gap:4px}
+body.tl nav button span{font-size:22px}
+body.tl nav button.on{box-shadow:inset 3px 0 0 var(--accent);background:#1a1f2a}
+body.tl nav button[data-tab=set]{margin-top:auto}
+body.tl #hicon,body.tl #hdot{display:none!important}
+body.tl header{gap:14px;min-height:54px}
+body.tl header .ev{flex:0 1 auto;max-width:34%}
+body.tl #conn{display:contents}body.tl #conn.hide{display:none}
+body.tl #conn>i{order:2;margin-left:12px}body.tl #connTxt{order:3;font-size:13px;font-weight:700;margin-left:-8px}body.tl #conn .grow{order:4;flex:1}
+body.tl #track{order:5}body.tl #wx{order:6}body.tl #delayTxt{order:7;font-size:12px;color:var(--dim)}body.tl #dctl{order:8;font-size:13px;color:var(--dim);margin-left:0}body.tl #lap{order:9}body.tl #shareH{order:10}
+body.tl #drv{left:auto;width:min(400px,40vw);top:var(--tlTop,0px)}
+body.tl #drv .shade,body.tl #drv .grab{display:none}
+body.tl #drv .sheet{inset:0;max-width:none;max-height:none;margin:0;border-radius:0;border-top:0;border-left:3px solid var(--accent);padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);box-shadow:-12px 0 30px #000b}
+body.tlr main{overflow:hidden}
+body.tlr #p-times.on{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;height:100%}
+body.tlr #p-times>#ris,body.tlr #p-times>#idle,body.tlr #p-times>#paceBox,body.tlr #p-times>#gapMode,body.tlr #tmapBar{display:none!important}
+body.tlr #rows{grid-column:1;grid-row:1/3;overflow-y:auto;overscroll-behavior:contain;border-right:1px solid var(--line)}
+body.tlr #rows .hd1{position:sticky;top:0;z-index:1;background:var(--bg)}
+body.tlr #rows .r1{height:31px;padding-top:0;padding-bottom:0}
+body.tlr #tmap{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:0}
+body.tlr #tmapSlot{flex:1;min-height:0}
+body.tlr #tmapSlot #mapBox{height:100%;min-height:0;border-bottom:0}
+body.tlr #uffT{grid-column:1/-1;grid-row:3;padding:3px 12px;border-top:1px solid var(--line2)}
+body.tlr #tbx{display:grid;grid-column:2;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:272px;padding:10px;border-top:1px solid var(--line)}
+.tbb{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 10px 6px;border-bottom:1px solid var(--line2)}
+.tbh b{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);font-weight:900;white-space:nowrap}.tbh span{font-size:11px;color:var(--dim);font-weight:700;white-space:nowrap}
+.tbl{flex:1;min-height:0;overflow:hidden}.tbl.sc{overflow-y:auto;overscroll-behavior:contain}
+.tbr,.tbc{display:grid;align-items:center;gap:5px;padding:0 10px}
+.tbr{height:26px;border-bottom:1px solid var(--line2);font-size:12.5px;cursor:pointer}.tbr.sel{background:#1a2030}
+.tbc{font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;padding-top:4px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.tbr .p{font-weight:900;text-align:right}.tbr .bar{height:15px;border-radius:2px}.tbr .t{font-weight:900}.tbr .v,.tbc .v{text-align:right;white-space:nowrap}
+.tbL .tbr,.tbL .tbc{grid-template-columns:14px 3px 30px minmax(0,1fr) 48px 46px}
+.tbS .tbr,.tbS .tbc{grid-template-columns:14px 3px 30px minmax(0,1fr) 44px 16px}.tbc .v{white-space:normal;line-height:1.15}.tbS .tbc .v:nth-child(5){text-align:left}.tbS .tbc .v:last-child{white-space:nowrap;direction:rtl;overflow:visible}
+.tbS .sbar{height:16px}.tbS .sbar i{font-size:9px}
+.tbr .up{color:var(--green);font-weight:700}.tbr .dn{color:#ff6b6b;font-weight:700}
+.tbn{font-size:10.5px;line-height:1.3;color:var(--dim2);padding:5px 10px 7px;border-top:1px solid var(--line2)}
+.tbS .pc{text-align:right;font-size:12px}.tbS .so{text-align:center;font-weight:700;font-size:12px}
+.tbR .msg{padding:6px 10px;font-size:12px;line-height:1.3}.tbR .msg .w{font-size:10px;min-width:36px}
 </style>
 <script data-goatcounter="https://freetorace.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -394,6 +441,7 @@ header .ev small.stale{color:#ff6b6b;text-transform:none;letter-spacing:0;font-w
     <div id="idle"></div>
     <div id="paceBox"></div>
     <div id="tmap" style="display:none"><div id="tmapBar"><span data-t="tMap"></span><b></b></div><div id="tmapSlot"></div></div>
+    <div id="tbx"></div>
     <div class="seg" id="gapMode" style="display:none"><button data-g="gap" class="on" data-t="gapLeader"></button><button data-g="int" data-t="gapAhead"></button></div>
     <div id="rows"></div>
     <div class="uffT" id="uffT" data-t="uff" style="display:none"></div>
@@ -448,6 +496,7 @@ const T = {
   retired:'OUT', pit:'PIT', mapApprox:'Approximate map: it gets precise after the first session on this circuit.', mapNone:'Track layout not available.', mapOk:'Cars estimated from the official timing, about 10 m accuracy.', mapReal:'Real car positions, from the session.', noMsg:'No messages yet.', locale:'en-GB',
   redH:'RED FLAG', redP:'Race suspended: the cars are parked in the pit lane, nothing happens on track until the restart.', restartIn:'Restart in', skipRestart:'⏩ Skip', gridH:'START', gridP:'Cars on the grid, lights out in', goStart:'⏩ Go', goH:'LIGHTS OUT!', goP:'First lap: the order updates at every timing point.',
   rpLoading:'Loading the demo race…', rpWhat:'2025 United States GP replay', rpFull:'full version', rpErr:'The demo could not load. Try again later.',
+  tbLead:'Battle for the lead', tbInt:'Int.', tbPace:'Pace', tbDp:'Δ pace', tbLeadN:'Int. = gap to the car ahead, now. Pace = average of the last 5 clean laps; Δ pace: ▲ faster than the car ahead, by this much per lap.', tbTyres:'Tyres and stops', tbTop:'top {n}', tbTyN:'Bar = race, blocks = tyre sets (compound and laps), white line = current lap. Everyone in the Strategy tab.', tbRcS:'latest messages',
   pace5:'Recent pace · fastest now', top10:'top 10', fastestNow:'fastest', paceWait:'after 2 clean laps', pace5s:'Recent pace', trackHide:'▴ hide', trackShow:'▾ show',
   hdSec:'Sectors', hdLast:'Last lap', hdStops:'Stops', air:'air', trk:'track', dry:'dry', wet:'wet', rain:'rain', stale:'data stopped N s ago · reconnecting…',
   uff:'Free to Race · unofficial, not associated with the Formula 1 companies', cut:'elimination zone', koIn:'Knocked out in', koBoth:'Knocked out in Q1 and Q2', outIn:'Out in', open:'▾ open', close:'▴ close',
@@ -482,6 +531,7 @@ const T = {
   retired:'RIT', pit:'BOX', mapApprox:'Mappa approssimata: diventa precisa dopo la prima sessione su questo circuito.', mapNone:'Disegno della pista non disponibile.', mapOk:'Auto stimate dal cronometraggio ufficiale, precisione circa 10 m.', mapReal:'Posizioni vere delle auto, dalla sessione.', noMsg:'Ancora nessun messaggio.', locale:'it-IT',
   redH:'BANDIERA ROSSA', redP:'Gara sospesa: le auto sono ferme in corsia box, in pista non succede niente fino alla ripartenza.', restartIn:'Ripartenza fra', skipRestart:'⏩ Salta', gridH:'PARTENZA', gridP:'Auto schierate sulla griglia, semafori spenti fra', goStart:'⏩ Vai', goH:'VIA!', goP:'Primo giro: l’ordine si aggiorna a ogni passaggio cronometrato.',
   rpLoading:'Carico la gara della demo…', rpWhat:'replay del GP degli Stati Uniti 2025', rpFull:'versione completa', rpErr:'La demo non si è caricata. Riprova più tardi.',
+  tbLead:'Lotta in testa', tbInt:'Interv.', tbPace:'Passo', tbDp:'Δ passo', tbLeadN:'Interv. = distacco da chi è davanti, adesso. Passo = media degli ultimi 5 giri puliti; Δ passo: ▲ più veloce di chi è davanti, di tanto al giro.', tbTyres:'Gomme e soste', tbTop:'primi {n}', tbTyN:'Barra = gara, blocchi = treni di gomme (mescola e giri), riga bianca = giro attuale. Tutti nella scheda Strategia.', tbRcS:'ultimi messaggi',
   pace5:'Passo recente · i più veloci adesso', top10:'primi 10', fastestNow:'il più veloce', paceWait:'dopo 2 giri puliti', pace5s:'Passo recente', trackHide:'▴ nascondi', trackShow:'▾ mostra',
   hdSec:'Settori', hdLast:'Ult. giro', hdStops:'Soste', air:'aria', trk:'asfalto', dry:'asciutta', wet:'bagnata', rain:'pioggia', stale:'dati fermi da N s · ricollego…',
   uff:'Free to Race · non ufficiale, non associato alle società di Formula 1', cut:'zona eliminazione', koIn:'Eliminati in', koBoth:'Eliminati in Q1 e Q2', outIn:'Fuori in', open:'▾ apri', close:'▴ chiudi',
@@ -506,7 +556,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261201-210811';
+const BUILD = '20261213-120605';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1083,11 +1133,13 @@ function render(){
   safe('passo', () => { $('#paceBox').innerHTML = !fin2 && (kind==='race' || kind==='fp') ? paceHtml(ds) : ''; });
   $('#tmap').style.display = live && !fin2 ? '' : 'none';
   $('#tmapBar b').textContent = mapOpen ? t('trackHide') : t('trackShow');
+  tlRace = kind==='race' && !fin2; safe('tablet', tlLayout);
   safe('righe', () => { $('#rows').innerHTML = kind==='race' ? raceRows(ds) : kind==='quali' ? (part>=3 ? q3Html(ds) : qualiHtml(ds, part)) : kind==='fp' ? fpHtml(ds) : ''; });
   $('#uffT').style.display = live ? '' : 'none';
   safe('scheda', () => sheetRender(ds, race));
   safe('segui', folKeep);
   safe('mappa', placeMap);
+  safe('riquadri', () => tbxRender(ds));
   $('#idle').innerHTML = live ? '' : idleHtml();
   $('#ris').style.display = live || DEMO ? 'none' : '';
   safe('strategia', () => stratRender(ds, kind));
@@ -1184,7 +1236,7 @@ $('#drv').addEventListener('click', e => {
 function folKeep(){
   if(!folN || sheetN || tab!=='times' || performance.now() - usrScroll < 4000) return;
   const r = $('#rows').querySelector(`[data-n="${CSS.escape(folN)}"]`); if(!r) return;
-  const m = $('main'), a = m.getBoundingClientRect(), b = r.getBoundingClientRect();
+  const m = TLR ? $('#rows') : $('main'), a = m.getBoundingClientRect(), b = r.getBoundingClientRect();
   if(b.height && b.top >= a.top && b.bottom <= a.bottom) return;
   m.scrollTop += (b.top + b.height/2) - (a.top + a.height/2);
 }
@@ -1321,7 +1373,7 @@ function aheadGap(d, ds, race){
 // tocco sull'etichetta = scheda; tocco altrove = via l'etichetta. Il contenuto si rifa' a ogni render, la posizione in drawMap
 let tipN = null;
 function tipRender(ds, race){
-  const el = $('#mapTip'), d = tipN && isLive() && !sheetN && ds.find(x => x.n===tipN);
+  const el = $('#mapTip'), d = tipN && isLive() && (!sheetN || TL) && ds.find(x => x.n===tipN);   // sul tablet la scheda non copre la mappa
   if(!d){ tipN = null; el.classList.remove('on'); el._h = ''; return; }
   const g = d.pos===1 ? null : aheadGap(d, ds, race);
   const h = `<b>P${d.pos<99?d.pos:''} ${esc(d.tla)}</b> <span class="g tn">${d.pos===1 ? 'Leader' : g ? esc(g.v) : '—'}</span>${g ? `<small>${esc(t('toX').replace('NAME', g.o.tla))}${race ? ' · ' + t('nowI') : ''}</small>` : '<small>&nbsp;</small>'}${d.tyre && TYRE[d.tyre] ? `${tyreHtml({tyre:d.tyre}, false)} <span class="g tn">${tyreLaps(d, race) ?? ''}</span>` : ''}`;
@@ -1419,15 +1471,16 @@ const tyreBg = c => TYRE[c] ? TYRE[c][0] : '#5d6577';
 function stratRace(ds){
   const lc = ST.LapCount || {}, cur = +lc.CurrentLap || 0, tot = Math.max(+lc.TotalLaps || 0, cur, 1);
   let h = `<div class="stl0">${t('stRace')}</div><div class="shd"><span>P</span><span></span><span></span><span></span><span>${t('stPace')}</span><span>${t('stStops')}</span></div>`;
-  for(const d of ds){
+  for(const d of ds) h += srowHtml(d, cur, tot);
+  return h;
+}
+function srowHtml(d, cur, tot){
     const tr = trains(d); let start = 0;
     const blocks = tr.map((x, i) => { const w = x.laps/tot*100; if(i < tr.length-1) start += x.laps;
       return `<i style="width:${w.toFixed(2)}%;background:${tyreBg(x.c)}" title="${esc((t('cmp')[x.c] || x.c) + ' · ' + x.laps + ' ' + t('lapsU') + (x.nw ? '' : ' · ' + t('usedAge').replace('{n}', x.age0)))}">${w > 7 ? (TYRE[x.c] ? TYRE[x.c][1] : '') + x.laps : ''}</i>`; }).join('');
     const pc = paceEma(cleanLaps(d.n).filter(r => r.lap > start + 1));
-    h += `<div class="srow" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span style="height:16px;border-radius:2px;background:${d.color}"></span><span class="t">${esc(d.tla)}</span>
+    return `<div class="srow" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span style="height:16px;border-radius:2px;background:${d.color}"></span><span class="t">${esc(d.tla)}</span>
       <span class="sbar">${blocks}<b style="left:${(cur/tot*100).toFixed(2)}%"></b></span><span class="pc tn">${d.out ? t('retired') : pc!=null ? fmtLap(pc) : '—'}</span><span class="so tn">${d.pits}</span></div>`;
-  }
-  return h;
 }
 // long run delle libere: serie fra due passaggi ai box, contate solo con almeno 5 giri puliti
 function longRuns(n){
@@ -1620,8 +1673,49 @@ $('#strat').addEventListener('click', e => { const b = e.target.closest('[data-w
 // mappa nella pagina dei tempi (solo gara), richiudibile; la scelta resta sul telefono
 let mapOpen = store.get('ftr.tmap', '1')==='1';
 $('#tmapBar').onclick = () => { mapOpen = !mapOpen; store.set('ftr.tmap', mapOpen ? '1' : '0'); render(); };
+// TABLET IN ORIZZONTALE (13.12, Nikita sul mockup app_tablet: 1a e 1b). Da 900 px di larghezza, se lo schermo e' piu'
+// largo che alto e alto almeno 560 px (un telefono girato resta com'e'): body.tl = barra delle schede a sinistra, stato del
+// collegamento e ritardo TV nella testata (#conn spostato dentro <header>), scheda del pilota come pannello a destra che
+// lascia vedere mappa e classifica. body.tlr (in gara, finche' c'e' la mappa): classifica a sinistra con tutti i piloti,
+// mappa grande, sotto tre riquadri fissi (Lotta in testa, Gomme e soste, Direzione gara). Si ricalcola a ogni render e
+// a ogni cambio di misura (rotazione), senza ricaricare.
+let TL = false, TLR = false, tlRace = false;
+function tlLayout(){
+  const on = innerWidth >= 900 && innerWidth > innerHeight && innerHeight >= 560, b = document.body, c = $('#conn');
+  if(on !== TL){ TL = on; b.classList.toggle('tl', on);
+    if(on) $('header').appendChild(c); else $('#rtBand').before(c);
+    geo = null; }
+  const r = on && tlRace;
+  if(r !== TLR){ TLR = r; b.classList.toggle('tlr', r); geo = null; }
+  if(on){ const y = Math.round($('main').getBoundingClientRect().top) + 'px'; if(b.style.getPropertyValue('--tlTop') !== y) b.style.setProperty('--tlTop', y); }
+}
+function tbxRender(ds){
+  const box = $('#tbx');
+  if(!TLR){ if(box._h){ box.innerHTML = ''; box._h = ''; } return; }
+  const fd = v => v==null ? '—' : `<span class="${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '▲' : '▼'} ${Math.abs(v).toFixed(2)}</span>`;
+  const sel = d => selNum===d.n ? ' sel' : '';
+  const top = ds.slice(0, 5).map((d, i) => { const pd = pace5(d.n), a = i ? ds[i-1] : null, pa = a ? pace5(a.n) : null;
+    return `<div class="tbr${sel(d)}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span><span class="v tn">${i ? esc(d.int || t('gapNa')) : 'Leader'}</span><span class="v tn">${pd!=null ? fmtLap(pd) : '—'}</span><span class="v tn">${i && pd!=null && pa!=null ? fd(pa - pd) : ''}</span></div>`; }).join('');
+  const lc = ST.LapCount || {}, cur = +lc.CurrentLap || 0, tot = Math.max(+lc.TotalLaps || 0, cur, 1);
+  const st = ds.map(d => srowHtml(d, cur, tot).replace('class="srow"', `class="tbr${sel(d)}"`)).join('');
+  const ms = asList((ST.RaceControlMessages||{}).Messages).slice(-12).reverse();
+  const h = `<div class="tbb tbL"><div class="tbh"><b>${t('tbLead')}</b><span>${t('nowI')}</span></div><div class="tbc"><span></span><span></span><span></span><span class="v">${t('tbInt')}</span><span class="v">${t('tbPace')}</span><span class="v">${t('tbDp')}</span></div><div class="tbl" data-fit="1">${top}</div><div class="tbn">${t('tbLeadN')}</div></div>`
+    + `<div class="tbb tbS"><div class="tbh"><b>${t('tbTyres')}</b><span data-top="1"></span></div><div class="tbc"><span>P</span><span></span><span></span><span></span><span class="v">${t('stPace')}</span><span class="v">${t('stStops')}</span></div><div class="tbl" data-fit="1">${st}</div><div class="tbn">${t('tbTyN')}</div></div>`
+    + `<div class="tbb tbR"><div class="tbh"><b>${t('tRc')}</b><span>${t('tbRcS')}</span></div><div class="tbl sc">${ms.map(rcMsg).join('') || `<div class="note">${t('noMsg')}</div>`}</div></div>`;
+  if(box._h !== h){ box.innerHTML = h; box._h = h; }
+  // righe intere soltanto: si mostrano quelle che ci stanno (mockup: la 6a riga di Gomme e soste era tagliata a meta')
+  for(const l of box.querySelectorAll('[data-fit]')){
+    const rs = l.querySelectorAll('.tbr'); if(!rs.length) continue;
+    const n = Math.max(1, Math.floor((l.clientHeight + 0.5) / (rs[0].offsetHeight || 26)));
+    rs.forEach((r, i) => { const v = i < n ? '' : 'none'; if(r.style.display !== v) r.style.display = v; });
+    for(const i of l.querySelectorAll('.sbar i')) if(i.textContent && i.scrollWidth > i.clientWidth) i.textContent = '';   // mescola e giri solo se ci stanno interi
+    const lb = l.parentElement.querySelector('[data-top]'); if(lb){ const x = t('tbTop').replace('{n}', Math.min(n, rs.length)); if(lb.textContent !== x) lb.textContent = x; }
+  }
+}
+$('#tbx').addEventListener('click', e => { const r = e.target.closest('.tbr[data-n]'); if(r) sheetOpen(r.dataset.n); });
+addEventListener('resize', () => { const a = TL, b = TLR; tlLayout(); if(a !== TL || b !== TLR) render(); });
 function placeMap(){
-  const inTimes = tab==='times' && mapOpen && isLive();
+  const inTimes = tab==='times' && (mapOpen || TLR) && isLive();
   const box = $('#mapBox'), target = inTimes ? $('#tmapSlot') : $('#mapHold');
   if(!inTimes && box.classList.contains('full')) mapFull(false);
   if(box.parentElement!==target) target.appendChild(box);
@@ -1964,7 +2058,10 @@ function renderRc(){
   if(!DEMO && !isLive()){ renderRcOff(); return; }
   rcOffH = '';
   const ms = asList((ST.RaceControlMessages||{}).Messages).slice(-60).reverse();
-  $('#rc').innerHTML = ms.map(m => `<div class="msg"><span class="f" style="background:${FLAG[m.Flag]||(m.Category==='SafetyCar'?'#ff9f1a':'#3a4150')}"></span><span class="w tn">${m.Lap?(LANG==='it'?'G':'L')+m.Lap:''}<br>${m.Utc?new Date(/(Z|[+-]\d\d:?\d\d)$/.test(String(m.Utc))?m.Utc:m.Utc+'Z').toLocaleTimeString(t('locale'),{hour:'2-digit',minute:'2-digit'}):''}</span><span>${esc(m.Message)}</span></div>`).join('') || `<div class="note">${t('noMsg')}</div>`;
+  $('#rc').innerHTML = ms.map(rcMsg).join('') || `<div class="note">${t('noMsg')}</div>`;
+}
+function rcMsg(m){
+  return `<div class="msg"><span class="f" style="background:${FLAG[m.Flag]||(m.Category==='SafetyCar'?'#ff9f1a':'#3a4150')}"></span><span class="w tn">${m.Lap?(LANG==='it'?'G':'L')+m.Lap:''}<br>${m.Utc?new Date(/(Z|[+-]\d\d:?\d\d)$/.test(String(m.Utc))?m.Utc:m.Utc+'Z').toLocaleTimeString(t('locale'),{hour:'2-digit',minute:'2-digit'}):''}</span><span>${esc(m.Message)}</span></div>`;
 }
 
 // ---------------- pista: auto stimate dai minisettori, come nel programma per PC ----------------
