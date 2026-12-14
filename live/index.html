@@ -375,12 +375,12 @@ body.tl nav button{flex:none;padding:10px 2px;border-radius:10px;line-height:1.1
 body.tl nav button span{font-size:22px}
 body.tl nav button.on{box-shadow:inset 3px 0 0 var(--accent);background:#1a1f2a}
 body.tl nav button[data-tab=set]{margin-top:auto}
-body.tl #hicon,body.tl #hdot{display:none!important}
-body.tl header{gap:14px;min-height:54px}
-body.tl header .ev{flex:0 1 auto;max-width:34%}
-body.tl #conn{display:contents}body.tl #conn.hide{display:none}
-body.tl #conn>i{order:2;margin-left:12px}body.tl #connTxt{order:3;font-size:13px;font-weight:700;margin-left:-8px}body.tl #conn .grow{order:4;flex:1}
-body.tl #track{order:5}body.tl #wx{order:6}body.tl #delayTxt{order:7;font-size:12px;color:var(--dim)}body.tl #dctl{order:8;font-size:13px;color:var(--dim);margin-left:0}body.tl #lap{order:9}body.tl #shareH{order:10}
+body.tl #hicon,body.tb #hdot{display:none!important}
+body.tb header{gap:14px;min-height:54px}
+body.tb header .ev{flex:0 1 auto;max-width:34%}
+body.tb #conn{display:contents}body.tb #conn.hide{display:none}
+body.tb #conn>i{order:2;margin-left:12px}body.tb #connTxt{order:3;font-size:13px;font-weight:700;margin-left:-8px}body.tb #conn .grow{order:4;flex:1}
+body.tb #track{order:5}body.tb #wx{order:6}body.tb #delayTxt{order:7;font-size:12px;color:var(--dim)}body.tb #dctl{order:8;font-size:13px;color:var(--dim);margin-left:0}body.tb #lap{order:9}body.tb #shareH{order:10}
 body.tl #drv{left:auto;width:min(400px,40vw);top:var(--tlTop,0px)}
 body.tl #drv .shade,body.tl #drv .grab{display:none}
 body.tl #drv .sheet{inset:0;max-width:none;max-height:none;margin:0;border-radius:0;border-top:0;border-left:3px solid var(--accent);padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);box-shadow:-12px 0 30px #000b}
@@ -417,6 +417,27 @@ body.tlr #tbx{display:grid;grid-column:2;grid-row:2;grid-template-columns:repeat
 .tbr.dz{background:#2a0d10}.tbr.dz .p{color:#ff6b6b}.tbr .pole{color:var(--purple);font-weight:700}.tbr .ty .ti{width:18px;height:18px;border-width:2px;font-size:9px}
 .q3>.ms .sg{flex:1 1 0!important}.q3 .sg .tm{font-size:10.5px}   /* Q3 (telefono e tablet, 15.12 Nikita): tre settori uguali e tempi a 10,5 px, il tempo di S1 non copre l'etichetta S2 */
 body.tl #rows>.kol{display:none}   /* Q2 sul tablet in orizzontale: gli eliminati di Q1 stanno nel terzo riquadro (la riga in fondo era doppia e tagliata dal pie' di pagina) */
+/* ===== tablet in verticale (blocco 3, mockup app_tablet 3; Nikita 13.12: barra in basso come sul telefono): larghezza >= 700,
+   altezza >= 900, piu' alto che largo (body.tv). In sessione (body.tvr): mappa in alto, classifica larga con piu' colonne. ===== */
+body.tvr #p-times>#paceBox,body.tvr #p-times>#gapMode,body.tvr #tmapBar{display:none!important}
+body.tvr #tmapSlot #mapBox{height:min(420px,34vh)}
+body.tvr .r1.v,body.tvr .hd1.v{grid-template-columns:22px 4px 40px minmax(0,1fr) 64px 60px 46px 46px 46px 66px 66px 52px 44px 28px;gap:0 8px}
+body.tvr .r1.v{height:28px;padding-top:0;padding-bottom:0}
+@media (max-width:779px){body.tvr .r1.v,body.tvr .hd1.v{grid-template-columns:22px 4px 40px 0 64px 60px 46px 46px 46px 66px 66px 52px 44px 28px;gap:0 7px}body.tvr .r1.v .tm{visibility:hidden}}   /* iPad mini (744): la squadra non ci sta, resta nella scheda */
+.r1.v .tm{font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r1.v .n{text-align:right;font-size:13px;white-space:nowrap}.r1.v .sv{grid-column:span 3;text-align:center}.r1.v .bst{color:var(--dim)}
+body.tvr .qw{grid-template-columns:22px 4px 92px minmax(0,1fr) 74px 62px 44px;grid-template-rows:1fr;height:36px}
+body.tvr .qw.fp{grid-template-columns:22px 4px 92px minmax(0,1fr) 92px 62px 30px 44px}
+body.tvr .qw .ms{grid-row:1;grid-column:4}
+/* fuori sessione sul tablet (blocco 3, mockup app_tablet 4): due colonne, ultimo weekend | Mondiale, replay, anteprima */
+body.tb #ris{max-width:none;padding:4px 16px 0}
+#ris .c2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 24px;align-items:start}
+body.tv #ris .c2{grid-template-columns:minmax(0,1fr)}body.tv #ris .c2>.cB{padding-top:0}   /* verticale: a 820 px la classifica della gara (risultati.js) non sta in mezza larghezza: ultimo weekend sopra, Mondiale (piloti e costruttori affiancati), replay e anteprima sotto */
+#ris .c2>div{min-width:0}#ris .c2>.cB{padding-top:10px}
+#ris .w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}#ris .w2 table{font-size:13px}
+#ris .pvt{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}#ris .pvt b.k{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+#ris .miss{margin-top:8px;padding:10px 12px;border:2px dashed #e6c229;border-radius:10px;background:#1d1a0c;font-size:13.5px;line-height:1.4}#ris .miss b{color:#e6c229}
+#ris .pvt a{display:inline-block;margin-top:8px;color:var(--text);font-size:14px}
+.wkw.c2{max-width:1180px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}.wkw.c2>div{min-width:0}
 .tbcut{padding:0 10px}.tbsub{font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;padding:5px 10px 3px;border-bottom:1px solid var(--line2)}
 </style>
 <script data-goatcounter="https://freetorace.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -504,7 +525,7 @@ const T = {
   retired:'OUT', pit:'PIT', mapApprox:'Approximate map: it gets precise after the first session on this circuit.', mapNone:'Track layout not available.', mapOk:'Cars estimated from the official timing, about 10 m accuracy.', mapReal:'Real car positions, from the session.', noMsg:'No messages yet.', locale:'en-GB',
   redH:'RED FLAG', redP:'Race suspended: the cars are parked in the pit lane, nothing happens on track until the restart.', restartIn:'Restart in', skipRestart:'⏩ Skip', gridH:'START', gridP:'Cars on the grid, lights out in', goStart:'⏩ Go', goH:'LIGHTS OUT!', goP:'First lap: the order updates at every timing point.',
   rpLoading:'Loading the demo race…', rpWhat:'2025 United States GP replay', rpFull:'full version', rpErr:'The demo could not load. Try again later.',
-  tbLead:'Battle for the lead', tbInt:'Int.', tbPace:'Pace', tbDp:'Δ pace', tbLeadN:'Int. = gap to the car ahead, now. Pace = average of the last 5 clean laps; Δ pace: ▲ faster than the car ahead, by this much per lap.', tbTyres:'Tyres and stops', tbTop:'top {n}', tbTyN:'Bar = race, blocks = tyre sets (compound and laps), white line = current lap. Everyone in the Strategy tab.', tbRcS:'latest messages', tbZs:'{n} to {q}', tbBest:'Best {q}', tbFrom:'to P{n}', tbZn:'Gap to the time of P{n} (the last one through). {q} times.', tbPole:'Fight for pole', tbGapP:'Gap', tbPoleN:'Gap to pole, Q3 times.', tbLr:'Long runs', tbLrS:'best series', tbAvg:'avg', tbLrN:'Series of at least 5 clean laps on the same tyres: each driver’s fastest. Counted from when you opened the app.', tbSec:'Sectors, current lap', tbOn:'on track: {n}', tbNoOn:'No cars on track.', tbSecN:'Purple = fastest overall, green = personal best, yellow = slower; — = sector not done yet.', tbKoN:'The slowest in Q1, with their time: they do not run in Q2.', tbKoN2:'Out in Q1 and Q2, with their best time in that part.',
+  tbLead:'Battle for the lead', tbInt:'Int.', tbPace:'Pace', tbDp:'Δ pace', tbLeadN:'Int. = gap to the car ahead, now. Pace = average of the last 5 clean laps; Δ pace: ▲ faster than the car ahead, by this much per lap.', tbTyres:'Tyres and stops', tbTop:'top {n}', tbTyN:'Bar = race, blocks = tyre sets (compound and laps), white line = current lap. Everyone in the Strategy tab.', tbRcS:'latest messages', tbZs:'{n} to {q}', tbBest:'Best {q}', tbFrom:'to P{n}', tbZn:'Gap to the time of P{n} (the last one through). {q} times.', tbPole:'Fight for pole', tbGapP:'Gap', tbPoleN:'Gap to pole, Q3 times.', tbLr:'Long runs', tbLrS:'best series', tbAvg:'avg', tbLrN:'Series of at least 5 clean laps on the same tyres: each driver’s fastest. Counted from when you opened the app.', tbSec:'Sectors, current lap', tbOn:'on track: {n}', tbNoOn:'No cars on track.', tbSecN:'Purple = fastest overall, green = personal best, yellow = slower; — = sector not done yet.', tbKoN:'The slowest in Q1, with their time: they do not run in Q2.', tbKoN2:'Out in Q1 and Q2, with their best time in that part.', hdBest:'Best', hdPace5:'Pace 5', pvNext:'Preview · next GP', pvOpen:'Open the preview →', pvMiss:'<b>Missing data.</b> The {y} calendar is not available yet (Jolpica): the next GP, the countdown and the preview of the race will appear here.',
   pace5:'Recent pace · fastest now', top10:'top 10', fastestNow:'fastest', paceWait:'after 2 clean laps', pace5s:'Recent pace', trackHide:'▴ hide', trackShow:'▾ show',
   hdSec:'Sectors', hdLast:'Last lap', hdStops:'Stops', air:'air', trk:'track', dry:'dry', wet:'wet', rain:'rain', stale:'data stopped N s ago · reconnecting…',
   uff:'Free to Race · unofficial, not associated with the Formula 1 companies', cut:'elimination zone', koIn:'Knocked out in', koBoth:'Knocked out in Q1 and Q2', outIn:'Out in', open:'▾ open', close:'▴ close',
@@ -539,7 +560,7 @@ const T = {
   retired:'RIT', pit:'BOX', mapApprox:'Mappa approssimata: diventa precisa dopo la prima sessione su questo circuito.', mapNone:'Disegno della pista non disponibile.', mapOk:'Auto stimate dal cronometraggio ufficiale, precisione circa 10 m.', mapReal:'Posizioni vere delle auto, dalla sessione.', noMsg:'Ancora nessun messaggio.', locale:'it-IT',
   redH:'BANDIERA ROSSA', redP:'Gara sospesa: le auto sono ferme in corsia box, in pista non succede niente fino alla ripartenza.', restartIn:'Ripartenza fra', skipRestart:'⏩ Salta', gridH:'PARTENZA', gridP:'Auto schierate sulla griglia, semafori spenti fra', goStart:'⏩ Vai', goH:'VIA!', goP:'Primo giro: l’ordine si aggiorna a ogni passaggio cronometrato.',
   rpLoading:'Carico la gara della demo…', rpWhat:'replay del GP degli Stati Uniti 2025', rpFull:'versione completa', rpErr:'La demo non si è caricata. Riprova più tardi.',
-  tbLead:'Lotta in testa', tbInt:'Interv.', tbPace:'Passo', tbDp:'Δ passo', tbLeadN:'Interv. = distacco da chi è davanti, adesso. Passo = media degli ultimi 5 giri puliti; Δ passo: ▲ più veloce di chi è davanti, di tanto al giro.', tbTyres:'Gomme e soste', tbTop:'primi {n}', tbTyN:'Barra = gara, blocchi = treni di gomme (mescola e giri), riga bianca = giro attuale. Tutti nella scheda Strategia.', tbRcS:'ultimi messaggi', tbZs:'{n} in {q}', tbBest:'Miglior {q}', tbFrom:'dal {n}°', tbZn:'Distacco dal tempo del {n}° (l’ultimo che passa). Tempi della {q} in corso.', tbPole:'Lotta per la pole', tbGapP:'Distacco', tbPoleN:'Distacco dalla pole, tempi della Q3.', tbLr:'Long run', tbLrS:'serie migliore', tbAvg:'media', tbLrN:'Serie di almeno 5 giri puliti con le stesse gomme: la più veloce di ogni pilota. Contate da quando hai aperto l’app.', tbSec:'Settori, giro in corso', tbOn:'in pista: {n}', tbNoOn:'Nessuna auto in pista.', tbSecN:'Viola = migliore di tutti, verde = migliore personale, giallo = più lento; — = settore non ancora fatto.', tbKoN:'I più lenti della Q1, col loro tempo: non corrono la Q2.', tbKoN2:'Fuori in Q1 e Q2, col miglior tempo della parte in cui sono usciti.',
+  tbLead:'Lotta in testa', tbInt:'Interv.', tbPace:'Passo', tbDp:'Δ passo', tbLeadN:'Interv. = distacco da chi è davanti, adesso. Passo = media degli ultimi 5 giri puliti; Δ passo: ▲ più veloce di chi è davanti, di tanto al giro.', tbTyres:'Gomme e soste', tbTop:'primi {n}', tbTyN:'Barra = gara, blocchi = treni di gomme (mescola e giri), riga bianca = giro attuale. Tutti nella scheda Strategia.', tbRcS:'ultimi messaggi', tbZs:'{n} in {q}', tbBest:'Miglior {q}', tbFrom:'dal {n}°', tbZn:'Distacco dal tempo del {n}° (l’ultimo che passa). Tempi della {q} in corso.', tbPole:'Lotta per la pole', tbGapP:'Distacco', tbPoleN:'Distacco dalla pole, tempi della Q3.', tbLr:'Long run', tbLrS:'serie migliore', tbAvg:'media', tbLrN:'Serie di almeno 5 giri puliti con le stesse gomme: la più veloce di ogni pilota. Contate da quando hai aperto l’app.', tbSec:'Settori, giro in corso', tbOn:'in pista: {n}', tbNoOn:'Nessuna auto in pista.', tbSecN:'Viola = migliore di tutti, verde = migliore personale, giallo = più lento; — = settore non ancora fatto.', tbKoN:'I più lenti della Q1, col loro tempo: non corrono la Q2.', tbKoN2:'Fuori in Q1 e Q2, col miglior tempo della parte in cui sono usciti.', hdBest:'Migliore', hdPace5:'Passo 5', pvNext:'Anteprima · prossimo GP', pvOpen:'Apri l’anteprima →', pvMiss:'<b>Dato che manca.</b> Il calendario {y} non è ancora disponibile (Jolpica): qui compariranno il prossimo GP, il conto alla rovescia e l’anteprima della gara.',
   pace5:'Passo recente · i più veloci adesso', top10:'primi 10', fastestNow:'il più veloce', paceWait:'dopo 2 giri puliti', pace5s:'Passo recente', trackHide:'▴ nascondi', trackShow:'▾ mostra',
   hdSec:'Settori', hdLast:'Ult. giro', hdStops:'Soste', air:'aria', trk:'asfalto', dry:'asciutta', wet:'bagnata', rain:'pioggia', stale:'dati fermi da N s · ricollego…',
   uff:'Free to Race · non ufficiale, non associato alle società di Formula 1', cut:'zona eliminazione', koIn:'Eliminati in', koBoth:'Eliminati in Q1 e Q2', outIn:'Fuori in', open:'▾ apri', close:'▴ chiudi',
@@ -564,7 +585,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261215-002725';
+const BUILD = '20261215-005344';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1291,6 +1312,7 @@ function raceRows(ds){
   const gv = g => { g = String(g||'').trim(); const m = g.match(/^\+?(\d+)\s*L/i); return m ? 1e4*(+m[1]) : secs(g); };
   let gmx = 0; const gok = {};
   for(const d of ds){ if(d.pos===1 || d.out) continue; const v = gv(d.gap); gok[d.n] = v!=null && v >= gmx - 0.05; if(gok[d.n]) gmx = Math.max(gmx, v); }
+  if(TVR) return raceRowsV(ds, gok);
   return head + ds.map(d => {
     const sx = LAPS.sx[d.n] || [];
     const gap = d.pos===1 ? `<span class="g tn">Leader<small>&nbsp;</small></span>` : !d.out && !gok[d.n] ? `<span class="g tn dim">${t('gapNa')}<small>&nbsp;</small></span>`
@@ -1298,6 +1320,18 @@ function raceRows(ds){
     const sec = d.out ? `<span class="sx"><span class="tg">${t('retired')}</span></span>` : d.inPit ? `<span class="sx"><span class="tg box">${t('box')}</span></span>`
       : `<span class="sx">${[0,1,2].map(i => sx[i] && !secOld(d.n, sx[i].at) ? `<span class="c${sx[i].c}">${esc(sx[i].v)}</span>` : '<span class="ce">–</span>').join('')}</span>`;
     return `<div class="r1 ${selNum===d.n?'sel':''}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span>${gap}${sec}<span class="l tn ${d.lastOb?'ob':d.lastPb?'pb':''}">${esc(d.last)}</span><span class="ty tn">${tyreHtml(d, true, true)}</span><span class="so tn">${d.pits}</span></div>`;
+  }).join('');
+}
+// tablet in verticale (mockup app_tablet 3): una riga larga con squadra, distacco, intervallo, S1-S3, ultimo e miglior giro,
+// passo degli ultimi 5 giri puliti, gomma, soste. Stessi dati e stesse regole della riga del telefono (distacchi «—», secOld).
+function raceRowsV(ds, gok){
+  const head = `<div class="hd1 v"><span>P</span><span></span><span>${t('rDrv')}</span><span></span><span>${t('gap')}</span><span>${t('tbInt')}</span><span>S1</span><span>S2</span><span>S3</span><span>${t('hdLast')}</span><span>${t('hdBest')}</span><span>${t('hdPace5')}</span><span>${t('tyre')}</span><span>${t('hdStops')}</span></div>`;
+  return head + ds.map(d => {
+    const sx = LAPS.sx[d.n] || [], pc = d.out ? null : pace5(d.n);
+    const gap = d.pos===1 ? 'Leader' : !d.out && !gok[d.n] ? t('gapNa') : esc(d.gap);
+    const sec = d.out ? `<span class="sv"><span class="tg">${t('retired')}</span></span>` : d.inPit ? `<span class="sv"><span class="tg box">${t('box')}</span></span>`
+      : [0,1,2].map(i => sx[i] && !secOld(d.n, sx[i].at) ? `<span class="n tn c${sx[i].c}">${esc(sx[i].v)}</span>` : '<span class="n ce">–</span>').join('');
+    return `<div class="r1 v ${selNum===d.n?'sel':''}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span><span class="tm">${esc((d.team||'').replace(/ F1 Team$/,''))}</span><span class="n tn">${gap}</span><span class="n tn dim">${d.pos===1 || d.out ? '' : esc(d.int)}</span>${sec}<span class="l tn ${d.lastOb?'ob':d.lastPb?'pb':''}">${esc(d.last)}</span><span class="n tn bst">${esc(d.best)}</span><span class="n tn">${pc!=null ? fmtLap(pc) : ''}</span><span class="ty tn">${tyreHtml(d, true, true)}</span><span class="so tn">${d.pits}</span></div>`;
   }).join('');
 }
 // minisettori del giro in corso, con sotto il tempo di ogni settore: quello del giro prima resta grigio finche' non arriva il nuovo
@@ -1607,6 +1641,7 @@ function pvHtml(wk){
   const rp = prevYearRace(RIS.rplist || [], key, year);
   if(rp) h += `<a class="pvb" href="?replay=${encodeURIComponent(rp.name)}"><span class="i">▶</span><span><span class="kk">${t('pvRpK')}</span><b>${t('pvRp').replace('{y}', esc(rp.year))}</b></span></a>`;
   h += `<div class="bh"><b>${t('pvStrat').replace('{y}', y)}</b></div><div class="stl0">${t('pvStratN')}</div>${pvBars(g)}`;
+  const hA = h; h = '';
   h += `<div class="bh"><b>${t('pvBrief')}</b></div><div class="pvc">${pvStops(ps, x => (x.soste || []).length)}</div>`;
   if(g.in_breve && g.in_breve.gomme_al_via) h += `<div class="pvc"><span class="lb">${t('pvStart')}</span>${pvStart(g.in_breve.gomme_al_via)}</div>`;
   if(g.neutralizzazioni && g.neutralizzazioni.length) h += `<div class="pvc"><span class="lb">${pvNz(g.neutralizzazioni)}</span></div>`;
@@ -1631,7 +1666,7 @@ function pvHtml(wk){
       + `<div class="pvc">${pvStops(s.piloti, x => +x.n_soste || 0)}</div>`
       + (s.in_breve && s.in_breve.gomme_al_via ? `<div class="pvc"><span class="lb">${t('pvStart')}</span>${pvStart(s.in_breve.gomme_al_via)}</div>` : '') + `</div>`;
   }
-  return `<div class="wkw pv">${h}<div class="pvn">${t('pvSrc')}</div></div>`;
+  return TB ? `<div class="wkw pv c2"><div>${hA}</div><div>${h}<div class="pvn">${t('pvSrc')}</div></div></div>` : `<div class="wkw pv">${hA}${h}<div class="pvn">${t('pvSrc')}</div></div>`;
 }
 // SCHEDA WEEKEND (fuori sessione, dalle 00:00 del giorno delle Libere 1 alle 00:00 del lunedì dopo la gara, ora del telefono):
 // passo dei long run e degrado dell'ultima sessione di libere pubblicata (risultati: passo, degrado). Fuori dal weekend resta «Strategia».
@@ -1661,7 +1696,8 @@ function wkHtml(w){
   const after = nums.length ? t('wkPr') + ' ' + (nums.length > 1 ? nums.slice(0, -1).join(', ') + t('wkAnd') + nums[nums.length - 1] : nums[0]) : '';
   let h = `<div class="wkt"><div class="k">Weekend · ${esc(gpName(w.name))}</div><h2>${t('wkTitle')}</h2><p>${doc ? t('wkAfter').replace('{s}', after) : t('wkWait')}</p></div>`;
   if(doc) h += wkPace(doc, use);
-  return `<div class="wkw">${h + wkSets(w)}</div>`;
+  const sets = wkSets(w);
+  return TB && sets ? `<div class="wkw c2"><div>${h}</div><div>${sets}</div></div>` : `<div class="wkw">${h + sets}</div>`;
 }
 // set di gomme nuovi montati nel weekend (risultati/gomme.json, uno solo per l'ultimo weekend); solo i titolari dell'ultima sessione
 const WKG = {at: 0, d: null};
@@ -1704,13 +1740,18 @@ $('#tmapBar').onclick = () => { mapOpen = !mapOpen; store.set('ftr.tmap', mapOpe
 // lascia vedere mappa e classifica. body.tlr (in gara, finche' c'e' la mappa): classifica a sinistra con tutti i piloti,
 // mappa grande, sotto tre riquadri fissi (Lotta in testa, Gomme e soste, Direzione gara). Si ricalcola a ogni render e
 // a ogni cambio di misura (rotazione), senza ricaricare.
-let TL = false, TLR = false, tlKind = '', tlPart = 1;
+// TABLET IN VERTICALE (blocco 3, mockup 3): larghezza >= 700, altezza >= 900 e piu' alto che largo (body.tv). I telefoni
+// arrivano a ~440 px di larghezza, il tablet piu' piccolo (iPad mini) parte da 744: 700 li separa con margine; un telefono
+// girato non e' mai alto 900. Barra delle schede in basso come sul telefono, testata del tablet (body.tb, comune ai due versi).
+let TL = false, TLR = false, TV = false, TVR = false, TB = false, tlKind = '', tlPart = 1;
 function tlLayout(){
-  const on = innerWidth >= 900 && innerWidth > innerHeight && innerHeight >= 560, b = document.body, c = $('#conn');
-  if(on !== TL){ TL = on; b.classList.toggle('tl', on);
-    if(on) $('header').appendChild(c); else $('#rtBand').before(c);
-    geo = null; }
-  const r = on && !!tlKind;
+  const W = innerWidth, H = innerHeight, on = W >= 900 && W > H && H >= 560, tv = !on && W >= 700 && H >= 900 && H > W, b = document.body, c = $('#conn');
+  if(on !== TL){ TL = on; b.classList.toggle('tl', on); geo = null; }
+  if(tv !== TV){ TV = tv; b.classList.toggle('tv', tv); geo = null; }
+  if((on || tv) !== TB){ TB = on || tv; b.classList.toggle('tb', TB);
+    if(TB) $('header').appendChild(c); else $('#rtBand').before(c); }
+  const r = on && !!tlKind, rv = tv && !!tlKind;
+  if(rv !== TVR){ TVR = rv; b.classList.toggle('tvr', rv); geo = null; }
   if(r !== TLR){ TLR = r; b.classList.toggle('tlr', r); geo = null; }
   if(on){ const y = Math.round($('main').getBoundingClientRect().top) + 'px'; if(b.style.getPropertyValue('--tlTop') !== y) b.style.setProperty('--tlTop', y); }
 }
@@ -1787,9 +1828,9 @@ function tbxFit(box){
   }
 }
 $('#tbx').addEventListener('click', e => { const r = e.target.closest('.tbr[data-n]'); if(r) sheetOpen(r.dataset.n); });
-addEventListener('resize', () => { const a = TL, b = TLR; tlLayout(); if(a !== TL || b !== TLR) render(); });
+addEventListener('resize', () => { const a = TL, b = TLR, v = TV, w = TVR; tlLayout(); if(a !== TL || b !== TLR || v !== TV || w !== TVR){ render(); if(a !== TL || v !== TV) drawRis(); } });
 function placeMap(){
-  const inTimes = tab==='times' && (mapOpen || TLR) && isLive();
+  const inTimes = tab==='times' && (mapOpen || TLR || TVR) && isLive();
   const box = $('#mapBox'), target = inTimes ? $('#tmapSlot') : $('#mapHold');
   if(!inTimes && box.classList.contains('full')) mapFull(false);
   if(box.parentElement!==target) target.appendChild(box);
@@ -2892,7 +2933,7 @@ function chipFade(){ for(const c of document.querySelectorAll('#ris .chips')) c.
 document.addEventListener('scroll', e => { if(e.target && e.target.classList && e.target.classList.contains('chips')) chipFade(); }, true);
 addEventListener('resize', chipFade);
 async function drawRis(){
-  const box = $('#ris');
+  const box = $('#ris'); safe('tablet', tlLayout);   // due colonne sul tablet: il modo si sa gia' al primo disegno
   if(DEMO){ box.innerHTML = ''; return; }
   // senza i risultati (index.json non raggiungibile): prossima sessione e demo
   if(!RIS.ok){ box.innerHTML = (nextSess ? nextHtml(null) : `<div class="nxc"><div class="kick">${t('noSession')}</div><div class="l2">${t('loadingCal')}</div></div>`) + demoBtn() + `<div id="wdc">${wdcHtml()}</div><div class="uffI">${t('uff')}</div>`; chipFade(); return; }
@@ -2900,23 +2941,26 @@ async function drawRis(){
   const show = RIS.cur && wk.items.some(x => x.name === RIS.cur) ? RIS.cur : (wk.items.length ? wk.items[wk.items.length - 1].name : null);
   RIS.cur = show;
   const last = wk.same && wk.items.length ? wk.items[wk.items.length - 1] : null;
-  let h = nextHtml(wk) + (last && RIS.replays.has(last.name) ? lastBtn(last) : demoBtn());
+  const btn = last && RIS.replays.has(last.name) ? lastBtn(last) : demoBtn(), two = TB;   // tablet: due colonne (mockup app_tablet 4)
+  let h = nextHtml(wk) + (two ? '' : btn);
   if(wk.items.length) h += `<div class="rhd"><b>${last && show === last.name ? `${t('wkLast')} · ${esc(t('sess')[last.session]||last.session)}` : `${t(wk.same ? 'thisWk' : 'lastWk')} · ${esc(gpName(wk.items[0].meeting))}`}</b><a href="../risultati/${show ? '?s=' + encodeURIComponent(show) : ''}">${t('risAll')} →</a></div>`;
-  box.innerHTML = h + `<div id="risBody"></div><div id="wdc">${wdcHtml()}</div><div class="uffI">${t('uff')}</div>`; chipFade();
+  box.innerHTML = two ? `<div class="c2"><div class="cA">${h}<div id="risBody"></div></div><div class="cB">${btn}<div id="wdc">${wdcHtml()}</div>${pvTeaser()}</div></div><div class="uffI">${t('uff')}</div>`
+    : h + `<div id="risBody"></div><div id="wdc">${wdcHtml()}</div><div class="uffI">${t('uff')}</div>`; chipFade();
   if(!show) return;
   box.querySelectorAll('[data-ris]').forEach(b => b.classList.toggle('on', b.dataset.ris === show));
   try{
     const doc = RIS.docs[show] || (RIS.docs[show] = await (await fetch(`../risultati/${encodeURIComponent(show)}.json`, {cache:'no-cache'})).json());
     if(RIS.cur !== show) return;
     const body = $('#risBody'); if(!body) return;
-    if(RIS.full === show){   // ordine completo e il resto dei risultati, senza «Rivedi la sessione» (la demo sta sopra)
+    if(RIS.full === show || TL){   // tablet in orizzontale: ordine completo nella colonna di sinistra (mockup 4); in verticale i primi 5 come sul telefono   // ordine completo e il resto dei risultati, senza «Rivedi la sessione» (la demo sta sopra)
       FTRRis.render(body, doc, LANG, {sessName: t('sess')[doc.session] || doc.session, replay: null});
-      body.insertAdjacentHTML('beforeend', `<button class="less" data-full="0">${t('lessRows')}</button>`);
+      if(!TL) body.insertAdjacentHTML('beforeend', `<button class="less" data-full="0">${t('lessRows')}</button>`);
     } else { if(!document.getElementById('risCss')) FTRRis.render(document.createElement('div'), doc, LANG, {});   // lo stile delle tabelle lo mette risultati.js al primo disegno
       body.innerHTML = top5Html(doc) || (FTRRis.render(body, doc, LANG, {sessName: t('sess')[doc.session] || doc.session, replay: null}), body.innerHTML); }
   }catch(e){ const b = $('#risBody'); if(b) b.innerHTML = ''; }
 }
 $('#ris').addEventListener('click', e => {
+  if(e.target.closest('[data-pvopen]')){ e.preventDefault(); $('nav [data-tab="strat"]').click(); return; }
   const w = e.target.closest('[data-wdc]');
   if(w){ const v = w.dataset.wdc; if(v === 'all') WDC.all = !WDC.all; else WDC.tab = v; store.set('ftr.wdcTab', WDC.tab); drawWdc(); return; }
   const f = e.target.closest('[data-full]');
@@ -2929,8 +2973,23 @@ const TEAMC = {mercedes:'#00D7B6', ferrari:'#ED1131', red_bull:'#4781D7', mclare
   haas:'#9C9FA2', audi:'#F50537', sauber:'#01C00E', williams:'#1868DB', aston_martin:'#229971', cadillac:'#909090'};
 const TEAMN = {red_bull:'Red Bull Racing', rb:'Racing Bulls', haas:'Haas', alpine:'Alpine', cadillac:'Cadillac', sauber:'Sauber'};
 const teamName = c => TEAMN[c.constructorId] || String(c.name || '').replace(/ F1 Team$/, '');
+// tablet (mockup app_tablet 4): anteprima del prossimo GP sotto il Mondiale; senza calendario un segnaposto col dato che manca
+function pvTeaser(){
+  const w = weekend, y = new Date().getFullYear() + (new Date().getMonth() > 9 ? 1 : 0);
+  const body = w ? `<div class="l1" style="margin-top:6px"><b>${esc(gpName(w.name))}</b> · ${esc(w.circuit)}</div><a href="#" data-pvopen="1">${t('pvOpen')}</a>`
+    : `<div class="miss">${t('pvMiss').replace('{y}', y)}</div>`;
+  return `<div class="pvt"><b class="k">${t('pvNext')}</b>${body}</div>`;
+}
 function wdcHtml(){
   if(!WDC.d && !WDC.c) return '';
+  if(TB && WDC.d && WDC.c){   // tablet: piloti e costruttori uno accanto all'altro, primi 10 (tutti con «tutti»)
+    const tb = (drv, list) => `<table><tbody><tr><th>${t('rPos')}</th><th class="l">${t(drv ? 'rDrv' : 'wdcTeam')}</th><th>${t('rPts')}</th><th>${t('wdcWins')}</th></tr>${(WDC.all ? list : list.slice(0, 10)).map(x => {
+      const c = drv ? (x.Constructors || []).slice(-1)[0] || {} : x.Constructor || {};
+      const who = drv ? `<b>${esc(x.Driver.code || x.Driver.familyName)}</b> <span class="dim">${esc(teamName(c))}</span>` : `<b>${esc(teamName(c))}</b>`;
+      return `<tr><td>${esc(x.positionText || x.position)}</td><td class="l"><span class="sw" style="background:${TEAMC[c.constructorId] || '#555'}"></span>${who}</td><td class="pt">${esc(x.points)}</td><td class="dim">${esc(x.wins)}</td></tr>`; }).join('')}</tbody></table>`;
+    const after = WDC.round ? (WDC.races >= WDC.round ? t('wdcAfter').replace('{n}', WDC.races) : t('wdcAfter1')).replace('{r}', WDC.round) : '';
+    return `<div class="wdc" style="margin-top:14px"><div class="wh"><b>${t('wdcH')}</b><span>${after}</span>${WDC.d.length > 10 ? `<button data-wdc="all">${t(WDC.all ? 'wdcLess' : 'wdcAll')}</button>` : ''}</div><div class="w2">${tb(true, WDC.d)}${tb(false, WDC.c)}</div></div>`;
+  }
   const drv = WDC.tab !== 'c' && !!WDC.d, list = drv ? WDC.d : WDC.c; if(!list || !list.length) return '';
   const lead = +list[0].points, rows = (WDC.all ? list : list.slice(0, 5)).map(x => {
     const c = drv ? (x.Constructors || []).slice(-1)[0] || {} : x.Constructor || {}, gap = +x.points - lead;
