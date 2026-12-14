@@ -411,6 +411,12 @@ body.tlr #tbx{display:grid;grid-column:2;grid-row:2;grid-template-columns:repeat
 .tbn{font-size:10.5px;line-height:1.3;color:var(--dim2);padding:5px 10px 7px;border-top:1px solid var(--line2)}
 .tbS .pc{text-align:right;font-size:12px}.tbS .so{text-align:center;font-weight:700;font-size:12px}
 .tbR .msg{padding:6px 10px;font-size:12px;line-height:1.3}.tbR .msg .w{font-size:10px;min-width:36px}
+/* blocco 2 (qualifica e libere): zona eliminazione o pole o long run, settori del giro in corso, eliminati */
+.tbZ .tbr,.tbZ .tbc{grid-template-columns:16px 3px 30px minmax(0,1fr) 50px 34px}.tbLR .tbr,.tbLR .tbc{grid-template-columns:16px 3px 30px minmax(0,1fr) 30px 56px}
+.tbSe .tbr,.tbSe .tbc{grid-template-columns:16px 3px 30px repeat(3,minmax(0,1fr))}.tbK .tbr{grid-template-columns:16px 3px 30px minmax(0,1fr)}
+.tbr.dz{background:#2a0d10}.tbr.dz .p{color:#ff6b6b}.tbr .pole{color:var(--purple);font-weight:700}.tbr .ty .ti{width:18px;height:18px;border-width:2px;font-size:9px}
+body.tlr .q3>.ms .sg{flex:1 1 0!important}body.tlr .q3 .sg .tm{font-size:10.5px}   /* Q3 nella colonna da 360 px: tre settori uguali, i tempi non si sovrappongono */
+.tbcut{padding:0 10px}.tbsub{font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;padding:5px 10px 3px;border-bottom:1px solid var(--line2)}
 </style>
 <script data-goatcounter="https://freetorace.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -497,7 +503,7 @@ const T = {
   retired:'OUT', pit:'PIT', mapApprox:'Approximate map: it gets precise after the first session on this circuit.', mapNone:'Track layout not available.', mapOk:'Cars estimated from the official timing, about 10 m accuracy.', mapReal:'Real car positions, from the session.', noMsg:'No messages yet.', locale:'en-GB',
   redH:'RED FLAG', redP:'Race suspended: the cars are parked in the pit lane, nothing happens on track until the restart.', restartIn:'Restart in', skipRestart:'⏩ Skip', gridH:'START', gridP:'Cars on the grid, lights out in', goStart:'⏩ Go', goH:'LIGHTS OUT!', goP:'First lap: the order updates at every timing point.',
   rpLoading:'Loading the demo race…', rpWhat:'2025 United States GP replay', rpFull:'full version', rpErr:'The demo could not load. Try again later.',
-  tbLead:'Battle for the lead', tbInt:'Int.', tbPace:'Pace', tbDp:'Δ pace', tbLeadN:'Int. = gap to the car ahead, now. Pace = average of the last 5 clean laps; Δ pace: ▲ faster than the car ahead, by this much per lap.', tbTyres:'Tyres and stops', tbTop:'top {n}', tbTyN:'Bar = race, blocks = tyre sets (compound and laps), white line = current lap. Everyone in the Strategy tab.', tbRcS:'latest messages',
+  tbLead:'Battle for the lead', tbInt:'Int.', tbPace:'Pace', tbDp:'Δ pace', tbLeadN:'Int. = gap to the car ahead, now. Pace = average of the last 5 clean laps; Δ pace: ▲ faster than the car ahead, by this much per lap.', tbTyres:'Tyres and stops', tbTop:'top {n}', tbTyN:'Bar = race, blocks = tyre sets (compound and laps), white line = current lap. Everyone in the Strategy tab.', tbRcS:'latest messages', tbZs:'{n} to {q}', tbBest:'Best {q}', tbFrom:'to P{n}', tbZn:'Gap to the time of P{n} (the last one through). {q} times.', tbPole:'Fight for pole', tbGapP:'Gap', tbPoleN:'Gap to pole, Q3 times.', tbLr:'Long runs', tbLrS:'best series', tbAvg:'avg', tbLrN:'Series of at least 5 clean laps on the same tyres: each driver’s fastest. Counted from when you opened the app.', tbSec:'Sectors, current lap', tbOn:'on track: {n}', tbNoOn:'No cars on track.', tbSecN:'Purple = fastest overall, green = personal best, yellow = slower; — = sector not done yet.', tbKoN:'The slowest in Q1, with their time: they do not run in Q2.', tbKoN2:'Out in Q1 and Q2, with their best time in that part.',
   pace5:'Recent pace · fastest now', top10:'top 10', fastestNow:'fastest', paceWait:'after 2 clean laps', pace5s:'Recent pace', trackHide:'▴ hide', trackShow:'▾ show',
   hdSec:'Sectors', hdLast:'Last lap', hdStops:'Stops', air:'air', trk:'track', dry:'dry', wet:'wet', rain:'rain', stale:'data stopped N s ago · reconnecting…',
   uff:'Free to Race · unofficial, not associated with the Formula 1 companies', cut:'elimination zone', koIn:'Knocked out in', koBoth:'Knocked out in Q1 and Q2', outIn:'Out in', open:'▾ open', close:'▴ close',
@@ -532,7 +538,7 @@ const T = {
   retired:'RIT', pit:'BOX', mapApprox:'Mappa approssimata: diventa precisa dopo la prima sessione su questo circuito.', mapNone:'Disegno della pista non disponibile.', mapOk:'Auto stimate dal cronometraggio ufficiale, precisione circa 10 m.', mapReal:'Posizioni vere delle auto, dalla sessione.', noMsg:'Ancora nessun messaggio.', locale:'it-IT',
   redH:'BANDIERA ROSSA', redP:'Gara sospesa: le auto sono ferme in corsia box, in pista non succede niente fino alla ripartenza.', restartIn:'Ripartenza fra', skipRestart:'⏩ Salta', gridH:'PARTENZA', gridP:'Auto schierate sulla griglia, semafori spenti fra', goStart:'⏩ Vai', goH:'VIA!', goP:'Primo giro: l’ordine si aggiorna a ogni passaggio cronometrato.',
   rpLoading:'Carico la gara della demo…', rpWhat:'replay del GP degli Stati Uniti 2025', rpFull:'versione completa', rpErr:'La demo non si è caricata. Riprova più tardi.',
-  tbLead:'Lotta in testa', tbInt:'Interv.', tbPace:'Passo', tbDp:'Δ passo', tbLeadN:'Interv. = distacco da chi è davanti, adesso. Passo = media degli ultimi 5 giri puliti; Δ passo: ▲ più veloce di chi è davanti, di tanto al giro.', tbTyres:'Gomme e soste', tbTop:'primi {n}', tbTyN:'Barra = gara, blocchi = treni di gomme (mescola e giri), riga bianca = giro attuale. Tutti nella scheda Strategia.', tbRcS:'ultimi messaggi',
+  tbLead:'Lotta in testa', tbInt:'Interv.', tbPace:'Passo', tbDp:'Δ passo', tbLeadN:'Interv. = distacco da chi è davanti, adesso. Passo = media degli ultimi 5 giri puliti; Δ passo: ▲ più veloce di chi è davanti, di tanto al giro.', tbTyres:'Gomme e soste', tbTop:'primi {n}', tbTyN:'Barra = gara, blocchi = treni di gomme (mescola e giri), riga bianca = giro attuale. Tutti nella scheda Strategia.', tbRcS:'ultimi messaggi', tbZs:'{n} in {q}', tbBest:'Miglior {q}', tbFrom:'dal {n}°', tbZn:'Distacco dal tempo del {n}° (l’ultimo che passa). Tempi della {q} in corso.', tbPole:'Lotta per la pole', tbGapP:'Distacco', tbPoleN:'Distacco dalla pole, tempi della Q3.', tbLr:'Long run', tbLrS:'serie migliore', tbAvg:'media', tbLrN:'Serie di almeno 5 giri puliti con le stesse gomme: la più veloce di ogni pilota. Contate da quando hai aperto l’app.', tbSec:'Settori, giro in corso', tbOn:'in pista: {n}', tbNoOn:'Nessuna auto in pista.', tbSecN:'Viola = migliore di tutti, verde = migliore personale, giallo = più lento; — = settore non ancora fatto.', tbKoN:'I più lenti della Q1, col loro tempo: non corrono la Q2.', tbKoN2:'Fuori in Q1 e Q2, col miglior tempo della parte in cui sono usciti.',
   pace5:'Passo recente · i più veloci adesso', top10:'primi 10', fastestNow:'il più veloce', paceWait:'dopo 2 giri puliti', pace5s:'Passo recente', trackHide:'▴ nascondi', trackShow:'▾ mostra',
   hdSec:'Settori', hdLast:'Ult. giro', hdStops:'Soste', air:'aria', trk:'asfalto', dry:'asciutta', wet:'bagnata', rain:'pioggia', stale:'dati fermi da N s · ricollego…',
   uff:'Free to Race · non ufficiale, non associato alle società di Formula 1', cut:'zona eliminazione', koIn:'Eliminati in', koBoth:'Eliminati in Q1 e Q2', outIn:'Fuori in', open:'▾ apri', close:'▴ chiudi',
@@ -557,7 +563,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261214-234815';
+const BUILD = '20261215-001716';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1134,13 +1140,13 @@ function render(){
   safe('passo', () => { $('#paceBox').innerHTML = !fin2 && (kind==='race' || kind==='fp') ? paceHtml(ds) : ''; });
   $('#tmap').style.display = live && !fin2 ? '' : 'none';
   $('#tmapBar b').textContent = mapOpen ? t('trackHide') : t('trackShow');
-  tlRace = kind==='race' && !fin2; safe('tablet', tlLayout);
+  tlKind = fin2 ? '' : kind; tlPart = part; safe('tablet', tlLayout);
   safe('righe', () => { $('#rows').innerHTML = kind==='race' ? raceRows(ds) : kind==='quali' ? (part>=3 ? q3Html(ds) : qualiHtml(ds, part)) : kind==='fp' ? fpHtml(ds) : ''; });
   $('#uffT').style.display = live ? '' : 'none';
   safe('scheda', () => sheetRender(ds, race));
   safe('segui', folKeep);
   safe('mappa', placeMap);
-  safe('riquadri', () => tbxRender(ds));
+  safe('riquadri', () => tbxRender(ds, kind, part));
   $('#idle').innerHTML = live ? '' : idleHtml();
   $('#ris').style.display = live || DEMO ? 'none' : '';
   safe('strategia', () => stratRender(ds, kind));
@@ -1697,30 +1703,79 @@ $('#tmapBar').onclick = () => { mapOpen = !mapOpen; store.set('ftr.tmap', mapOpe
 // lascia vedere mappa e classifica. body.tlr (in gara, finche' c'e' la mappa): classifica a sinistra con tutti i piloti,
 // mappa grande, sotto tre riquadri fissi (Lotta in testa, Gomme e soste, Direzione gara). Si ricalcola a ogni render e
 // a ogni cambio di misura (rotazione), senza ricaricare.
-let TL = false, TLR = false, tlRace = false;
+let TL = false, TLR = false, tlKind = '', tlPart = 1;
 function tlLayout(){
   const on = innerWidth >= 900 && innerWidth > innerHeight && innerHeight >= 560, b = document.body, c = $('#conn');
   if(on !== TL){ TL = on; b.classList.toggle('tl', on);
     if(on) $('header').appendChild(c); else $('#rtBand').before(c);
     geo = null; }
-  const r = on && tlRace;
+  const r = on && !!tlKind;
   if(r !== TLR){ TLR = r; b.classList.toggle('tlr', r); geo = null; }
   if(on){ const y = Math.round($('main').getBoundingClientRect().top) + 'px'; if(b.style.getPropertyValue('--tlTop') !== y) b.style.setProperty('--tlTop', y); }
 }
-function tbxRender(ds){
+function tbxRender(ds, kind, part){
   const box = $('#tbx');
   if(!TLR){ if(box._h){ box.innerHTML = ''; box._h = ''; } return; }
+  const h = kind==='race' ? tbxRace(ds) : tbxQf(ds, kind, part);
+  if(box._h !== h){ box.innerHTML = h; box._h = h; }
+  tbxFit(box);
+}
+function tbxRace(ds){
   const fd = v => v==null ? '—' : `<span class="${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '▲' : '▼'} ${Math.abs(v).toFixed(2)}</span>`;
   const sel = d => selNum===d.n ? ' sel' : '';
   const top = ds.slice(0, 5).map((d, i) => { const pd = pace5(d.n), a = i ? ds[i-1] : null, pa = a ? pace5(a.n) : null;
     return `<div class="tbr${sel(d)}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span><span class="v tn">${i ? esc(d.int || t('gapNa')) : 'Leader'}</span><span class="v tn">${pd!=null ? fmtLap(pd) : '—'}</span><span class="v tn">${i && pd!=null && pa!=null ? fd(pa - pd) : ''}</span></div>`; }).join('');
   const lc = ST.LapCount || {}, cur = +lc.CurrentLap || 0, tot = Math.max(+lc.TotalLaps || 0, cur, 1);
   const st = ds.map(d => srowHtml(d, cur, tot, true).replace('class="srow"', `class="tbr${sel(d)}"`)).join('');
-  const ms = asList((ST.RaceControlMessages||{}).Messages).slice(-12).reverse();
   const h = `<div class="tbb tbL"><div class="tbh"><b>${t('tbLead')}</b><span>${t('nowI')}</span></div><div class="tbc"><span></span><span></span><span></span><span class="v">${t('tbInt')}</span><span class="v">${t('tbPace')}</span><span class="v">${t('tbDp')}</span></div><div class="tbl" data-fit="1">${top}</div><div class="tbn">${t('tbLeadN')}</div></div>`
     + `<div class="tbb tbS"><div class="tbh"><b>${t('tbTyres')}</b><span data-top="1"></span></div><div class="tbc"><span>P</span><span></span><span></span><span></span><span class="v">${t('stPace')}</span><span class="v">${t('stStops')}</span></div><div class="tbl" data-fit="1">${st}</div><div class="tbn">${t('tbTyN')}</div></div>`
-    + `<div class="tbb tbR"><div class="tbh"><b>${t('tRc')}</b><span>${t('tbRcS')}</span></div><div class="tbl sc">${ms.map(rcMsg).join('') || `<div class="note">${t('noMsg')}</div>`}</div></div>`;
-  if(box._h !== h){ box.innerHTML = h; box._h = h; }
+    + tbxRc();
+  return h;
+}
+const tbxRc = () => { const ms = asList((ST.RaceControlMessages||{}).Messages).slice(-12).reverse();
+  return `<div class="tbb tbR"><div class="tbh"><b>${t('tRc')}</b><span>${t('tbRcS')}</span></div><div class="tbl sc">${ms.map(rcMsg).join('') || `<div class="note">${t('noMsg')}</div>`}</div></div>`; };
+// qualifica e libere (blocco 2, mockup app_tablet 2): zona eliminazione (Q1/Q2) o lotta per la pole (Q3) o long run (libere);
+// settori del giro in corso delle auto in pista; eliminati delle parti prima (Q2/Q3) o direzione gara (Q1, libere)
+function tbxQf(ds, kind, part){
+  const sel = d => selNum===d.n ? ' sel' : '', act = ds.filter(d => !d.ko);
+  const row = (d, cells, x='') => `<div class="tbr${sel(d)}${x}" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span>${cells}</div>`;
+  const box = (c, title, sub, head, body, note, fit=true) => `<div class="tbb ${c}"><div class="tbh"><b>${title}</b><span>${sub}</span></div>${head}<div class="tbl${fit ? '" data-fit="1' : ' sc'}">${body}</div>${note ? `<div class="tbn">${note}</div>` : ''}</div>`;
+  const hd = cs => `<div class="tbc"><span></span><span></span><span></span>${cs.map(x => `<span class="v">${x}</span>`).join('')}</div>`;
+  const dlt = v => v==null ? '<span class="v tn">—</span>' : `<span class="v tn ${v > 0.0005 ? 'dn' : 'up'}">${v > 0.0005 ? '+' : v < -0.0005 ? '−' : ''}${Math.abs(v).toFixed(3)}</span>`;
+  const ty = d => `<span class="ty">${tyreHtml(d)}</span>`;
+  let a = '';
+  if(kind==='quali' && part < 3){
+    const ne = noEntries(ds.length), passN = ne[part] || 0, q = `Q${part}`, ref = act[passN-1] ? secs(partBest(act[passN-1], part)) : null;
+    const pick = act.filter(d => d.pos >= passN-2 && d.pos <= passN+2);
+    let cut = false;
+    const body = pick.map(d => { const x = secs(partBest(d, part)), dz = d.pos > passN;
+      const line = dz && !cut ? (cut = true, `<div class="cut tbcut">${t('cut')} ${q}</div>`) : '';
+      return line + row(d, `<span class="v tn">${esc(partBest(d, part)) || '—'}</span>${x!=null && ref!=null ? dlt(x - ref) : '<span class="v tn">—</span>'}${ty(d)}`, dz ? ' dz' : ''); }).join('');
+    a = box('tbZ', `${t('cut')} ${q}`, t('tbZs').replace('{n}', passN).replace('{q}', `Q${part+1}`), hd([t('tbBest').replace('{q}', q), t('tbFrom').replace('{n}', passN), '']), body, t('tbZn').replace('{n}', passN).replace('{q}', q), false);
+  } else if(kind==='quali'){
+    let pp = null; for(const d of act){ const b = secs(partBest(d, 3)); if(b!=null && (pp==null || b<pp)) pp = b; }
+    a = box('tbZ', t('tbPole'), 'Q3', hd([t('tbBest').replace('{q}', 'Q3'), t('tbGapP'), '']), act.map(d => { const x = secs(partBest(d, 3));
+      return row(d, `<span class="v tn">${esc(partBest(d, 3)) || '—'}</span>${x!=null && pp!=null ? (x===pp ? `<span class="v tn pole">${t('pole')}</span>` : dlt(x - pp)) : '<span class="v tn">—</span>'}${ty(d)}`); }).join(''), t('tbPoleN'));
+  } else {
+    const lr = ds.map(d => { const r = longRuns(d.n).sort((x, y) => x.avg - y.avg)[0]; return r ? [d, r] : null; }).filter(Boolean).sort((x, y) => x[1].avg - y[1].avg);
+    a = box('tbZ tbLR', t('tbLr'), t('tbLrS'), hd([t('tyre'), t('lapsU'), t('tbAvg')]), lr.map(([d, r], i) =>
+      `<div class="tbr${sel(d)}" data-n="${esc(d.n)}"><span class="p tn">${i+1}</span><span class="bar" style="background:${d.color}"></span><span class="t">${esc(d.tla)}</span><span class="ty">${tyreHtml({tyre:r.c}, false)}</span><span class="v tn">${r.n}</span><span class="v tn">${fmtLap(r.avg)}</span></div>`).join('') || `<div class="note">${t('stNone')}</div>`, t('tbLrN'));
+  }
+  const on = ds.filter(d => !d.inPit && !d.out && !d.ko);
+  const sc = d => [0,1,2].map(i => { const s = d.sec[i] || {}; return s.v ? `<span class="v tn c${s.of ? 'p' : s.pf ? 'g' : 'y'}">${esc(s.v)}</span>` : '<span class="v tn dim">—</span>'; }).join('');
+  const b = box('tbSe', t('tbSec'), t('tbOn').replace('{n}', on.length), hd(['S1', 'S2', 'S3']), on.map(d => row(d, sc(d))).join('') || `<div class="note">${t('tbNoOn')}</div>`, t('tbSecN'));
+  let c;
+  if(kind==='quali' && part > 1){
+    const ne = noEntries(ds.length), kos = ds.filter(d => d.ko), o2 = kos.filter(d => d.pos <= ne[1]), o1 = kos.filter(d => d.pos > ne[1]);
+    const er = (d, q) => row(d, `<span class="v tn">${esc(partBest(d, q)) || '—'}</span>`);
+    const lb = q => `<div class="tbsub">${t('outIn')} ${q}</div>`;
+    const body = part > 2 ? (o2.length ? lb('Q2') + o2.map(d => er(d, 2)).join('') : '') + (o1.length ? lb('Q1') + o1.map(d => er(d, 1)).join('') : '') : o1.concat(o2).map(d => er(d, 1)).join('');
+    c = box('tbK', part > 2 ? t('koBoth') : `${t('koIn')} Q1`, part > 2 ? 'Q1 · Q2' : 'Q1', '', body || `<div class="note">—</div>`, t(part > 2 ? 'tbKoN2' : 'tbKoN'), false);
+  } else c = tbxRc();
+  return a + b + c;
+}
+// righe intere soltanto nei riquadri che non scorrono; barre degli stint con la lettera (sbarFit)
+function tbxFit(box){
   // righe intere soltanto: si mostrano quelle che ci stanno (mockup: la 6a riga di Gomme e soste era tagliata a meta')
   for(const l of box.querySelectorAll('[data-fit]')){
     const rs = l.querySelectorAll('.tbr'); if(!rs.length) continue;
