@@ -415,7 +415,8 @@ body.tlr #tbx{display:grid;grid-column:2;grid-row:2;grid-template-columns:repeat
 .tbZ .tbr,.tbZ .tbc{grid-template-columns:16px 3px 30px minmax(0,1fr) 50px 34px}.tbLR .tbr,.tbLR .tbc{grid-template-columns:16px 3px 30px minmax(0,1fr) 30px 56px}
 .tbSe .tbr,.tbSe .tbc{grid-template-columns:16px 3px 30px repeat(3,minmax(0,1fr))}.tbK .tbr{grid-template-columns:16px 3px 30px minmax(0,1fr)}
 .tbr.dz{background:#2a0d10}.tbr.dz .p{color:#ff6b6b}.tbr .pole{color:var(--purple);font-weight:700}.tbr .ty .ti{width:18px;height:18px;border-width:2px;font-size:9px}
-body.tlr .q3>.ms .sg{flex:1 1 0!important}body.tlr .q3 .sg .tm{font-size:10.5px}   /* Q3 nella colonna da 360 px: tre settori uguali, i tempi non si sovrappongono */
+.q3>.ms .sg{flex:1 1 0!important}.q3 .sg .tm{font-size:10.5px}   /* Q3 (telefono e tablet, 15.12 Nikita): tre settori uguali e tempi a 10,5 px, il tempo di S1 non copre l'etichetta S2 */
+body.tl #rows>.kol{display:none}   /* Q2 sul tablet in orizzontale: gli eliminati di Q1 stanno nel terzo riquadro (la riga in fondo era doppia e tagliata dal pie' di pagina) */
 .tbcut{padding:0 10px}.tbsub{font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;padding:5px 10px 3px;border-bottom:1px solid var(--line2)}
 </style>
 <script data-goatcounter="https://freetorace.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -563,7 +564,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261215-001716';
+const BUILD = '20261215-002725';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1578,7 +1579,7 @@ function pvBars(g){
   for(const d of ord){
     let at = 1;
     const bl = (d.stint || []).map(s => { const pad = s.da > at ? `<i style="width:${((s.da - at)/tot*100).toFixed(2)}%;background:transparent"></i>` : '', n = s.a - s.da + 1, w = n/tot*100; at = s.a + 1;
-      return pad + `<i class="${s.nuovo === false ? 'u' : ''}" style="width:${w.toFixed(2)}%;background:${tyreBg(s.mescola)}">${w > 7 ? (TYRE[s.mescola] ? TYRE[s.mescola][1] : '') + n : ''}</i>`; }).join('');
+      return pad + `<i class="${s.nuovo === false ? 'u' : ''}" style="width:${w.toFixed(2)}%;background:${tyreBg(s.mescola)}">${(TYRE[s.mescola] ? TYRE[s.mescola][1] : '') + n}</i>`; }).join('');
     const st = d.stato === 'Disqualified' ? t('pvDsq') : d.stato === 'Did not start' ? t('pvDns') : t('retired');
     const right = d.classificato ? (d.partenza === 0 ? t('pvPL') : d.partenza || '') : st;
     const ns = d.soste ? d.soste.length : d.n_soste != null ? d.n_soste : '';
