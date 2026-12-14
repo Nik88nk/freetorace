@@ -557,7 +557,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261214-231623';
+const BUILD = '20261214-234815';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1472,10 +1472,10 @@ const tyreBg = c => TYRE[c] ? TYRE[c][0] : '#5d6577';
 function stratRace(ds){
   const lc = ST.LapCount || {}, cur = +lc.CurrentLap || 0, tot = Math.max(+lc.TotalLaps || 0, cur, 1);
   let h = `<div class="stl0">${t('stRace')}</div><div class="shd"><span>P</span><span></span><span></span><span></span><span>${t('stPace')}</span><span>${t('stStops')}</span></div>`;
-  for(const d of ds) h += srowHtml(d, cur, tot);
+  for(const d of ds) h += srowHtml(d, cur, tot, true);
   return h;
 }
-function srowHtml(d, cur, tot, all){   // all (tablet): etichetta su ogni blocco, poi tbxRender la accorcia
+function srowHtml(d, cur, tot, all){   // all: etichetta su ogni blocco, poi sbarFit la accorcia (mescole sempre con la lettera)
     const tr = trains(d); let start = 0;
     const blocks = tr.map((x, i) => { const w = x.laps/tot*100; if(i < tr.length-1) start += x.laps;
       return `<i style="width:${w.toFixed(2)}%;background:${tyreBg(x.c)}" title="${esc((t('cmp')[x.c] || x.c) + ' · ' + x.laps + ' ' + t('lapsU') + (x.nw ? '' : ' · ' + t('usedAge').replace('{n}', x.age0)))}">${all || w > 7 ? (TYRE[x.c] ? TYRE[x.c][1] : '') + x.laps : ''}</i>`; }).join('');
@@ -1511,13 +1511,30 @@ function stratQ(ds){
   return `<div class="stl0">${t('stQ')}</div>` + ds.map(d => { const tr = trains(d);
     return `<div class="lr" data-n="${esc(d.n)}"><span class="p tn">${d.pos<99?d.pos:''}</span><span style="height:16px;border-radius:2px;background:${d.color}"></span><span class="t">${esc(d.tla)}</span><span class="runs">${tr.map(x => `<span class="run${x.nw?'':' u'}">${tyreHtml({tyre:x.c}, false)}<b class="tn">${x.laps}</b><small>${x.nw ? t('newU') : t('usedU')}</small></span>`).join('') || '—'}</span></div>`; }).join('');
 }
+// barre degli stint (Strategia e Gomme e soste): mescola e giri se ci stanno interi, altrimenti la sola lettera; se nemmeno
+// quella ci sta, il blocco si allarga quanto serve (almeno 9 px) e il blocco prima (o, per il primo, quello dopo) si
+// accorcia d'altrettanto: la fine resta sul giro attuale e le mescole hanno sempre la lettera; i giri restano nel title
+function sbarFit(root){
+  if(!root || !root.offsetParent) return;
+  // misure in frazioni di pixel (scrollWidth arrotonda e lasciava passare una lettera tagliata di mezzo pixel); ~0,5 px di
+  // margine per lato, il bordo destro del blocco e' 2 px
+  const rg = document.createRange(), tw = e => { rg.selectNodeContents(e); return rg.getBoundingClientRect().width; };
+  for(const i of root.querySelectorAll('.sbar i')){ if(i.dataset.f || !i.textContent || !i.offsetParent) continue;
+    const w = i.getBoundingClientRect().width; if(tw(i) + 2.5 <= w) continue;
+    i.dataset.f = 1; const k = i.textContent.match(/^\D+/); i.textContent = k ? k[0] : '';
+    const need = k ? Math.max(9, Math.ceil(tw(i) + 3.5)) : 0, x = need - w;
+    if(x > 0){ const pv = i.previousElementSibling && i.previousElementSibling.tagName==='I' ? i.previousElementSibling : i.nextElementSibling && i.nextElementSibling.tagName==='I' ? i.nextElementSibling : null;
+      i.style.minWidth = need + 'px'; if(pv) pv.style.width = `calc(${pv.style.width} - ${x.toFixed(1)}px)`; } }
+}
 function stratRender(ds, kind){
   const box = $('#strat');
   const w = kind ? null : wkCur(), nb = $('nav [data-tab="strat"] em');
   const p = kind || w || DEMO || !weekend ? null : weekend, lb = w ? 'tWk' : p ? 'tPv' : 'tStrat';
   if(nb && nb.dataset.t !== lb){ nb.dataset.t = lb; nb.innerHTML = t(lb); }
   const h = kind==='race' ? stratRace(ds) : kind==='fp' ? stratFp(ds) : kind==='quali' ? stratQ(ds) : w ? wkHtml(w) : p ? pvHtml(p) : `<div class="note" style="padding:24px 12px">${t('stIdle')}</div>`;
-  if(box._h !== h){ box.innerHTML = h; box._h = h; }
+  const W = box.clientWidth;   // a ogni cambio di larghezza (rotazione) si ridisegna, poi sbarFit sulle misure nuove
+  if(box._h !== h || (W && box._w !== W)){ box.innerHTML = h; box._h = h; }
+  if(W){ box._w = W; sbarFit(box); }
 }
 // SCHEDA ANTEPRIMA (fuori sessione, dal lunedì dopo la gara alle 00:00 fino al weekend dopo; mockup app_schede 1b):
 // la gara dell'anno prima sullo stesso circuito da risultati/anteprima/<circuit_key>.json (strumenti/anteprima.py),
@@ -1709,13 +1726,7 @@ function tbxRender(ds){
     const rs = l.querySelectorAll('.tbr'); if(!rs.length) continue;
     const n = Math.max(1, Math.floor((l.clientHeight + 0.5) / (rs[0].offsetHeight || 26)));
     rs.forEach((r, i) => { const v = i < n ? '' : 'none'; if(r.style.display !== v) r.style.display = v; });
-    // mescola e giri se ci stanno interi, altrimenti la sola lettera; se nemmeno quella ci sta, il blocco si allarga fino
-    // a 9 px e il blocco prima si accorcia d'altrettanto (la fine resta sul giro attuale): le mescole hanno sempre la
-    // lettera, i giri restano nel title
-    for(const i of l.querySelectorAll('.sbar i')){ if(!i.textContent || i.scrollWidth <= i.clientWidth) continue;
-      const k = i.textContent.match(/^\D+/); i.textContent = k ? k[0] : '';
-      if(k && i.scrollWidth > i.clientWidth){ const x = 9 - i.offsetWidth, pv = i.previousElementSibling;
-        i.style.minWidth = '9px'; if(x > 0 && pv && pv.tagName==='I') pv.style.width = `calc(${pv.style.width} - ${x}px)`; } }
+    sbarFit(l);
     const lb = l.parentElement.querySelector('[data-top]'); if(lb){ const x = t('tbTop').replace('{n}', Math.min(n, rs.length)); if(lb.textContent !== x) lb.textContent = x; }
   }
 }
@@ -2473,7 +2484,7 @@ $('#bugBtn').onclick = e => {
 $('#v3d').onclick = () => { view3d=!view3d; store.set('ftr.v3d', view3d?'1':'0'); geo=null; $('#v3d').classList.toggle('on', view3d); };
 
 // ---------------- schede, ritardo, lingua ----------------
-$$('nav [data-tab]').forEach(b => b.onclick = () => { tab=b.dataset.tab; $$('nav [data-tab]').forEach(x=>x.classList.toggle('on',x===b)); $$('.pane').forEach(p=>p.classList.toggle('on', p.id==='p-'+tab)); placeMap(); if(tab==='rc') renderRc(); });
+$$('nav [data-tab]').forEach(b => b.onclick = () => { tab=b.dataset.tab; $$('nav [data-tab]').forEach(x=>x.classList.toggle('on',x===b)); $$('.pane').forEach(p=>p.classList.toggle('on', p.id==='p-'+tab)); placeMap(); if(tab==='rc') renderRc(); if(tab==='strat') render(); });   // strat: le barre si adattano solo quando si vedono (sbarFit)
 // demo e replay si aprono sui tempi, dove in cima c'e' la mappa
 function showDelay(){ $('#delayV').textContent = fmtD(delay); showEff(); }
 // tasti del ritardo (barra, pannello, impostazioni): un solo ascoltatore, i pulsanti del pannello si ridisegnano
