@@ -586,7 +586,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261215-223720';
+const BUILD = '20261215-233359';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -2981,6 +2981,8 @@ const TEAMC = {mercedes:'#00D7B6', ferrari:'#ED1131', red_bull:'#4781D7', mclare
   haas:'#9C9FA2', audi:'#F50537', sauber:'#01C00E', williams:'#1868DB', aston_martin:'#229971', cadillac:'#909090'};
 const TEAMN = {red_bull:'Red Bull Racing', rb:'Racing Bulls', haas:'Haas', alpine:'Alpine', cadillac:'Cadillac', sauber:'Sauber'};
 const teamName = c => TEAMN[c.constructorId] || String(c.name || '').replace(/ F1 Team$/, '');
+// squadra del pilota: quella dell'ultima gara corsa (Jolpica elenca le squadre della stagione in ordine alfabetico, non cronologico: LAW 2026 risultava Red Bull)
+const dTeam = x => (WDC.last && WDC.last[x.Driver.driverId]) || (x.Constructors || []).slice(-1)[0] || {};
 // tablet (mockup app_tablet 4): anteprima del prossimo GP sotto il Mondiale; senza calendario un segnaposto col dato che manca
 function pvTeaser(){
   const w = weekend, y = new Date().getFullYear() + (new Date().getMonth() > 9 ? 1 : 0);
@@ -2992,7 +2994,7 @@ function wdcHtml(){
   if(!WDC.d && !WDC.c) return '';
   if(TB && WDC.d && WDC.c){   // tablet: piloti e costruttori uno accanto all'altro, primi 10 (tutti con «tutti»)
     const tb = (drv, list) => `<table><tbody><tr><th>${t('rPos')}</th><th class="l">${t(drv ? 'rDrv' : 'wdcTeam')}</th><th>${t('rPts')}</th><th>${t('wdcWins')}</th></tr>${(WDC.all ? list : list.slice(0, 10)).map(x => {
-      const c = drv ? (x.Constructors || []).slice(-1)[0] || {} : x.Constructor || {};
+      const c = drv ? dTeam(x) : x.Constructor || {};
       const who = drv ? `<b>${esc(x.Driver.code || x.Driver.familyName)}</b> <span class="dim">${esc(teamName(c))}</span>` : `<b>${esc(teamName(c))}</b>`;
       return `<tr><td>${esc(x.positionText || x.position)}</td><td class="l"><span class="sw" style="background:${TEAMC[c.constructorId] || '#555'}"></span>${who}</td><td class="pt">${esc(x.points)}</td><td class="dim">${esc(x.wins)}</td></tr>`; }).join('')}</tbody></table>`;
     const after = WDC.round ? (WDC.races >= WDC.round ? t('wdcAfter').replace('{n}', WDC.races) : t('wdcAfter1')).replace('{r}', WDC.round) : '';
@@ -3000,7 +3002,7 @@ function wdcHtml(){
   }
   const drv = WDC.tab !== 'c' && !!WDC.d, list = drv ? WDC.d : WDC.c; if(!list || !list.length) return '';
   const lead = +list[0].points, rows = (WDC.all ? list : list.slice(0, 5)).map(x => {
-    const c = drv ? (x.Constructors || []).slice(-1)[0] || {} : x.Constructor || {}, gap = +x.points - lead;
+    const c = drv ? dTeam(x) : x.Constructor || {}, gap = +x.points - lead;
     const who = drv ? `<b>${esc(x.Driver.code || x.Driver.familyName)}</b> <span class="dim">${esc(x.Driver.familyName)}</span>` : `<b>${esc(teamName(c))}</b>`;
     return `<tr><td>${esc(x.positionText || x.position)}</td><td class="l"><span class="sw" style="background:${TEAMC[c.constructorId] || '#555'}"></span>${who}</td><td class="pt">${esc(x.points)}</td><td class="dim">${gap ? '−' + (-gap) : ''}</td><td class="dim">${esc(x.wins)}</td></tr>`; });
   const after = WDC.round ? (WDC.races >= WDC.round ? t('wdcAfter').replace('{n}', WDC.races) : t('wdcAfter1')).replace('{r}', WDC.round) : '';
@@ -3016,7 +3018,12 @@ async function loadWdc(){
     try{ const r = await (await fetch(`https://api.jolpi.ca/ergast/f1/current/${k}/?limit=40`, {signal: ac.signal})).json();
       const L = r.MRData.StandingsTable.StandingsLists[0]; return L ? {round: +L.round || 0, list: L.DriverStandings || L.ConstructorStandings || []} : null; }
     catch(e){ return null; } finally{ clearTimeout(tm); } };
-  const [d, c] = await Promise.all([get('driverStandings'), get('constructorStandings')]);
+  const last = async () => { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15e3);
+    try{ const r = await (await fetch('https://api.jolpi.ca/ergast/f1/current/last/results/?limit=40', {signal: ac.signal})).json();
+      const m = {}; ((r.MRData.RaceTable.Races[0] || {}).Results || []).forEach(x => { if(x.Driver && x.Constructor) m[x.Driver.driverId] = x.Constructor; }); return m; }
+    catch(e){ return null; } finally{ clearTimeout(tm); } };
+  const [d, c, l] = await Promise.all([get('driverStandings'), get('constructorStandings'), last()]);
+  if(l) WDC.last = l;
   if(d){ WDC.d = d.list; WDC.round = d.round; } if(c){ WDC.c = c.list; WDC.round = Math.max(WDC.round, c.round); }
   if(!WDC.d && WDC.tab === 'd') WDC.tab = 'c'; if(!WDC.c && WDC.tab === 'c') WDC.tab = 'd';
   drawWdc();
