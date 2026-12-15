@@ -586,7 +586,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261215-233359';
+const BUILD = '20261216-005556';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -3105,6 +3105,451 @@ document.addEventListener('click', e => {
 const INSTALL_ASK = new URLSearchParams(location.search).has('install');   // arrivati dal pulsante del sito
 if(STANDALONE) $('#instSet').style.display = 'none';
 else if(INSTALL_ASK) $('#instBar').classList.add('on');   // 04.11: in apertura niente invito a installare, che sta in Impostazioni; solo arrivando dal pulsante del sito
+
+// ---------------- «E se…?» (fuori stagione; versione 1 da provare, attiva solo con ?ese=1) ----------------
+// Il Mondiale della stagione ricalcolato nel browser da live/stagione_<anno>.json (strumenti/stagione_json.py, dati Jolpica
+// CC BY-NC-SA 4.0): punteggi di altre epoche e arrivo di una gara cambiato (maniglia o frecce ▲▼). Niente server, niente
+// finestre iniziali. Fuori stagione prende il posto di «Direzione gara» nella barra e ha una card sopra il Mondiale.
+// Senza la bandiera non si esegue niente: la pagina resta quella di prima (?ese=0 la toglie).
+const ESE_ON = (() => { const q = new URLSearchParams(location.search).get('ese');
+  try{ if(q === '1') localStorage.setItem('ftr.ese', '1'); else if(q === '0') localStorage.removeItem('ftr.ese'); return localStorage.getItem('ftr.ese') === '1'; }
+  catch(e){ return q === '1'; } })();
+const ESE_T = {
+ it:{tab:'E se…?', k:'Fuori stagione · Mondiale {y}', h:'E se…?', intro:'Rigioca il Mondiale {y} con regole e arrivi diversi. È un gioco: i risultati veri non cambiano.',
+  epH:'Punteggi di altre epoche', epS0:'Sei sistemi di punti, dal 1981 a oggi.', epS:'Con i punti {s} <b>{a}</b> passa davanti a <b>{b}</b>.', epSC:'Con i punti {s} <b>{a}</b> sarebbe campione.',
+  arH:'Cambia l’arrivo di una gara', arS:'Sposta i piloti con ▲▼ o con la maniglia ≡: il Mondiale si ricalcola subito.',
+  penH:'Togli una penalità', penS:'L’arrivo senza la penalità, ricalcolato dai tempi.', h2hH:'Sfida fra compagni di squadra', h2hS:'Chi è stato davanti, gara per gara.',
+  spH:'Il Mondiale delle sole Sprint', spS:'La classifica con i soli punti delle Sprint.', qH:'Il Mondiale delle qualifiche', qS:'Punti di gara all’ordine della qualifica.',
+  next:'prossima', soon:'in arrivo', sis:'Sistema di punti', back:'Indietro',
+  s2026:'2026 (reale)', s2010:'2010-2018', s2003:'2003-2009', s1991:'1991-2002', s1981:'1981-1990', svitt:'Solo vittorie',
+  d2026:'25-18-15-12-10-8-6-4-2-1 ai primi 10, Sprint 8-7-6-5-4-3-2-1 ai primi 8: è la classifica vera.', d2010:'25-18-15-12-10-8-6-4-2-1 ai primi 10. Sprint escluse.',
+  d2003:'10-8-6-5-4-3-2-1 ai primi 8. Sprint escluse.', d1991:'10-6-4-3-2-1 ai primi 6. Sprint escluse.',
+  d1981:'9-6-4-3-2-1 ai primi 6; contano gli 11 risultati migliori (fra parentesi i punti senza scarti). Sprint escluse.', dvitt:'Conta solo la vittoria in gara. Sprint escluse.',
+  cDrv:'Pilota', cPts:'Punti', cReal:'Veri', cPos:'Posto', cWdc:'Mondiale', cNow:'Ora', cDiff:'±', cTeam:'Squadra', cRace:'Arrivo',
+  all:'Tutti i {n} ▾', less:'Primi 10 ▴', leg:'▲▼ posti rispetto alla classifica vera',
+  real:'È la classifica vera del Mondiale {y}: scegli un altro sistema di punti.', same:'Il campione non cambia: <b>{n}</b>.', newC:'Cambia il campione: <b>{a}</b> invece di <b>{b}</b>.',
+  top:'Nei primi 10: {l}.', topNo:'Nei primi 10 non cambia nessun posto.', more:' e altri {n}',
+  race:'Gara', lastR:'ultima gara', was:'era {n}', reset:'↺ Arrivo vero', share:'Condividi', save:'Salva immagine', nc:'Non classificati: restano dove sono',
+  arNo:'Sposta i piloti con ▲▼ o con la maniglia ≡: il Mondiale si ricalcola subito.',
+  arSay:'Con <b>{c}</b> {p} {gp}: ', arUp:'<b>{n} nel Mondiale</b> invece di {o}, con {pt} punti ({d})', arSame:'resta {n} nel Mondiale, con {pt} punti ({d})',
+  arAhead:', davanti a {l}', arBehind:', dietro a {l}', and:' e ', inGp:'nel {g}',
+  wD:'Piloti', wC:'Costruttori', up:'Su', down:'Giù', drag:'Trascina',
+  qEp:'E se il Mondiale {y} si fosse giocato con i <b>punti del {s}</b>?', qVitt:'E se il Mondiale {y} lo avessero deciso <b>solo le vittorie</b>?',
+  qAr:'E se <b>{n}</b> fosse arrivato <b>{p}</b> {gp}?',
+  hAhead:' davanti a {b}', hChamp:' campione', hWdc:' {n} nel Mondiale', hStays:' resta {n} nel Mondiale', hSame:'Primi 6 invariati', hReal:'La classifica vera',
+  subAhead:'{n} invece di {o}. Il campione resta {c} ({p}).', subChamp:'Con {p} punti, invece di {b}.', subSame:'Il campione resta {c} ({p}).',
+  subWdc:'{pt} punti invece di {o}. Il campione resta {c} ({p}).', subWdcC:'{pt} punti invece di {o}. Campione: {c} ({p}).', veri:'veri {p}',
+  foot:'Dati Jolpica (CC BY-NC-SA 4.0) · free-to-race.com · Non ufficiale', badge:'E SE…?',
+  shH:'Immagine da condividere', f916:'Storia 9:16', f11:'Quadrata 1:1', close:'Chiudi', saved:'Immagine salvata',
+  disc:'<b>Non ufficiale</b>, non associato alle società di Formula 1 · gioco su dati veri, risultati reali invariati · dati <b>Jolpica</b> (CC BY-NC-SA 4.0)',
+  load:'Carico la stagione…', err:'Stagione non disponibile: riprova più tardi.', inK:'Fuori stagione', inS:'Rigioca il Mondiale {y}: punti di altre epoche, arrivi cambiati.',
+  nc_R:'RIT', nc_D:'SQ', nc_N:'NC', nc_W:'NP', nc_F:'NQ', nc_E:'ESC'},
+ en:{tab:'What if…?', k:'Off-season · {y} championship', h:'What if…?', intro:'Replay the {y} championship with different rules and results. It’s a game: the real results don’t change.',
+  epH:'Points from other eras', epS0:'Six points systems, from 1981 to today.', epS:'With {s} points <b>{a}</b> moves ahead of <b>{b}</b>.', epSC:'With {s} points <b>{a}</b> would be champion.',
+  arH:'Change a race result', arS:'Move the drivers with ▲▼ or the ≡ handle: the championship updates at once.',
+  penH:'Remove a penalty', penS:'The result without the penalty, recalculated from the times.', h2hH:'Teammate battle', h2hS:'Who finished ahead, race by race.',
+  spH:'Sprint-only championship', spS:'The standings with Sprint points only.', qH:'Qualifying championship', qS:'Race points in qualifying order.',
+  next:'next', soon:'coming soon', sis:'Points system', back:'Back',
+  s2026:'2026 (real)', s2010:'2010-2018', s2003:'2003-2009', s1991:'1991-2002', s1981:'1981-1990', svitt:'Wins only',
+  d2026:'25-18-15-12-10-8-6-4-2-1 to the top 10, Sprint 8-7-6-5-4-3-2-1 to the top 8: the real standings.', d2010:'25-18-15-12-10-8-6-4-2-1 to the top 10. No Sprints.',
+  d2003:'10-8-6-5-4-3-2-1 to the top 8. No Sprints.', d1991:'10-6-4-3-2-1 to the top 6. No Sprints.',
+  d1981:'9-6-4-3-2-1 to the top 6; best 11 results count (points before dropped scores in brackets). No Sprints.', dvitt:'Only race wins count. No Sprints.',
+  cDrv:'Driver', cPts:'Points', cReal:'Real', cPos:'Place', cWdc:'Championship', cNow:'Now', cDiff:'±', cTeam:'Team', cRace:'Finish',
+  all:'All {n} ▾', less:'Top 10 ▴', leg:'▲▼ places compared with the real standings',
+  real:'These are the real {y} standings: pick another points system.', same:'Same champion: <b>{n}</b>.', newC:'New champion: <b>{a}</b> instead of <b>{b}</b>.',
+  top:'In the top 10: {l}.', topNo:'No change in the top 10.', more:' and {n} more',
+  race:'Race', lastR:'last race', was:'was {n}', reset:'↺ Real result', share:'Share', save:'Save image', nc:'Not classified: they stay where they are',
+  arNo:'Move the drivers with ▲▼ or the ≡ handle: the championship updates at once.',
+  arSay:'With <b>{c}</b> {p} {gp}: ', arUp:'<b>{n} in the championship</b> instead of {o}, with {pt} points ({d})', arSame:'stays {n} in the championship, with {pt} points ({d})',
+  arAhead:', ahead of {l}', arBehind:', behind {l}', and:' and ', inGp:'in the {g}',
+  wD:'Drivers', wC:'Constructors', up:'Up', down:'Down', drag:'Drag',
+  qEp:'What if the {y} championship had used the <b>{s} points</b>?', qVitt:'What if the {y} championship had been decided by <b>wins only</b>?',
+  qAr:'What if <b>{n}</b> had finished <b>{p}</b> {gp}?',
+  hAhead:' ahead of {b}', hChamp:' champion', hWdc:' {n} in the championship', hStays:' stays {n} in the championship', hSame:'Top 6 unchanged', hReal:'The real standings',
+  subAhead:'{n} instead of {o}. {c} is still champion ({p}).', subChamp:'With {p} points, instead of {b}.', subSame:'{c} is still champion ({p}).',
+  subWdc:'{pt} points instead of {o}. {c} is still champion ({p}).', subWdcC:'{pt} points instead of {o}. Champion: {c} ({p}).', veri:'real {p}',
+  foot:'Jolpica data (CC BY-NC-SA 4.0) · free-to-race.com · Unofficial', badge:'WHAT IF…?',
+  shH:'Image to share', f916:'Story 9:16', f11:'Square 1:1', close:'Close', saved:'Image saved',
+  disc:'<b>Unofficial</b>, not associated with the Formula 1 companies · a game on real data, real results unchanged · data <b>Jolpica</b> (CC BY-NC-SA 4.0)',
+  load:'Loading the season…', err:'Season not available: try again later.', inK:'Off-season', inS:'Replay the {y} championship: other eras’ points, changed results.',
+  nc_R:'DNF', nc_D:'DSQ', nc_N:'NC', nc_W:'DNS', nc_F:'DNQ', nc_E:'EXC'}};
+const et = (k, o) => { let s = ESE_T[LANG][k]; if(s == null) s = ESE_T.en[k] || k; if(o) for(const x in o) s = s.split('{' + x + '}').join(o[x]); return s; };
+const eOrd = n => LANG === 'it' ? n + '°' : n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ['th','st','nd','rd'][n % 10] || 'th');
+const eSgn = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
+const eNum = n => String(Math.round(n * 10) / 10);
+const ESE_SIS = {'2026': {race: [25,18,15,12,10,8,6,4,2,1], sprint: [8,7,6,5,4,3,2,1]}, '2010': {race: [25,18,15,12,10,8,6,4,2,1]},
+  '2003': {race: [10,8,6,5,4,3,2,1]}, '1991': {race: [10,6,4,3,2,1]}, '1981': {race: [9,6,4,3,2,1], best: 11}, 'vitt': {race: [1]}};
+const ESE_K = ['2026', '2010', '2003', '1991', '1981', 'vitt'];
+const ESE = {d: null, st: '', view: 'home', sis: ESE_K.includes(store.get('ftr.eseSis', '')) ? store.get('ftr.eseSis', '') : '2003', all: false, wAll: false, wt: 'd',
+  r: 0, ord: null, moved: null, lang: '', fmt: '916', t0: Date.now(), rep: {}, real: null};
+const eCls = x => /^\d+$/.test(x[2]);
+const eSur = c => (ESE.d && ESE.d.piloti[c] || {}).c || c;
+const eTeam = id => (ESE.d && ESE.d.squadre[id]) || id;
+function eseLoad(){
+  if(ESE.d || ESE.st === 'load') return; ESE.st = 'load';
+  fetch('stagione_2026.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+    ESE.d = d; ESE.st = 'ok'; ESE.real = eseCalc(ESE_SIS['2026']); ESE.r = d.gare[d.gare.length - 1].r; eseDraw(); eseIn(true); })
+    .catch(() => { ESE.st = 'err'; eseDraw(); });
+}
+// classifica piloti e costruttori con il sistema s; ordFor(g) da' l'arrivo (cambiato) di una gara. Pari punti: piazzamenti migliori (FIA).
+function eseCalc(s, ordFor){
+  const D = ESE.d, P = {}, sc = {}, pc = {}, TP = {}, tc = {};
+  for(const c in D.piloti){ P[c] = 0; sc[c] = []; pc[c] = new Array(40).fill(0); }
+  for(const id in D.squadre){ TP[id] = 0; tc[id] = new Array(40).fill(0); }
+  for(const g of D.gare){
+    (ordFor ? ordFor(g) : g.arr).forEach((x, j) => { const cl = eCls(x), p = cl && j < s.race.length ? s.race[j] : 0;
+      sc[x[0]].push(p); TP[x[1]] += p; if(cl){ pc[x[0]][j]++; tc[x[1]][j]++; } });
+    if(s.sprint && g.sprint) g.sprint.forEach((x, j) => { const p = eCls(x) && j < s.sprint.length ? s.sprint[j] : 0; P[x[0]] += p; TP[x[1]] += p; });
+  }
+  const cmp = (a, b, pa, pb) => { if(pb !== pa) return pb - pa; for(let i = 0; i < 40; i++) if(a[i] !== b[i]) return b[i] - a[i]; return 0; };
+  const d = Object.keys(P).map(c => { const all = sc[c].reduce((a, b) => a + b, 0), kept = s.best ? sc[c].slice().sort((a, b) => b - a).slice(0, s.best).reduce((a, b) => a + b, 0) : all;
+    return {c, p: P[c] + kept, l: P[c] + all}; }).sort((a, b) => cmp(pc[a.c], pc[b.c], a.p, b.p));
+  const t = Object.keys(TP).map(id => ({c: id, p: TP[id]})).sort((a, b) => cmp(tc[a.c], tc[b.c], a.p, b.p));
+  return {d, t};
+}
+const eRank = list => { const m = {}; list.forEach((x, i) => m[x.c] = {i, p: x.p}); return m; };
+// la frase: campione e cambi di posto nei primi 10, calcolati dai dati
+function eseSay(cl, real){
+  const R = eRank(real), y = ESE.d.anno;
+  if(cl.every((x, i) => x.c === real[i].c && x.p === real[i].p)) return et('real', {y});
+  let s = cl[0].c === real[0].c ? et('same', {n: esc(ESE.d.piloti[cl[0].c].n)}) : et('newC', {a: esc(ESE.d.piloti[cl[0].c].n), b: esc(ESE.d.piloti[real[0].c].n)});
+  const mv = cl.map((x, i) => ({c: x.c, i, o: R[x.c].i})).filter(x => x.i !== x.o && (x.i < 10 || x.o < 10)).sort((a, b) => Math.min(a.i, a.o) - Math.min(b.i, b.o));
+  if(!mv.length) return s + ' ' + et('topNo');
+  const l = mv.slice(0, 4).map(x => `<b>${x.c}</b> ${eOrd(x.o + 1)}→${eOrd(x.i + 1)}`).join(', ') + (mv.length > 4 ? et('more', {n: mv.length - 4}) : '');
+  return s + ' ' + et('top', {l});
+}
+// chi sale di piu' nei primi 6 e chi supera: titolo della card e anteprima nella pagina d'ingresso
+function eseStory(cl, real){
+  const R = eRank(real), champ = cl[0];
+  if(champ.c !== real[0].c) return {kind: 'champ', a: champ.c, b: real[0].c, p: champ.p};
+  let best = null;
+  cl.slice(0, 6).forEach((x, i) => { const up = R[x.c].i - i; if(up > 0 && (!best || up > best.up)) best = {c: x.c, i, up}; });
+  if(!best) return {kind: 'same', champ: champ.c, p: champ.p};
+  const passed = cl.slice(best.i + 1).filter(x => R[x.c].i < R[best.c].i);
+  return {kind: 'ahead', a: best.c, b: passed.length ? passed[0].c : null, n: best.i + 1, o: R[best.c].i + 1, champ: champ.c, p: champ.p};
+}
+function eseTeaser(){
+  if(!ESE.d) return et('epS0');
+  for(const k of ['2003', '2010', '1991', '1981', 'vitt']){ const st = eseStory(eseCalc(ESE_SIS[k]).d, ESE.real.d), s = et('s' + k);
+    if(st.kind === 'champ') return et('epSC', {s, a: st.a}); if(st.kind === 'ahead' && st.b) return et('epS', {s, a: st.a, b: st.b}); }
+  return et('epS0');
+}
+function eseEv(name, title){ if(window.goatcounter && goatcounter.count) try{ goatcounter.count({path: name, title: title || name, event: true}); }catch(e){} }
+
+// ---------------- disegno ----------------
+const ESE_CSS = `
+#ese{max-width:760px;margin:0 auto;padding:10px 16px 18px}body.tb #ese{max-width:1180px;padding:12px 20px 18px}
+#ese .eTop{display:flex;align-items:center;gap:8px;margin:2px 0 12px;min-height:44px}
+#ese .eTop .bk{flex:none;background:none;border:0;color:var(--text);font:inherit;font-size:26px;line-height:1;padding:6px 10px 8px 0;cursor:pointer}
+#ese .eTop .tt{flex:1;min-width:0}#ese .eTop h2{margin:0;font-size:22px;font-weight:900;line-height:1.1}
+#ese .eTop small{display:block;color:var(--dim);font-size:12px;letter-spacing:.8px;text-transform:uppercase;margin-top:2px}
+#ese .eTop .sh{flex:none;display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-weight:700;font-size:14px;padding:8px 12px;cursor:pointer}
+#ese .eTop .sh svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#ese .eIntro{color:#c9ced8;font-size:15px;margin:0 0 14px}
+#ese .eCards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.eCard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--text);font:inherit;cursor:pointer;text-decoration:none}
+.eCard.hot{border-color:#7a1512;background:linear-gradient(90deg,#2a1012,var(--panel) 70%)}
+.eCard>i{flex:none;width:44px;height:44px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-style:normal;font-size:20px}
+.eCard>div{flex:1;min-width:0}.eCard b.h{display:block;font-size:17px;font-weight:900;line-height:1.2}.eCard span.s{display:block;color:#c9ced8;font-size:14px;margin-top:2px}
+.eCard .go{flex:none;color:var(--dim);font-size:22px}.eCard.off{cursor:default;background:#11141a}.eCard.off b.h{color:#c9ced8}.eCard.off>i{opacity:.7}
+.eBadge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:1px 7px;border-radius:5px;border:1px solid var(--line);color:#a3abbb;vertical-align:2px;white-space:nowrap}
+.eBadge.nx{border-color:#6b5a14;color:var(--yellow)}
+#ese .eLab{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);font-weight:700;margin:4px 0 8px}
+#ese .eChips{display:flex;flex-wrap:wrap;gap:8px}
+#ese .eChips button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#ese .eChips button.on{background:#b00000;border-color:#b00000;color:#fff}
+#ese .eDesc{color:#c9ced8;font-size:14px;margin:10px 0}
+#ese .eSay{background:#16213a;border:1px solid #2c3d63;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.4;margin:12px 0}
+#ese .eTw{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#ese table{width:100%;border-collapse:collapse;font-size:15px}
+#ese th{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);font-weight:700;padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+#ese td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
+#ese tr:last-child td{border-bottom:0}#ese th.l,#ese td.l{text-align:left}#ese td.nm{white-space:normal;width:100%;color:#c9ced8;line-height:1.2}
+#ese td.p0{padding-left:10px}#ese .sw{display:inline-block;width:4px;height:16px;border-radius:2px;vertical-align:-3px;margin-right:7px}
+#ese .cd{font-weight:900}#ese .pt{font-weight:900}#ese .dim{color:var(--dim)}#ese small.lo{color:var(--dim);font-weight:600;font-size:12px;margin-left:3px}
+#ese tr.mv td{background:#1a2230}#ese tr.mv td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+#ese .up{color:var(--green);font-weight:900}#ese .dn{color:#ff6b6b;font-weight:900}#ese .eq{color:var(--dim)}
+#ese .eMore{display:block;margin:10px auto 0;background:none;border:0;color:var(--text);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:6px}
+#ese .eLeg{color:var(--dim);font-size:13px;text-align:center;margin-top:4px}
+#ese .eFoot{color:var(--dim);font-size:12.5px;text-align:center;margin:22px 0 4px;line-height:1.45}#ese .eFoot b{color:#c9ced8}
+#ese .eRace{display:block;width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;font-weight:700;margin:0 0 12px}
+#ese .eL{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}#ese .eL.dragging{overflow:visible}
+@media (max-width:420px){#ese .eTop .sh span{display:none}#ese .eTop .sh{padding:9px 10px}#ese .eTop .sh svg{width:20px;height:20px}#ese .eTop h2{font-size:21px}}
+#ese .er{display:flex;align-items:center;gap:6px;padding-right:6px;min-height:50px;border-bottom:1px solid var(--line2);background:var(--panel);position:relative}
+#ese .er:last-child{border-bottom:0}#ese .er.mv{background:#18261c}#ese .er.drag{z-index:3;background:#232b3a;box-shadow:0 8px 22px #000b;transition:none}
+#ese .er .eh{flex:none;width:38px;align-self:stretch;display:grid;place-items:center;color:#a3abbb;font-size:20px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#ese .er .p{flex:none;width:24px;text-align:right;font-weight:900}#ese .er .cd{flex:none;width:38px}
+#ese .er .nm{flex:1;min-width:0;line-height:1.15}#ese .er .nm small{display:block;color:var(--dim);font-size:12px}
+#ese .er .dp{flex:none;width:34px;text-align:right;font-weight:900;font-size:14px}#ese .er .pp{flex:none;width:24px;text-align:right;font-weight:900}
+#ese .er .ar{flex:none;display:flex;gap:4px}#ese .er .ar button{width:34px;height:34px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:12px;padding:0;cursor:pointer}
+#ese .er .ar button:disabled{visibility:hidden}
+#ese .er.nc{min-height:38px;color:#a3abbb}#ese .er.nc .p{width:62px;font-size:13px;color:#a3abbb}
+#ese .eNcH{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);font-weight:700;padding:10px 12px 4px;background:#11141a;border-bottom:1px solid var(--line2)}
+#ese .tg{align-self:flex-start;display:inline-flex;gap:4px;margin:0 0 8px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+#ese .tg button{background:none;border:0;border-radius:7px;padding:6px 14px;color:var(--dim);font:inherit;font-size:14px;font-weight:700;cursor:pointer}#ese .tg button.on{background:var(--panel);color:var(--text);box-shadow:0 0 0 1px var(--line)}
+#ese .eBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#ese .eBtns button{padding:13px 8px;border-radius:12px;font:inherit;font-weight:900;font-size:16px;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+#ese .eBtns .main{background:#b00000;border-color:#b00000;color:#fff}
+#ese .eMsg{color:#c9ced8;padding:30px 0;text-align:center}
+#ese .eAr{display:flex;flex-direction:column}#ese .eAr>div{display:contents}#ese .eAr .eRace{order:1}#ese .eAr .eSay{order:2;margin-top:0}#ese .eAr .eL{order:3}#ese .eAr .eArM{order:4;margin-bottom:12px}#ese .eAr>div>div:not(.eL):not(.eSay),#ese .eAr>div>button:not(.eArM){order:5}
+@media (min-width:900px){#ese .eAr{display:grid}#ese .eAr>div{display:block}#ese .eAr .eSay{margin-top:0}#ese .eCards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#ese .eG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}}
+#ris .eseIn{margin:14px 0 0}
+#eseSh{position:fixed;inset:0;z-index:40;background:#000b;display:none;align-items:center;justify-content:center;padding:12px}#eseSh.on{display:flex}
+#eseSh .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;width:100%;max-width:520px;max-height:100%;overflow:auto}
+#eseSh h3{margin:0 0 10px;font-size:18px}#eseSh .tg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-bottom:10px}
+#eseSh .tg button{flex:1;background:none;border:0;border-radius:7px;padding:8px;color:var(--dim);font:inherit;font-size:14px;font-weight:700;cursor:pointer}#eseSh .tg button.on{background:var(--panel);color:var(--text);box-shadow:0 0 0 1px var(--line)}
+#eseSh img{display:block;margin:0 auto;max-width:100%;max-height:min(56vh,560px);border-radius:8px;border:1px solid var(--line)}
+#eseSh .go{display:block;width:100%;margin:12px 0 0;padding:13px;border:0;border-radius:12px;background:#b00000;color:#fff;font:inherit;font-weight:900;font-size:17px;cursor:pointer}
+#eseSh .x{display:block;width:100%;margin:8px 0 0;padding:10px;border:0;background:none;color:var(--text);font:inherit;font-size:15px;cursor:pointer}`;
+const ESE_SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>';
+function eseTop(title, back, share){
+  return `<div class="eTop">${back ? `<button class="bk" data-ego="home" aria-label="${et('back')}">‹</button>` : ''}<div class="tt"><h2>${title}</h2><small>${et('k', {y: ESE.d ? ESE.d.anno : 2026})}</small></div>${share ? `<button class="sh" data-eshare="1" aria-label="${et('share')}">${ESE_SHARE_SVG}<span>${et('share')}</span></button>` : ''}</div>`;
+}
+const eFoot = () => `<div class="eFoot">${et('disc')}</div>`;
+function eseDraw(){
+  const box = $('#ese'); if(!box) return; ESE.lang = LANG;
+  if(!ESE.d){ box.innerHTML = eseTop(et('h')) + `<div class="eMsg">${et(ESE.st === 'err' ? 'err' : 'load')}</div>` + eFoot(); if(ESE.st !== 'err') eseLoad(); return; }
+  box.innerHTML = ESE.view === 'ep' ? eseEpHtml() : ESE.view === 'ar' ? eseArHtml() : eseHomeHtml();
+}
+function eseHomeHtml(){
+  const y = ESE.d.anno, card = (k, ic, h, s, extra) => `<button class="eCard${k ? '' : ' off'}${k === 'ep' ? ' hot' : ''}" ${k ? `data-ego="${k}"` : 'disabled'}><i>${ic}</i><div><b class="h">${h}${extra || ''}</b><span class="s">${s}</span></div>${k ? '<span class="go">›</span>' : ''}</button>`;
+  return eseTop(et('h')) + `<p class="eIntro">${et('intro', {y})}</p><div class="eCards">`
+    + card('ep', '★', et('epH'), eseTeaser()) + card('ar', '✋', et('arH'), et('arS'))
+    + card('', '↺', et('penH'), et('penS'), `<span class="eBadge nx">${et('next')}</span>`)
+    + card('', '⚔', et('h2hH'), et('h2hS'), `<span class="eBadge">${et('soon')}</span>`)
+    + card('', '⚡', et('spH'), et('spS'), `<span class="eBadge">${et('soon')}</span>`)
+    + card('', '◷', et('qH'), et('qS'), `<span class="eBadge">${et('soon')}</span>`) + '</div>' + eFoot();
+}
+const eDelta = d => d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : '<span class="eq">=</span>';
+function eseEpHtml(){
+  const k = ESE.sis, cl = eseCalc(ESE_SIS[k]).d, R = eRank(ESE.real.d), D = ESE.d, n = ESE.all ? cl.length : 10;
+  const rows = cl.slice(0, n).map((x, i) => { const r = R[x.c], dd = r.i - i, tm = eTeam(eLastTeam(x.c));
+    return `<tr class="${dd ? 'mv' : ''}"><td class="p0 cd">${i + 1}</td><td class="l cd"><span class="sw" style="background:${TEAMC[eLastTeam(x.c)] || '#555'}"></span>${x.c}</td><td class="l nm">${esc(D.piloti[x.c].n)}</td>`
+      + `<td class="pt">${eNum(x.p)}${x.l !== x.p ? `<small class="lo">(${eNum(x.l)})</small>` : ''}</td><td class="dim">${eNum(r.p)}</td><td>${eDelta(dd)}</td></tr>`; }).join('');
+  const chips = ESE_K.map(s => `<button data-esis="${s}" class="${s === k ? 'on' : ''}">${et('s' + s)}</button>`).join('');
+  const left = `<div class="eLab">${et('sis')}</div><div class="eChips">${chips}</div><div class="eDesc">${et('d' + k)}</div><div class="eSay">${eseSay(cl, ESE.real.d)}</div>`;
+  const right = `<div class="eTw"><table><tbody><tr><th></th><th class="l" colspan="2">${et('cDrv')}</th><th>${et('cPts')}</th><th>${et('cReal')}</th><th>${et('cPos')}</th></tr>${rows}</tbody></table></div>`
+    + `<button class="eMore" data-eall="1">${ESE.all ? et('less') : et('all', {n: cl.length})}</button><div class="eLeg">${et('leg')}</div>`;
+  return eseTop(et('epH'), true, true) + `<div class="eG"><div>${left}</div><div>${right}</div></div>` + eFoot();
+}
+function eLastTeam(c){ const g = ESE.d.gare; for(let i = g.length - 1; i >= 0; i--){ const x = g[i].arr.find(z => z[0] === c); if(x) return x[1]; } return ''; }
+// cambia l'arrivo: si spostano solo i classificati; i non classificati restano in fondo, fermi
+const eGara = r => ESE.d.gare.find(g => g.r === r);
+function eArr(g){ if(g.r !== ESE.r || !ESE.ord) return g.arr; const by = {}; g.arr.forEach(x => by[x[0]] = x); return ESE.ord.map(c => by[c]).concat(g.arr.filter(x => !eCls(x))); }
+function eseCur(){ const g = eGara(ESE.r); if(!ESE.ord) ESE.ord = g.arr.filter(eCls).map(x => x[0]); return g; }
+function eseArCalc(){ const g = eseCur(); return {g, cl: eseCalc(ESE_SIS['2026'], eArr)}; }
+function eseArSay(g, cl){
+  const c = ESE.moved, real = ESE.real.d, R = eRank(real), N = eRank(cl.d);
+  if(!c || !ESE.ord || ESE.ord.every((x, i) => x === g.arr[i][0])) return et('arNo');
+  const p = ESE.ord.indexOf(c) + 1, n = N[c].i, o = R[c].i, d = N[c].p - R[c].p, gp = et('inGp', {g: esc(gpName(g.nome))});
+  const passed = cl.d.slice(n + 1).filter(x => R[x.c].i < o).map(x => x.c), lost = cl.d.slice(0, n).filter(x => R[x.c].i > o).map(x => x.c);
+  const lst = a => a.length > 1 ? a.slice(0, -1).join(', ') + et('and') + a[a.length - 1] : a[0];
+  let s = et('arSay', {c, p: eOrd(p), gp}) + (n !== o ? et('arUp', {n: eOrd(n + 1), o: eOrd(o + 1), pt: eNum(N[c].p), d: eSgn(d)}) : et('arSame', {n: eOrd(n + 1), pt: eNum(N[c].p), d: eSgn(d)}));
+  if(passed.length) s += et('arAhead', {l: lst(passed.slice(0, 3))}); else if(lost.length) s += et('arBehind', {l: lst(lost.slice(-3))});
+  s += '. ' + (cl.d[0].c === real[0].c ? et('same', {n: esc(ESE.d.piloti[cl.d[0].c].n)}) : et('newC', {a: esc(ESE.d.piloti[cl.d[0].c].n), b: esc(ESE.d.piloti[real[0].c].n)}));
+  return s;
+}
+function eseArHtml(){
+  const {g, cl} = eseArCalc(), D = ESE.d, P = ESE_SIS['2026'].race, orig = {}; g.arr.forEach((x, i) => orig[x[0]] = i);
+  const last = D.gare[D.gare.length - 1].r;
+  const opts = D.gare.slice().reverse().map(x => `<option value="${x.r}"${x.r === ESE.r ? ' selected' : ''}>${esc(gpName(x.nome))} · ${new Date(x.data + 'T12:00:00Z').toLocaleDateString(t('locale'), {day: 'numeric', month: 'short'})}${x.r === last ? ' · ' + et('lastR') : ''}</option>`).join('');
+  const nc = g.arr.filter(x => !eCls(x)), K = ESE.ord.length;
+  const rows = ESE.ord.map((c, i) => { const x = g.arr[orig[c]], o = orig[c], pts = i < P.length ? P[i] : 0, dp = pts - (o < P.length ? P[o] : 0);
+    if(!ESE.arAll && i >= 10 && c !== ESE.moved) return '';
+    return `<div class="er${c === ESE.moved && o !== i ? ' mv' : ''}" data-ei="${i}"><span class="eh" aria-label="${et('drag')}">≡</span><span class="p">${i + 1}</span><span class="sw" style="background:${TEAMC[x[1]] || '#555'}"></span>`
+      + `<span class="cd">${c}</span><span class="nm">${esc(eSur(c))}${o !== i ? `<small>${et('was', {n: eOrd(o + 1)})}</small>` : ''}</span>`
+      + `<span class="dp ${dp > 0 ? 'up' : 'dn'}">${dp ? eSgn(dp) : ''}</span><span class="pp">${pts || ''}</span>`
+      + `<span class="ar"><button data-emv="-1" aria-label="${et('up')}"${i ? '' : ' disabled'}>▲</button><button data-emv="1" aria-label="${et('down')}"${i < K - 1 ? '' : ' disabled'}>▼</button></span></div>`; }).join('')
+    + (K > 10 ? `<button class="eMore eArM" data-earall="1">${ESE.arAll ? et('less') : et('all', {n: K})}</button>` : '')
+    + (nc.length && (ESE.arAll || K <= 10) ? `<div class="eNcH">${et('nc')}</div>` + nc.map(x => `<div class="er nc"><span class="p">${ESE_T[LANG]['nc_' + x[2]] || esc(x[2])}</span><span class="sw" style="background:${TEAMC[x[1]] || '#555'}"></span><span class="cd">${x[0]}</span><span class="nm">${esc(eSur(x[0]))}</span></div>`).join('') : '');
+  const drv = ESE.wt === 'd', list = drv ? cl.d : cl.t, R = eRank(drv ? ESE.real.d : ESE.real.t), n = ESE.wAll ? list.length : 10;
+  const wr = list.slice(0, n).map((x, i) => { const r = R[x.c], dd = r.i - i, dpt = x.p - r.p, id = drv ? eLastTeam(x.c) : x.c;
+    return `<tr class="${dd ? 'mv' : ''}"><td class="p0 cd">${i + 1}</td><td class="l"><span class="sw" style="background:${TEAMC[id] || '#555'}"></span>${drv ? `<span class="cd">${x.c}</span>` : `<b>${esc(eTeam(x.c))}</b>`}</td>`
+      + `<td class="l nm">${drv ? esc(eTeam(id)) : ''}</td><td class="pt">${eNum(x.p)}</td><td class="${dpt > 0 ? 'up' : dpt < 0 ? 'dn' : 'eq'}">${dpt ? eSgn(dpt) : ''}</td><td>${eDelta(dd)}</td></tr>`; }).join('');
+  const left = `<select class="eRace" aria-label="${et('race')}">${opts}</select><div class="eL" id="eL">${rows}</div>`;
+  const right = `<div class="eSay">${eseArSay(g, cl)}</div><div class="tg"><button data-ewt="d" class="${drv ? 'on' : ''}">${et('wD')}</button><button data-ewt="c" class="${drv ? '' : 'on'}">${et('wC')}</button></div>`
+    + `<div class="eTw"><table><tbody><tr><th></th><th class="l" colspan="2">${et('cWdc')}</th><th>${et('cNow')}</th><th>${et('cDiff')}</th><th>${et('cPos')}</th></tr>${wr}</tbody></table></div>`
+    + (list.length > 10 ? `<button class="eMore" data-ewall="1">${ESE.wAll ? et('less') : et('all', {n: list.length})}</button>` : '') + `<div class="eLeg">${et('leg')}</div>`
+    + `<div class="eBtns"><button data-ereset="1">${et('reset')}</button><button class="main" data-eshare="1">${et('share')}</button></div>`;
+  return eseTop(et('arH'), true, true) + `<div class="eG eAr"><div>${left}</div><div>${right}</div></div>` + eFoot();
+}
+function eseMove(i, j){
+  if(i === j || j < 0 || j >= ESE.ord.length) return;
+  const c = ESE.ord.splice(i, 1)[0]; ESE.ord.splice(j, 0, c); ESE.moved = c;
+  if(!ESE.rep[ESE.r]){ ESE.rep[ESE.r] = 1; eseEv('whatif_reorder', String(ESE.r)); }   // una volta per gara e per apertura
+  const sc = $('main').scrollTop; eseDraw(); $('main').scrollTop = sc;
+}
+// trascinamento con la maniglia (touch-action:none solo li'): la riga segue il dito, le altre si scostano
+function eseDrag(e){
+  const h = e.target.closest('#ese .eh'); if(!h) return;
+  const row = h.closest('.er'), rows = [...$('#eL').querySelectorAll('.er:not(.nc)')], i0 = rows.indexOf(row); if(i0 < 0) return;
+  e.preventDefault(); const M = $('main'), rh = row.getBoundingClientRect().height, y0 = e.clientY, s0 = M.scrollTop; let k = i0, ly = y0;
+  try{ h.setPointerCapture(e.pointerId); }catch(x){}
+  row.classList.add('drag'); $('#eL').classList.add('dragging');
+  const place = () => { const dy = ly - y0 + M.scrollTop - s0; k = Math.max(0, Math.min(rows.length - 1, i0 + Math.round(dy / rh)));
+    row.style.transform = `translateY(${dy}px)`;
+    rows.forEach((r, j) => { if(r === row) return; const s = i0 < k && j > i0 && j <= k ? -rh : i0 > k && j < i0 && j >= k ? rh : 0; r.style.transform = s ? `translateY(${s}px)` : ''; }); };
+  const mv = ev => { ly = ev.clientY; const b = M.getBoundingClientRect(); if(ly < b.top + 50) M.scrollTop -= 14; else if(ly > b.bottom - 50) M.scrollTop += 14; place(); };
+  const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);
+    rows.forEach(r => r.style.transform = ''); row.classList.remove('drag'); $('#eL').classList.remove('dragging'); if(k !== i0) eseMove(i0, k); };
+  h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+}
+
+// ---------------- card da condividere (canvas nel browser): 9:16 e 1:1 ----------------
+function eseCardData(){
+  const D = ESE.d, y = D.anno, real = ESE.real.d, R = eRank(real);
+  if(ESE.view === 'ar'){
+    const {g, cl} = eseArCalc(), c = ESE.moved && ESE.ord.some((x, i) => x !== g.arr[i][0]) ? ESE.moved : null, N = eRank(cl.d);
+    if(!c) return {q: [[et('k', {y}), 0]], st: {kind: 'real'}, cl: cl.d, focus: null};
+    const p = ESE.ord.indexOf(c) + 1, gp = et('inGp', {g: gpName(g.nome)});
+    const q = eRich(et('qAr', {n: D.piloti[c].c, p: eOrd(p), gp})), n = N[c].i, o = R[c].i, ch = cl.d[0];
+    let h, sub;
+    if(ch.c !== real[0].c){ h = [[D.piloti[ch.c].c, 2], [et('hChamp'), 1]]; sub = et('subChamp', {p: eNum(ch.p), b: D.piloti[real[0].c].c}); }
+    else { h = [[D.piloti[c].c, 2], [et(n !== o ? 'hWdc' : 'hStays', {n: eOrd(n + 1)}), 1]]; sub = et('subWdc', {pt: eNum(N[c].p), o: eNum(R[c].p), c: D.piloti[ch.c].c, p: eNum(ch.p)}); }
+    return {q, h, sub, cl: cl.d, focus: c};
+  }
+  const k = ESE.sis, cl = eseCalc(ESE_SIS[k]).d, st = eseStory(cl, real);
+  const q = eRich(k === 'vitt' ? et('qVitt', {y}) : et('qEp', {y, s: et('s' + k)}));
+  let h, sub, focus = null;
+  if(k === '2026'){ h = [[et('hReal'), 1]]; sub = et('subSame', {c: D.piloti[cl[0].c].c, p: eNum(cl[0].p)}); }
+  else if(st.kind === 'champ'){ h = [[D.piloti[st.a].c, 2], [et('hChamp'), 1]]; sub = et('subChamp', {p: eNum(st.p), b: D.piloti[st.b].c}); focus = st.a; }
+  else if(st.kind === 'ahead' && st.b){ h = [[D.piloti[st.a].c, 2], [et('hAhead', {b: D.piloti[st.b].c}), 1]]; sub = et('subAhead', {n: eOrd(st.n), o: eOrd(st.o), c: D.piloti[st.champ].c, p: eNum(st.p)}); focus = st.a; }
+  else { h = [[et('hSame'), 1]]; sub = et('subSame', {c: D.piloti[cl[0].c].c, p: eNum(cl[0].p)}); }
+  return {q, h, sub, cl, focus};
+}
+const eRich = s => s.split(/(<b>.*?<\/b>)/).filter(Boolean).map(x => x.startsWith('<b>') ? [x.slice(3, -4), 1] : [x, 0]);
+// testo a segmenti [testo, stile] che va a capo parola per parola; stile 0 normale, 1 nero, 2 nero rosso
+function eWrap(ctx, segs, x, y, w, size, lh, cols, fw){
+  const words = []; segs.forEach(([s, b]) => s.split(/(\s+)/).filter(z => z !== '').forEach(z => words.push([z, b])));
+  let cx = x, line = 0;
+  const font = b => `${b ? 900 : (fw || 400)} ${size}px "Titillium Web", "Segoe UI", sans-serif`;
+  for(const [z, b] of words){ ctx.font = font(b); const ww = ctx.measureText(z).width;
+    if(/^\s+$/.test(z)){ if(cx > x) cx += ww; continue; }
+    if(cx + ww > x + w && cx > x){ line++; cx = x; }
+    ctx.fillStyle = cols[b]; ctx.fillText(z, cx, y + line * lh); cx += ww; }
+  return y + (line + 1) * lh;
+}
+function eRound(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+let ESE_ICON = null;
+async function eseCanvas(fmt){
+  try{ await Promise.all(['400', '600', '900'].map(w => document.fonts.load(`${w} 40px "Titillium Web"`))); }catch(e){}
+  if(!ESE_ICON) ESE_ICON = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'icon-192.png'; });
+  const W = 1080, H = fmt === '11' ? 1080 : 1920, sq = fmt === '11', cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), X = 80, CW = W - 2 * X, d = eseCardData(), D = ESE.d, R = eRank(ESE.real.d);
+  c.fillStyle = '#0b0d12'; c.fillRect(0, 0, W, H);
+  const gr = c.createRadialGradient(W, 0, 0, W, 0, H * .7); gr.addColorStop(0, '#3a0b0b'); gr.addColorStop(1, '#0b0d1200'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+  c.textBaseline = 'alphabetic';
+  // testata: icona, nome, bollino rosso (fondo 176,0,0: testo bianco 6,5:1)
+  const hy = sq ? 60 : 90;
+  if(ESE_ICON){ c.save(); eRound(c, X, hy, 76, 76, 16); c.clip(); c.drawImage(ESE_ICON, X, hy, 76, 76); c.restore(); }
+  c.fillStyle = '#ffffff'; c.font = '900 46px "Titillium Web", sans-serif'; c.fillText('Free to Race', X + 100, hy + 54);
+  c.font = '900 34px "Titillium Web", sans-serif'; const bw = c.measureText(et('badge')).width + 40;
+  c.fillStyle = '#b00000'; eRound(c, W - X - bw, hy + 12, bw, 54, 10); c.fill(); c.fillStyle = '#ffffff'; c.fillText(et('badge'), W - X - bw + 20, hy + 51);
+  // domanda, titolo, sottotitolo
+  let y = sq ? 230 : 390;
+  y = eWrap(c, d.q, X, y, CW, sq ? 38 : 46, sq ? 50 : 62, ['#d5dae3', '#ffffff']);
+  if(d.h){ y += sq ? 34 : 80; y = eWrap(c, d.h, X, y, CW, sq ? 70 : 104, sq ? 74 : 108, ['#ffffff', '#ffffff', '#ff4d4d'], 900); }
+  if(d.sub){ y += sq ? 2 : 10; y = eWrap(c, [[d.sub, 0]], X, y, CW, sq ? 34 : 44, sq ? 44 : 58, ['#d5dae3']); }
+  // tabella: primi 6 (5 sul quadrato), col pilota in evidenza sempre dentro
+  const footY = sq ? H - 70 : 1500; y += sq ? 26 : 50;
+  const rh = sq ? Math.max(64, Math.min(84, Math.floor((footY - 50 - y) / 5))) : 90;
+  const nr = Math.max(3, Math.min(sq ? 5 : 6, Math.floor((footY - 40 - y) / rh)));
+  let rows = d.cl.slice(0, nr);
+  if(d.focus && !rows.some(r => r.c === d.focus)) rows = rows.slice(0, nr - 1).concat(d.cl.filter(r => r.c === d.focus));
+  c.fillStyle = '#14181f'; eRound(c, X, y, CW, rows.length * rh, 22); c.fill();
+  c.save(); eRound(c, X, y, CW, rows.length * rh, 22); c.clip();
+  rows.forEach((r, j) => { const ry = y + j * rh, pos = d.cl.indexOf(r) + 1, dd = R[r.c].i - (pos - 1), mid = ry + rh / 2 + (sq ? 12 : 16), fs = sq ? 36 : 46;
+    if(r.c === d.focus){ c.fillStyle = '#17301f'; c.fillRect(X, ry, CW, rh); }
+    if(j){ c.fillStyle = '#262c37'; c.fillRect(X, ry, CW, 2); }
+    c.fillStyle = '#ffffff'; c.font = `900 ${fs}px "Titillium Web", sans-serif`; c.textAlign = 'right'; c.fillText(String(pos), X + 92, mid); c.textAlign = 'left';
+    c.fillStyle = TEAMC[eLastTeam(r.c)] || '#888'; eRound(c, X + 112, ry + rh * .22, 8, rh * .56, 4); c.fill();
+    c.fillStyle = '#ffffff'; c.fillText(r.c, X + 140, mid);
+    c.fillStyle = '#9aa3b5'; c.font = `400 ${sq ? 30 : 38}px "Titillium Web", sans-serif`; c.fillText(et('veri', {p: eNum(R[r.c].p)}), X + (sq ? 270 : 290), mid);
+    c.fillStyle = '#ffffff'; c.font = `900 ${fs}px "Titillium Web", sans-serif`; c.textAlign = 'right'; c.fillText(eNum(r.p), X + CW - 150, mid);
+    c.fillStyle = dd > 0 ? '#22d36b' : dd < 0 ? '#ff4d4d' : '#9aa3b5'; c.fillText(dd > 0 ? '▲' + dd : dd < 0 ? '▼' + (-dd) : '=', X + CW - 36, mid); c.textAlign = 'left'; });
+  c.restore();
+  // piede: attribuzione richiesta, sopra la riga rossa
+  c.fillStyle = '#c9ced8'; c.font = `600 ${sq ? 28 : 34}px "Titillium Web", sans-serif`; c.textAlign = 'center'; c.fillText(et('foot'), W / 2, footY); c.textAlign = 'left';
+  if(!sq){ c.fillStyle = '#e10600'; c.fillRect(0, footY + 40, W, 8);
+    c.save(); c.beginPath(); c.rect(0, footY + 48, W, H - footY - 48); c.clip(); c.strokeStyle = '#2a0d10'; c.lineWidth = 34;
+    for(let i = -H; i < W + H; i += 90){ c.beginPath(); c.moveTo(i, H); c.lineTo(i + H, 0); c.stroke(); } c.restore(); }
+  return cv;
+}
+async function eseShareOpen(){
+  let sh = $('#eseSh'); if(!sh){ sh = document.createElement('div'); sh.id = 'eseSh'; sh.setAttribute('role', 'dialog'); document.body.appendChild(sh); }
+  sh.innerHTML = `<div class="box"><h3>${et('shH')}</h3><div class="tg"><button data-efmt="916" class="${ESE.fmt === '916' ? 'on' : ''}">${et('f916')}</button><button data-efmt="11" class="${ESE.fmt === '11' ? 'on' : ''}">${et('f11')}</button></div>`
+    + `<img alt=""><button class="go" data-ego2="1"></button><button class="x" data-eclose="1">${et('close')}</button></div>`;
+  sh.classList.add('on');
+  const cv = await eseCanvas(ESE.fmt); ESE.cv = cv;
+  sh.querySelector('img').src = cv.toDataURL('image/png');
+  const f = await eseFile(cv); ESE.file = f;
+  sh.querySelector('.go').textContent = f && navigator.canShare && navigator.canShare({files: [f]}) ? et('share') : et('save');
+}
+const eseFile = cv => new Promise(ok => cv.toBlob(b => { try{ ok(b ? new File([b], `free-to-race-e-se-${ESE.view === 'ar' ? 'arrivo' : ESE.sis}-${ESE.fmt === '11' ? '1x1' : '9x16'}.png`, {type: 'image/png'}) : null); }catch(e){ ok(null); } }, 'image/png'));
+async function eseShareGo(){
+  const f = ESE.file; if(!f) return;
+  eseEv('whatif_card_download', (ESE.view === 'ar' ? 'arrivo' : ESE.sis) + ' ' + (ESE.fmt === '11' ? '1:1' : '9:16'));
+  if(navigator.canShare && navigator.canShare({files: [f]})){ try{ await navigator.share({files: [f], title: 'Free to Race', text: 'https://free-to-race.com/live/'}); }catch(e){} return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('✓ ' + et('saved'));
+}
+
+// ---------------- ingresso: barra in basso e card sopra il Mondiale ----------------
+// fuori stagione = niente diretta, niente demo, e nessuna sessione in calendario oppure la prima gara dell'anno a piu' di 7 giorni
+function eseOff(){
+  if(DEMO || isLive()) return false;
+  if(!WKS.length && !weekend) return Date.now() - ESE.t0 > 15000;   // calendario non ancora letto (o vuoto): si aspetta un poco
+  if(!weekend) return true;
+  const first = WKS.filter(w => w.year === weekend.year && w.sessions.length).sort((a, b) => a.sessions[0].d - b.sessions[0].d)[0];
+  return first === weekend && weekend.sessions[0].d - Date.now() > 7 * 864e5;
+}
+function eseIn(force){
+  const box = $('#ris'); if(!box) return; const off = eseOff(), cur = $('#eseIn'), w = $('#ris #wdc');
+  if(!off || !w){ if(cur && !off) cur.remove(); return; }
+  if(!ESE.d && ESE.st !== 'err') eseLoad();
+  if(cur && !force && cur.dataset.l === LANG) return;
+  const h = `<a href="#" class="eCard hot eseIn" id="eseIn" data-l="${LANG}" data-eseopen="1"><i>⇄</i><div><span class="eBadge" style="margin:0 0 4px">${et('inK')}</span><b class="h">${et('h')}</b><span class="s">${ESE.d ? eseTeaser() : et('inS', {y: 2026})}</span></div><span class="go">›</span></a>`;
+  if(cur) cur.outerHTML = h; else w.insertAdjacentHTML('beforebegin', h);
+}
+function eseNav(){
+  const b = $('nav [data-tab="rc"]') || $('nav [data-tab="ese"]'); if(!b) return;
+  const off = eseOff(), want = off ? 'ese' : 'rc', em = b.querySelector('em');
+  if(b.dataset.tab !== want){ const was = b.classList.contains('on');
+    b.dataset.tab = want; b.querySelector('span').textContent = off ? '⇄' : '⚑';
+    if(off){ em.removeAttribute('data-t'); em.textContent = et('tab'); } else { em.dataset.t = 'tRc'; em.innerHTML = t('tRc'); }
+    if(was) b.click(); }
+  else if(off && em.textContent !== et('tab')) em.textContent = et('tab');
+}
+function eseOpen(){ eseEv('whatif_open'); eseDraw(); }
+function eseInit(){
+  const st = document.createElement('style'); st.id = 'eseCss'; st.textContent = ESE_CSS; document.head.appendChild(st);
+  $('main').insertAdjacentHTML('beforeend', '<div class="pane" id="p-ese"><div id="ese"></div></div>');
+  $('nav').addEventListener('click', e => { const b = e.target.closest('[data-tab="ese"]'); if(b) eseOpen(); });
+  new MutationObserver(() => eseIn()).observe($('#ris'), {childList: true, subtree: false});
+  $('#ris').addEventListener('click', e => { if(!e.target.closest('[data-eseopen]')) return; e.preventDefault(); ESE.view = 'home'; const b = $('nav [data-tab="ese"]'); if(b) b.click(); });
+  const box = $('#ese');
+  box.addEventListener('click', e => {
+    const go = e.target.closest('[data-ego]'); if(go){ ESE.view = go.dataset.ego; eseDraw(); $('main').scrollTop = 0; return; }
+    const s = e.target.closest('[data-esis]'); if(s){ if(s.dataset.esis === ESE.sis) return; ESE.sis = s.dataset.esis; store.set('ftr.eseSis', ESE.sis); eseEv('whatif_era_select', ESE.sis); eseDraw(); return; }
+    if(e.target.closest('[data-eall]')){ ESE.all = !ESE.all; eseDraw(); return; }
+    if(e.target.closest('[data-earall]')){ ESE.arAll = !ESE.arAll; eseDraw(); return; }
+    if(e.target.closest('[data-ewall]')){ ESE.wAll = !ESE.wAll; eseDraw(); return; }
+    const wt = e.target.closest('[data-ewt]'); if(wt){ ESE.wt = wt.dataset.ewt; eseDraw(); return; }
+    const m = e.target.closest('[data-emv]'); if(m){ const i = +m.closest('.er').dataset.ei; eseMove(i, i + +m.dataset.emv); return; }
+    if(e.target.closest('[data-ereset]')){ ESE.ord = null; ESE.moved = null; eseDraw(); return; }
+    if(e.target.closest('[data-eshare]')) eseShareOpen();
+  });
+  box.addEventListener('change', e => { if(e.target.matches('.eRace')){ ESE.r = +e.target.value; ESE.ord = null; ESE.moved = null; eseDraw(); } });
+  box.addEventListener('pointerdown', eseDrag);
+  document.addEventListener('click', e => {
+    const f = e.target.closest('#eseSh [data-efmt]'); if(f){ ESE.fmt = f.dataset.efmt; eseShareOpen(); return; }
+    if(e.target.closest('#eseSh [data-ego2]')){ eseShareGo(); return; }
+    if(e.target.closest('#eseSh [data-eclose]') || e.target.id === 'eseSh') $('#eseSh').classList.remove('on');
+  });
+  const tick = () => { safe('ese', () => { eseNav(); eseIn(); if(ESE.lang && ESE.lang !== LANG && $('#p-ese.on')) eseDraw(); }); };
+  tick(); setInterval(tick, 1000);
+}
+if(ESE_ON) safe('ese', eseInit);
 
 texts(); showDelay(); render();
 if(DEMO){ startDemo(); $$('[data-d]').forEach(b => { const st = b.closest('.set'); if(st) st.style.display='none'; }); }
