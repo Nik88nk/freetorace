@@ -420,7 +420,7 @@ body.tl #rows>.kol{display:none}   /* Q2 sul tablet in orizzontale: gli eliminat
 /* ===== tablet in verticale (blocco 3, mockup app_tablet 3; Nikita 13.12: barra in basso come sul telefono): larghezza >= 700,
    altezza >= 900, piu' alto che largo (body.tv). In sessione (body.tvr): mappa in alto, classifica larga con piu' colonne. ===== */
 body.tvr #p-times>#paceBox,body.tvr #p-times>#gapMode,body.tvr #tmapBar{display:none!important}
-body.tvr #tmapSlot #mapBox{height:min(420px,34vh)}
+body.tvr #tmapSlot #mapBox{height:var(--tvMap,min(420px,34vh))}   /* gara: --tvMap da tlLayout, la mappa cede quanto serve perche' tutte le righe stiano sopra la barra in basso */
 body.tvr .r1.v,body.tvr .hd1.v{grid-template-columns:22px 4px 40px minmax(0,1fr) 64px 60px 46px 46px 46px 66px 66px 52px 44px 28px;gap:0 8px}
 body.tvr .r1.v{height:28px;padding-top:0;padding-bottom:0}
 @media (max-width:779px){body.tvr .r1.v,body.tvr .hd1.v{grid-template-columns:22px 4px 40px 0 64px 60px 46px 46px 46px 66px 66px 52px 44px 28px;gap:0 7px}body.tvr .r1.v .tm{visibility:hidden}}   /* iPad mini (744): la squadra non ci sta, resta nella scheda */
@@ -430,10 +430,11 @@ body.tvr .qw.fp{grid-template-columns:22px 4px 92px minmax(0,1fr) 92px 62px 30px
 body.tvr .qw .ms{grid-row:1;grid-column:4}
 /* fuori sessione sul tablet (blocco 3, mockup app_tablet 4): due colonne, ultimo weekend | Mondiale, replay, anteprima */
 body.tb #ris{max-width:none;padding:4px 16px 0}
-#ris .c2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 24px;align-items:start}
+#ris .c2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 24px;align-items:start}
 body.tv #ris .c2{grid-template-columns:minmax(0,1fr)}body.tv #ris .c2>.cB{padding-top:0}   /* verticale: a 820 px la classifica della gara (risultati.js) non sta in mezza larghezza: ultimo weekend sopra, Mondiale (piloti e costruttori affiancati), replay e anteprima sotto */
 #ris .c2>div{min-width:0}#ris .c2>.cB{padding-top:10px}
 #ris .w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}#ris .w2 table{font-size:13px}
+#ris .w2 th,#ris .w2 td{padding-left:4px;padding-right:4px}#ris .w2 th{letter-spacing:.4px}@media (max-width:1099px){body.tl #ris .w2{grid-template-columns:minmax(0,1fr)}}#ris .w2 td.l{white-space:normal;overflow:visible;text-overflow:clip}#ris .w2 td.l>.dim{display:inline-block}   /* Mondiale affiancato (16.12, regia): mai «…»; a 1180 px «VER Red Bull Racing» sta su una riga, piu' stretto la squadra va intera sulla riga sotto */
 #ris .pvt{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}#ris .pvt b.k{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
 #ris .miss{margin-top:8px;padding:10px 12px;border:2px dashed #e6c229;border-radius:10px;background:#1d1a0c;font-size:13.5px;line-height:1.4}#ris .miss b{color:#e6c229}
 #ris .pvt a{display:inline-block;margin-top:8px;color:var(--text);font-size:14px}
@@ -585,7 +586,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261215-005344';
+const BUILD = '20261215-223720';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1754,6 +1755,12 @@ function tlLayout(){
   if(rv !== TVR){ TVR = rv; b.classList.toggle('tvr', rv); geo = null; }
   if(r !== TLR){ TLR = r; b.classList.toggle('tlr', r); geo = null; }
   if(on){ const y = Math.round($('main').getBoundingClientRect().top) + 'px'; if(b.style.getPropertyValue('--tlTop') !== y) b.style.setProperty('--tlTop', y); }
+  // verticale in gara (16.12, regia): la mappa (260-420 px) lascia alla classifica lo spazio per tutte le righe sopra la barra
+  // delle schede, senza scorrere (820x1180 in replay: 383 px; 744x1133: 336 px); qualifica e libere (righe da 36 px) scorrono
+  let mh = '';
+  if(rv && tlKind==='race'){ const m = $('main').getBoundingClientRect(), hd = $('#rows .hd1'), r1 = $('#rows .r1.v'), n = $('#rows').querySelectorAll('[data-n]').length || 22;
+    mh = Math.round(Math.max(260, Math.min(420, m.height - (hd ? hd.offsetHeight : 23) - n * (r1 ? r1.offsetHeight : 28) - 2))) + 'px'; }
+  if(b.style.getPropertyValue('--tvMap') !== mh){ if(mh) b.style.setProperty('--tvMap', mh); else b.style.removeProperty('--tvMap'); }
 }
 function tbxRender(ds, kind, part){
   const box = $('#tbx');
@@ -1828,6 +1835,7 @@ function tbxFit(box){
   }
 }
 $('#tbx').addEventListener('click', e => { const r = e.target.closest('.tbr[data-n]'); if(r) sheetOpen(r.dataset.n); });
+if(window.ResizeObserver) new ResizeObserver(() => safe('tablet', tlLayout)).observe($('main'));   // la testata o la barra del replay cambiano altezza senza un render (replay in pausa): --tvMap si ricalcola
 addEventListener('resize', () => { const a = TL, b = TLR, v = TV, w = TVR; tlLayout(); if(a !== TL || b !== TLR || v !== TV || w !== TVR){ render(); if(a !== TL || v !== TV) drawRis(); } });
 function placeMap(){
   const inTimes = tab==='times' && (mapOpen || TLR || TVR) && isLive();
