@@ -587,7 +587,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261216-231936';
+const BUILD = '20261218-004953';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1557,13 +1557,15 @@ function stratQ(ds){
 // barre degli stint (Strategia e Gomme e soste): mescola e giri se ci stanno interi, altrimenti la sola lettera; se nemmeno
 // quella ci sta, il blocco si allarga quanto serve (almeno 9 px) e il blocco prima (o, per il primo, quello dopo) si
 // accorcia d'altrettanto: la fine resta sul giro attuale e le mescole hanno sempre la lettera; i giri restano nel title
-function sbarFit(root){
+function sbarFit(root, lend){   // lend (riquadri del tablet): se l'etichetta intera non ci sta per pochi pixel, il blocco li prende dal vicino, purche' a quello resti la sua
   if(!root || !root.offsetParent) return;
   // misure in frazioni di pixel (scrollWidth arrotonda e lasciava passare una lettera tagliata di mezzo pixel); ~0,5 px di
   // margine per lato, il bordo destro del blocco e' 2 px
   const rg = document.createRange(), tw = e => { rg.selectNodeContents(e); return rg.getBoundingClientRect().width; };
   for(const i of root.querySelectorAll('.sbar i')){ if(i.dataset.f || !i.textContent || !i.offsetParent) continue;
     const w = i.getBoundingClientRect().width; if(tw(i) + 2.5 <= w) continue;
+    if(lend){ const full = Math.ceil(tw(i) + 3.5), x = full - w, pv = i.previousElementSibling && i.previousElementSibling.tagName==='I' ? i.previousElementSibling : i.nextElementSibling && i.nextElementSibling.tagName==='I' ? i.nextElementSibling : null;
+      if(pv && x <= 8){ const pw = pv.getBoundingClientRect().width; if(tw(pv) + 2.5 <= pw - x){ i.dataset.f = 1; i.style.minWidth = full + 'px'; pv.style.width = `calc(${pv.style.width} - ${x.toFixed(1)}px)`; continue; } } }
     i.dataset.f = 1; const k = i.textContent.match(/^\D+/); i.textContent = k ? k[0] : '';
     const need = k ? Math.max(9, Math.ceil(tw(i) + 3.5)) : 0, x = need - w;
     if(x > 0){ const pv = i.previousElementSibling && i.previousElementSibling.tagName==='I' ? i.previousElementSibling : i.nextElementSibling && i.nextElementSibling.tagName==='I' ? i.nextElementSibling : null;
@@ -1837,11 +1839,16 @@ function tbxQf(ds, kind, part){
 // righe intere soltanto nei riquadri che non scorrono; barre degli stint con la lettera (sbarFit)
 function tbxFit(box){
   // righe intere soltanto: si mostrano quelle che ci stanno (mockup: la 6a riga di Gomme e soste era tagliata a meta')
+  // intestazioni di colonna alla stessa altezza nei riquadri affiancati (18.12, Nikita): «passo ora» va su due righe e
+  // spostava in basso le righe di Gomme e soste rispetto a Lotta in testa; prima di contare le righe che ci stanno
+  const hs = [...box.querySelectorAll('.tbc')].filter(e => e.offsetParent);
+  hs.forEach(e => { if(e.style.minHeight) e.style.minHeight = ''; });
+  if(hs.length > 1){ const mh = Math.max(...hs.map(e => e.getBoundingClientRect().height)); hs.forEach(e => { if(e.getBoundingClientRect().height < mh - 0.1) e.style.minHeight = mh + 'px'; }); }
   for(const l of box.querySelectorAll('[data-fit]')){
     const rs = l.querySelectorAll('.tbr'); if(!rs.length) continue;
     const n = Math.max(1, Math.floor((l.clientHeight + 0.5) / (rs[0].offsetHeight || 26)));
     rs.forEach((r, i) => { const v = i < n ? '' : 'none'; if(r.style.display !== v) r.style.display = v; });
-    sbarFit(l);
+    sbarFit(l, true);
     const lb = l.parentElement.querySelector('[data-top]'); if(lb){ const x = t('tbTop').replace('{n}', Math.min(n, rs.length)); if(lb.textContent !== x) lb.textContent = x; }
   }
 }
