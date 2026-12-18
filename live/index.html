@@ -587,7 +587,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261218-202110';
+const BUILD = '20261218-222438';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -3125,14 +3125,19 @@ const INSTALL_ASK = new URLSearchParams(location.search).has('install');   // ar
 if(STANDALONE) $('#instSet').style.display = 'none';
 else if(INSTALL_ASK) $('#instBar').classList.add('on');   // 04.11: in apertura niente invito a installare, che sta in Impostazioni; solo arrivando dal pulsante del sito
 
-// ---------------- «E se…?» (fuori stagione; versione 1 da provare, attiva solo con ?ese=1) ----------------
+// ---------------- «E se…?» (fuori stagione, dentro la voce «Stagione»; aperta a tutti dal 18.12, ?ese=0 la spegne) ----------------
 // Il Mondiale della stagione ricalcolato nel browser da live/stagione_<anno>.json (strumenti/stagione_json.py, dati Jolpica
 // CC BY-NC-SA 4.0): punteggi di altre epoche e arrivo di una gara cambiato (maniglia o frecce ▲▼). Niente server, niente
 // finestre iniziali. Fuori stagione prende il posto di «Direzione gara» nella barra e ha una card sopra il Mondiale.
-// Senza la bandiera non si esegue niente: la pagina resta quella di prima (?ese=0 la toglie).
-const ESE_ON = (() => { const q = new URLSearchParams(location.search).get('ese');
-  try{ if(q === '1') localStorage.setItem('ftr.ese', '1'); else if(q === '0') localStorage.removeItem('ftr.ese'); return localStorage.getItem('ftr.ese') === '1'; }
-  catch(e){ return q === '1'; } })();
+// Stagione, E se…? e ritardo TV all'apertura sono per tutti; ?ese=0 li spegne (e ricorda la scelta), ?ese=1 li riaccende.
+// Le notifiche (A.2) restano dietro la bandiera loro finche' il server non e' online: ?push=1 (o ?ese=1) le accende, ?push=0 le spegne.
+const [ESE_ON, PUSH_ON] = (() => { const q = new URLSearchParams(location.search), e = q.get('ese'), p = q.get('push');
+  try{ const ls = localStorage;
+    if(e === '1' || e === '0') ls.setItem('ftr.ese', e);
+    if(p === '1' || p === '0') ls.setItem('ftr.push', p);
+    const on = ls.getItem('ftr.ese') !== '0', ps = ls.getItem('ftr.push');
+    return [on, on && (ps === '1' || (ps !== '0' && ls.getItem('ftr.ese') === '1'))]; }
+  catch(x){ return [e !== '0', e !== '0' && (p === '1' || e === '1')]; } })();
 const ESE_T = {
  it:{tab:'E se…?', k:'Fuori stagione · Mondiale {y}', h:'E se…?', intro:'Rigioca il Mondiale {y} con regole e arrivi diversi. È un gioco: i risultati veri non cambiano.',
   epH:'Punteggi di altre epoche', epS0:'Sei sistemi di punti, dal 1981 a oggi.', epS:'Con i punti {s} <b>{a}</b> passa davanti a <b>{b}</b>.', epSC:'Con i punti {s} <b>{a}</b> sarebbe campione.',
@@ -3962,7 +3967,7 @@ function tvInit(){
   setInterval(() => safe('tv', tvTick), 1000);
 }
 
-// ---------------- A.2 notifiche web push (con la bandiera) ----------------
+// ---------------- A.2 notifiche web push (solo con la bandiera ?push=1 o ?ese=1, finche' il server non e' online) ----------------
 // Impostazioni › Notifiche (in cima) e l'invito «Avvisami quando inizia» nel riquadro della prossima sessione. Il permesso
 // del telefono si chiede solo dopo un tocco su «Attiva» / «Sì, avvisami», mai all'apertura, e solo se il server risponde.
 // Contratto del server: notifiche/NOTIFICHE_api.md (§2 iscrizione, §4 messaggio); ricezione e tocco stanno in sw.js.
@@ -4226,7 +4231,7 @@ function nSaveP(){ store.set('ftr.pushPrefs', JSON.stringify(NP.prefs)); nCfg();
 
 if(ESE_ON) safe('ese', eseInit);
 if(ESE_ON) safe('tv', tvInit);
-if(ESE_ON) safe('push', pushInit);
+if(PUSH_ON) safe('push', pushInit);
 
 texts(); showDelay(); render();
 if(DEMO){ startDemo(); $$('[data-d]').forEach(b => { const st = b.closest('.set'); if(st) st.style.display='none'; }); }
