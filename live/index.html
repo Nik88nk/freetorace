@@ -587,7 +587,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261218-222438';
+const BUILD = '20261218-233857';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1944,6 +1944,7 @@ function addCalendar(){
 // Condividi: in diretta la sessione che si sta guardando, nel replay il link a quel replay, altrimenti l'app.
 // Con la condivisione del telefono (Web Share API); dove non c'e', il messaggio col link va negli appunti.
 function shareInfo(){
+  if(tab === 'ese' && typeof rtShare === 'function'){ const x = rtShare(); if(x) return x; }   // Stagione: l'indirizzo della vista (18.12)
   const si = ST.SessionInfo || {}, m = si.Meeting || {}, gp = m.Name || m.Location || '';
   const what = y => [gp + y, t('sess')[si.Name] || si.Name || ''].filter(Boolean).join(' – ');
   if(REPLAY){ const y = /^\d{4}_/.test(REPLAY) ? ' ' + REPLAY.slice(0, 4) : '';
@@ -1961,7 +1962,7 @@ async function share(){
   const x = shareInfo();
   $('#shareH').dataset.ev = x.ev;
   if(window.goatcounter && goatcounter.count) try{ goatcounter.count({path:x.ev, title:x.ev, event:true}); }catch(e){}
-  if(navigator.share){ try{ await navigator.share({title:'Free to Race Live', text:x.text, url:x.url}); }catch(e){} return; }   // annullato: niente
+  if(navigator.share){ try{ await navigator.share({title:x.title || 'Free to Race Live', text:x.text, url:x.url}); }catch(e){} return; }   // annullato: niente
   try{ await copyText(x.text + ' ' + x.url); toast('✓ ' + t('copied')); }catch(e){ prompt('', x.url); }
 }
 function toast(msg){
@@ -3212,7 +3213,7 @@ const eTeam = id => (ESE.d && ESE.d.squadre[id]) || id;
 function eseLoad(){
   if(ESE.d || ESE.st === 'load') return; ESE.st = 'load';
   fetch('stagione_2026.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
-    ESE.d = d; ESE.st = 'ok'; ESE.real = eseCalc(ESE_SIS['2026']); ESE.r = d.gare[d.gare.length - 1].r; stgDraw(); eseIn(true); })
+    ESE.d = d; ESE.st = 'ok'; ESE.real = eseCalc(ESE_SIS['2026']); ESE.r = d.gare[d.gare.length - 1].r; stgDraw(); eseIn(true); if(tab === 'ese') rtSync(); })
     .catch(() => { ESE.st = 'err'; stgDraw(); });
 }
 // classifica piloti e costruttori con il sistema s; ordFor(g) da' l'arrivo (cambiato) di una gara. Pari punti: piazzamenti migliori (FIA).
@@ -3401,7 +3402,7 @@ function eseMove(i, j){
   if(i === j || j < 0 || j >= ESE.ord.length) return;
   const c = ESE.ord.splice(i, 1)[0]; ESE.ord.splice(j, 0, c); ESE.moved = c;
   if(!ESE.rep[ESE.r]){ ESE.rep[ESE.r] = 1; eseEv('whatif_reorder', String(ESE.r)); }   // una volta per gara e per apertura
-  const sc = $('main').scrollTop; eseDraw(); $('main').scrollTop = sc;
+  const sc = $('main').scrollTop; eseDraw(); $('main').scrollTop = sc; rtSync();
 }
 // trascinamento con la maniglia (touch-action:none solo li'): la riga segue il dito, le altre si scostano
 function eseDrag(e){
@@ -3513,7 +3514,7 @@ const eseFile = cv => new Promise(ok => cv.toBlob(b => { try{ ok(b ? new File([b
 async function eseShareGo(){
   const f = ESE.file; if(!f) return;
   eseEv('whatif_card_download', (ESE.view === 'ar' ? 'arrivo' : ESE.sis) + ' ' + (ESE.fmt === '11' ? '1:1' : '9:16'));
-  if(navigator.canShare && navigator.canShare({files: [f]})){ try{ await navigator.share({files: [f], title: 'Free to Race', text: 'https://free-to-race.com/live/'}); }catch(e){} return; }
+  if(navigator.canShare && navigator.canShare({files: [f]})){ try{ const x = rtShare(); await navigator.share({files: [f], title: x.title, text: x.text + ' ' + x.url}); }catch(e){} return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   toast('✓ ' + et('saved'));
 }
@@ -3522,6 +3523,7 @@ async function eseShareGo(){
 // fuori stagione = niente diretta, niente demo, e nessuna sessione in calendario oppure la prima gara dell'anno a piu' di 7 giorni
 function eseOff(){
   if(DEMO || isLive()) return false;
+  if(STG.force) return true;   // aperta da un indirizzo della Stagione: c'e' anche nella stagione e senza aspettare il calendario
   if(!WKS.length && !weekend) return Date.now() - ESE.t0 > 15000;   // calendario non ancora letto (o vuoto): si aspetta un poco
   if(!weekend) return true;
   const first = WKS.filter(w => w.year === weekend.year && w.sessions.length).sort((a, b) => a.sessions[0].d - b.sessions[0].d)[0];
@@ -3541,7 +3543,7 @@ function eseNav(){
   if(b.dataset.tab !== want){ const was = b.classList.contains('on');
     b.dataset.tab = want; b.querySelector('span').textContent = off ? '★' : '⚑';
     if(off){ em.removeAttribute('data-t'); em.textContent = sT('tab'); } else { em.dataset.t = 'tRc'; em.innerHTML = t('tRc'); }
-    if(was) b.click(); }
+    if(was){ RT.rep = 1; (!off && STG.force && $('nav [data-tab="times"]') || b).click(); STG.force = false; } }   // aperta da un link della Stagione e arriva la diretta: Tempi
   else if(off && em.textContent !== sT('tab')) em.textContent = sT('tab');
 }
 function eseOpen(){ if(STG.sec === 'ese') eseEv('whatif_open'); else sEv('season_open'); stgDraw(); }
@@ -3656,7 +3658,7 @@ function sHead(title, back, sub){
 const sFoot = a => `<div class="eFoot">${sT('disc')}${a ? sT('discA') : ''}</div>`;
 const sHow = s => `<p class="sHow"><b>${sT('how')}</b> · ${s}</p>`;
 function stgDraw(){
-  const seg = $('#stgSeg'), box = $('#stg'), ese = $('#ese'); if(!seg || !box) return; STG.lang = LANG; STG.w = sWide();
+  const seg = $('#stgSeg'), box = $('#stg'), ese = $('#ese'); if(!seg || !box) return; STG.lang = LANG; STG.w = sWide(); rtFix();
   seg.innerHTML = `<div class="sSeg" role="tablist">${[['num', sT('num')], ['duel', sT('duel')], ['ese', et('tab')]].map(([k, l]) => `<button role="tab" data-ssec="${k}" aria-selected="${k === STG.sec}" class="${k === STG.sec ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   const isE = STG.sec === 'ese'; box.style.display = isE ? 'none' : ''; ese.style.display = isE ? '' : 'none';
   box.style.setProperty('--sMainH', Math.max(240, $('main').clientHeight - 16) + 'px');
@@ -3825,7 +3827,7 @@ function stgClick(e){
   const tm = e.target.closest('[data-steam]'); if(tm){ STG.at = tm.dataset.steam; const sc = $('main').scrollTop; stgDraw(); $('main').scrollTop = sc;
     if(!sWide()){ const b = $('#sAutoDet'); if(b) b.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } return; }
   const m = e.target.closest('[data-sdm]'); if(m){ STG.dm = m.dataset.sdm; const sc = $('main').scrollTop; stgDraw(); $('main').scrollTop = sc; return; }
-  const r = e.target.closest('[data-sdi]'); if(r && r.matches('button')){ STG.di = +r.dataset.sdi; sEv('season_duel', ESE.d.numeri.duelli[STG.di].t);
+  const r = e.target.closest('[data-sdi]'); if(r && r.matches('button')){ STG.di = +r.dataset.sdi; STG.dset = true; sEv('season_duel', ESE.d.numeri.duelli[STG.di].t);
     if(sWide()){ const sc = $('main').scrollTop; stgDraw(); $('main').scrollTop = sc; } else { STG.view = 'det'; stgDraw(); $('main').scrollTop = 0; } return; }
 }
 const STG_CSS = `
@@ -4229,6 +4231,133 @@ function pushInit(){
 }
 function nSaveP(){ store.set('ftr.pushPrefs', JSON.stringify(NP.prefs)); nCfg(); nDraw(); nLater(); }
 
+// ---------------- indirizzi delle viste (18.12) ----------------
+// Ogni vista ha un indirizzo suo, leggibile e stabile, che si apre anche da app chiusa e nel TWA:
+//   /live/?v=stagione&s=numeri[&p=HAM-LEC][&r=19]   /live/?v=stagione&s=auto[&t=ferrari]
+//   /live/?v=stagione&s=duelli&m=qualifiche|gare|punti[&c=ferrari]
+//   /live/?v=stagione&s=ese[&e=epoche&sis=2003 | &e=arrivo&r=23[&o=RUS-ANT-...]]
+//   /live/?v=strategia | circuito | impostazioni      (Tempi = senza v; replay, demo e gli altri parametri restano)
+// Cambiare vista aggiunge una voce alla cronologia (il tasto indietro del telefono torna a quella prima); cambiare un
+// parametro nella stessa vista (criterio, piloti, round, epoca, arrivo) riscrive l'indirizzo senza aggiungere voci.
+const RT_KEYS = ['v', 's', 'p', 'r', 't', 'm', 'c', 'e', 'sis', 'o'];
+const RT_TAB = {strategia: 'strat', strategy: 'strat', circuito: 'rc', circuit: 'rc', direzione: 'rc', impostazioni: 'set', settings: 'set', stagione: 'ese', season: 'ese'};
+const RT_TABN = {strat: 'strategia', rc: 'circuito', set: 'impostazioni', ese: 'stagione'};
+const RT_SEC = {numeri: 'num', numbers: 'num', auto: 'auto', cars: 'auto', duelli: 'duel', duels: 'duel', ese: 'ese', 'e-se': 'ese', whatif: 'ese', 'what-if': 'ese'};
+const RT_M = {qualifiche: 'q', qualifying: 'q', gare: 'g', races: 'g', punti: 'p', points: 'p'}, RT_MN = {q: 'qualifiche', g: 'gare', p: 'punti'};
+const RT_E = {epoche: 'ep', eras: 'ep', arrivo: 'ar', finish: 'ar', result: 'ar'};
+const RT = {busy: 0, rep: 0, deep: false};
+const rtLow = (q, k) => String(q.get(k) || '').trim().toLowerCase();
+const rtTeam = s => String(s || '').toLowerCase().replace(/-/g, '_').replace(/[^a-z0-9_]/g, '');
+const rtCodes = s => String(s || '').toUpperCase().split(/[^A-Z]+/).filter(c => c.length === 3);
+const rtId = s => String(s).replace(/_/g, '-');
+// stato della pagina -> parametri dell'indirizzo (solo quelli di questo blocco, in ordine fisso)
+function rtParams(){
+  if(tab !== 'ese') return RT_TABN[tab] ? [['v', RT_TABN[tab]]] : [];
+  const q = [['v', 'stagione']], N = ESE.d && ESE.d.numeri;
+  if(STG.sec === 'num' && STG.view === 'auto'){ q.push(['s', 'auto']); if(STG.at) q.push(['t', rtId(STG.at)]); }
+  else if(STG.sec === 'num'){ q.push(['s', 'numeri']);
+    if(STG.sel && (!N || STG.sel.join() !== N.ord.slice(0, 2).join())) q.push(['p', STG.sel.join('-')]);
+    const t0 = N && N.titolo ? N.titolo.r : null; if(STG.tip && (!N || STG.tip !== t0)) q.push(['r', STG.tip]); }
+  else if(STG.sec === 'duel'){ q.push(['s', 'duelli'], ['m', RT_MN[STG.dm] || 'qualifiche']);
+    const x = N && N.duelli[STG.di], c = STG.wc || (x && (STG.view === 'det' || (sWide() && STG.dset)) ? x.t : '');
+    if(c) q.push(['c', rtId(c)]); }
+  else { q.push(['s', 'ese']);
+    if(ESE.view === 'ep') q.push(['e', 'epoche'], ['sis', ESE.sis]);
+    else if(ESE.view === 'ar'){ q.push(['e', 'arrivo']); const r = ESE.rw || (ESE.d ? ESE.r : 0); if(r) q.push(['r', r]);
+      const g = ESE.d && !ESE.rw && eGara(ESE.r);
+      if(g && ESE.ord){ if(ESE.ord.join() !== g.arr.filter(eCls).map(x => x[0]).join()) q.push(['o', ESE.ord.join('-')]); }
+      else if(ESE.ow && ESE.ow.length) q.push(['o', ESE.ow.join('-')]); } }
+  return q;
+}
+const rtQs = () => rtParams().map(([k, v]) => k + '=' + v).join('&');
+function rtHref(){
+  const q = new URLSearchParams(location.search); RT_KEYS.forEach(k => q.delete(k));
+  const a = [...q.entries()].map(([k, v]) => encodeURIComponent(k) + (v === '' ? '' : '=' + encodeURIComponent(v))), b = rtQs();
+  const s = a.concat(b ? [b] : []).join('&'); return location.pathname + (s ? '?' + s : '') + location.hash;
+}
+// la "pagina": se cambia, voce nuova nella cronologia; il dettaglio del duello e' una pagina solo dove non sta affiancato
+const rtKey = () => tab !== 'ese' ? tab : ['ese', STG.sec, STG.sec === 'num' ? STG.view : STG.sec === 'duel' ? (STG.view === 'det' && !sWide() ? 'det' : '') : ESE.view].join('|');
+function rtSync(){
+  const rep = RT.rep; RT.rep = 0; if(RT.busy) return;
+  if(tab !== 'ese') STG.force = false;
+  const href = rtHref(), k = rtKey(), st = history.state || {};
+  if(href === location.pathname + location.search + location.hash){ if(st.k !== k) history.replaceState(Object.assign({}, st, {k}), '', href); return; }
+  if(!rep && st.k != null && st.k !== k){
+    history.replaceState(Object.assign({}, st, {sc: $('main').scrollTop}), '', location.href);
+    history.pushState({k, d: (st.d || 0) + 1, up: st.k}, '', href); }
+  else history.replaceState(Object.assign({}, st, {k}), '', href);
+}
+// indirizzo -> stato; i nomi (squadre, piloti, gara) si controllano quando i dati ci sono (rtFix)
+function rtApply(q){
+  let v = RT_TAB[rtLow(q, 'v')] || 'times';
+  if(v === 'ese' && (!ESE_ON || DEMO)) v = 'times';   // la Stagione non c'e' nella demo e nel replay
+  RT.busy++;
+  try{
+    STG.force = v === 'ese';
+    if(v === 'ese'){
+      const s = RT_SEC[rtLow(q, 's')] || 'num', r = parseInt(q.get('r'), 10) || 0;
+      STG.sec = s === 'auto' ? 'num' : s; STG.view = s === 'auto' ? 'auto' : ''; STG.wc = null;
+      if(s === 'num'){ const p = rtCodes(q.get('p')); STG.sel = p.length ? p : null; STG.tip = r > 0 ? r : undefined; }
+      if(s === 'auto'){ const t = rtTeam(q.get('t')); if(t) STG.at = t; }
+      if(s === 'duel'){ STG.dm = RT_M[rtLow(q, 'm')] || 'q'; const c = rtTeam(q.get('c')); if(c){ STG.wc = c; STG.view = 'det'; } }
+      if(s === 'ese'){ ESE.view = RT_E[rtLow(q, 'e')] || 'home';
+        const k = rtLow(q, 'sis'); if(ESE.view === 'ep' && ESE_K.includes(k)){ ESE.sis = k; store.set('ftr.eseSis', k); }
+        if(ESE.view === 'ar'){ ESE.rw = r; ESE.ow = rtCodes(q.get('o')); } }
+    }
+    let b = $(`nav [data-tab="${v}"]`);
+    if(!b && v === 'ese'){ safe('ese', eseNav); b = $('nav [data-tab="ese"]'); }
+    if(!b) b = $('nav [data-tab="times"]');
+    if(tab !== b.dataset.tab) b.click(); else if(b.dataset.tab === 'ese') stgDraw();
+  } finally { RT.busy--; }
+}
+function rtFix(){
+  if(!ESE.d) return; const N = ESE.d.numeri;
+  if(ESE.rw){ if(eGara(ESE.rw) && ESE.rw !== ESE.r){ ESE.r = ESE.rw; ESE.ord = null; ESE.moved = null; } ESE.rw = 0; }
+  if(ESE.ow){ const g = eGara(ESE.r), def = g ? g.arr.filter(eCls).map(x => x[0]) : [], o = ESE.ow; ESE.ow = null;
+    if(!o.length) ESE.ord = null;
+    else if(o.length === def.length && def.every(c => o.includes(c))){ ESE.ord = o.slice(); ESE.moved = null; } }
+  if(!N) return;
+  if(STG.sel){ const s = STG.sel.filter((c, i, a) => N.cum[c] && a.indexOf(c) === i).slice(-3); STG.sel = s.length ? s : null; }
+  if(STG.tip != null && !(STG.tip >= 1 && STG.tip <= sGare().length)) STG.tip = undefined;
+  if(STG.at && !(N.auto && N.auto.squadre.some(x => x.t === STG.at))) STG.at = null;
+  if(STG.wc){ const i = N.duelli.findIndex(x => x.t === STG.wc); if(i >= 0){ STG.di = i; STG.dset = true; } else if(STG.view === 'det') STG.view = ''; STG.wc = null; }
+}
+// titolo e testo per la condivisione della vista, per esempio «HAM vs LEC · Duelli fra compagni 2026 · Free to Race»
+function rtShare(){
+  const y = ESE.d ? ESE.d.anno : 2026, N = ESE.d && ESE.d.numeri, p = [];
+  if(STG.sec === 'ese'){
+    if(ESE.view === 'ep') p.push(et('epH') + ': ' + et('s' + ESE.sis));
+    else if(ESE.view === 'ar' && ESE.d){ const g = eGara(ESE.r); if(g) p.push(et('arH') + ': ' + gpName(g.nome)); }
+    p.push(et('h') + ' ' + y); }
+  else if(STG.sec === 'duel'){ const x = N && N.duelli[STG.di];
+    if(x && (STG.view === 'det' || (sWide() && STG.dset))) p.push(`${x.a} ${sT('vs')} ${x.b}`, `${sT('duelH')} ${y}`);
+    else p.push(`${sT('duelH')} ${y}`, sT(STG.dm === 'g' ? 'mG' : STG.dm === 'p' ? 'mP' : 'mQ')); }
+  else if(STG.view === 'auto'){ p.push(sT('autoC', {y})); if(STG.at) p.push(sTeam(STG.at)); }
+  else { p.push(`${sT('numH')} ${y}`); if(STG.sel && N && STG.sel.join() !== N.ord.slice(0, 2).join()) p.push(STG.sel.join(', ')); }
+  p.push('Free to Race');
+  const title = p.join(' · ');
+  return {ev: 'share-season', url: 'https://free-to-race.com/live/?' + rtQs(), title, text: title};
+}
+function rtInit(){
+  const q = new URLSearchParams(location.search);
+  RT.deep = !!RT_TAB[rtLow(q, 'v')];
+  if(RT.deep) rtApply(q);
+  history.replaceState(Object.assign({}, history.state, {k: rtKey()}), '', rtHref());
+  addEventListener('popstate', e => {
+    rtApply(new URLSearchParams(location.search));
+    const sc = (e.state || {}).sc || 0; $('main').scrollTop = sc; requestAnimationFrame(() => { $('main').scrollTop = sc; });
+  });
+  // ‹ dentro la Stagione: se la pagina prima e' quella di sopra, si torna indietro nella cronologia (niente voci doppie)
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#stg [data-sback], #ese .eTop .bk[data-ego="home"]'); if(!b) return;
+    const st = history.state || {}, up = b.matches('[data-sback]') ? `ese|${STG.sec}|` : 'ese|ese|home';
+    if(st.up === up && st.d > 0){ e.stopPropagation(); e.preventDefault(); history.back(); }
+    else RT.rep = 1;
+  }, true);
+  document.addEventListener('click', () => safe('route', rtSync));
+  document.addEventListener('change', () => safe('route', rtSync));
+}
+
 if(ESE_ON) safe('ese', eseInit);
 if(ESE_ON) safe('tv', tvInit);
 if(PUSH_ON) safe('push', pushInit);
@@ -4239,7 +4368,8 @@ else { loadNext(); connect();
   // prima apertura: l'intro, ma non se c'e' una sessione in diretta (chi apre al volo vuole i tempi)
   // ne' se si e' arrivati per installare: prima la finestra con il pulsante
   if(INSTALL_ASK && !STANDALONE) setTimeout(instSheet, 800);   // un attimo per l'invito di Chrome
-  else setTimeout(() => { if(!isLive()) playIntro(false); }, 2500); }
+  else setTimeout(() => { if(!isLive() && !RT.deep) playIntro(false); }, 2500); }   // da un indirizzo di una vista: niente intro
+safe('route', rtInit);
 </script>
 </body>
 </html>
