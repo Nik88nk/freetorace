@@ -587,7 +587,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261218-194754';
+const BUILD = '20261218-202110';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -2897,7 +2897,7 @@ function nextHtml(wk){
     <div class="l2"><span id="cdl">${cdLine()}</span>${weekend ? `<a href="#" data-cal="1">${t('calShort')}</a>` : ''}</div>`;
   if(weekend) h += `<div class="chips">` + weekend.sessions.map(x => { const r = byS[x.s], isNext = x.d === nextSess.d && x.s === nextSess.s;
       return `<button ${r ? `data-ris="${esc(r.name)}"` : 'disabled'} class="${isNext ? 'nx' : ''} ${!r && x.d < now ? 'past' : ''}">${r ? '✓ ' : ''}${esc(t('sess')[x.s]||x.s)}<small>${esc(fmtD(x.d))}</small></button>`; }).join('') + `</div>`;
-  return h + `</div>`;
+  return h + (window.FTR_BELL ? FTR_BELL() : '') + `</div>`;
 }
 const fmtRT = v => v==null || !isFinite(v) ? '' : v >= 60 ? `${Math.floor(v/60)}:${(v%60).toFixed(3).padStart(6,'0')}` : v.toFixed(3);
 // primi 5 della sessione scelta (di solito la gara dell'ultimo weekend), con l'ordine completo a richiesta
@@ -3962,8 +3962,271 @@ function tvInit(){
   setInterval(() => safe('tv', tvTick), 1000);
 }
 
+// ---------------- A.2 notifiche web push (con la bandiera) ----------------
+// Impostazioni › Notifiche (in cima) e l'invito «Avvisami quando inizia» nel riquadro della prossima sessione. Il permesso
+// del telefono si chiede solo dopo un tocco su «Attiva» / «Sì, avvisami», mai all'apertura, e solo se il server risponde.
+// Contratto del server: notifiche/NOTIFICHE_api.md (§2 iscrizione, §4 messaggio); ricezione e tocco stanno in sw.js.
+// Le scelte stanno anche qui (ftr.pushPrefs) e si mandano al server a ogni cambio; se non risponde si rimandano dopo.
+const PUSH_API = 'https://push.free-to-race.com';   // server delle notifiche: l'unico posto dove e' scritto
+const PUSH_KEY = 'BKdZRZWpHumA0MWlVHoG2Jk4Ls5zTPHmkGvcKaz3st0K8Py5cAYiUv9siJoVFrHxGa8aVMw3__3oSJeevE4NTIM';   // VAPID pubblica (non segreta); se il server ne da' un'altra vale quella
+const N_T = {
+  it: {h: 'Notifiche', nuovo: 'Nuovo', intro: 'Un avviso quando parte una sessione e quando ci sono i risultati. Niente pubblicità, niente account.',
+    li1: 'Gara, Sprint e qualifiche (le libere le aggiungi tu)', li2: 'Risultati senza spoiler: nessun nome nell’avviso',
+    go: '🔔 Attiva le notifiche', busy: 'Un attimo…', start: 'Quando inizia una sessione', startS: 'Un tocco apre i tempi in diretta',
+    b15: 'Anche 15 minuti prima', res: 'Quando ci sono i risultati', nospo: 'Senza spoiler', nospoS: '«Risultati pronti», nessun nome',
+    top3: 'Con i primi tre', top3S: 'Pole o vincitore nel testo',
+    ses: {race: 'Gara', sprint: 'Sprint', qualifying: 'Qualifica', sprint_qualifying: 'Qualifica Sprint', practice: 'Libere'},
+    qq: 'qualifiche', and: ' e ', none: 'Nessuna sessione scelta: nessun avviso',
+    note: 'Avvisi in italiano (si cambia con Lingua, qui sotto), orari nell’ora del telefono ({TZ}). Niente account: il telefono riceve gli avvisi con un codice anonimo, che sparisce quando li spegni. Si spengono anche dalle impostazioni del telefono.',
+    off: 'Spegni le notifiche su questo telefono', saving: 'Salvo…', saved: '✓ Salvato',
+    pend: 'Il servizio delle notifiche non risponde: le scelte restano su questo telefono e le mando appena risponde.',
+    down: 'Il servizio delle notifiche non risponde in questo momento. Riprova più tardi: il permesso non viene chiesto finché non risponde.',
+    downOn: 'Il servizio delle notifiche non ha risposto: non è stato attivato niente. Riprova più tardi.',
+    back: 'Il servizio ora risponde: tocca di nuovo «Attiva».', fail: 'Attivazione non riuscita ({E}). Riprova più tardi.',
+    onOk: '✓ Notifiche attive su questo telefono', offOk: 'Notifiche spente: il codice anonimo è stato cancellato.',
+    offPend: 'Notifiche spente su questo telefono. Il servizio non ha risposto: il codice anonimo sparirà da solo al primo invio.',
+    lost: 'Le notifiche si sono spente (il browser ha tolto l’iscrizione). Riattivale da qui.',
+    ios: 'Su iPhone e iPad le notifiche arrivano solo se l’app è sulla schermata Home (iOS 16.4 o successivo). Aggiungila, aprila dall’icona e attivale da qui.',
+    iosBtn: 'Aggiungi alla schermata Home', inapp: 'Questo browser interno non riceve notifiche: apri free-to-race.com/live in Chrome o Safari.',
+    no: 'Questo browser non riceve notifiche web. Prova con Chrome, Edge, Firefox o Safari aggiornati.',
+    denied: 'Le notifiche per free-to-race.com sono bloccate. Riattivale dalle impostazioni del browser o del telefono, poi torna qui.',
+    twa: 'Nell’app di Google Play le notifiche non sono ancora abilitate. Intanto puoi attivarle aprendo free-to-race.com/live in Chrome.',
+    bell: '🔔 Avvisami quando inizia', shH: 'Ti avvisiamo quando inizia?', shYes: 'Sì, avvisami', shNo: 'Non ora',
+    shFoot: 'Dopo il «sì» il telefono chiede il permesso. Si cambia da Impostazioni › Notifiche.'},
+  en: {h: 'Notifications', nuovo: 'New', intro: 'An alert when a session starts and when the results are in. No ads, no account.',
+    li1: 'Race, Sprint and qualifying (add practice if you like)', li2: 'Spoiler-free results: no names in the alert',
+    go: '🔔 Turn on notifications', busy: 'One moment…', start: 'When a session starts', startS: 'One tap opens live timing',
+    b15: 'Also 15 minutes before', res: 'When the results are in', nospo: 'Spoiler-free', nospoS: '“Results ready”, no names',
+    top3: 'With the top three', top3S: 'Pole sitter or winner in the text',
+    ses: {race: 'Race', sprint: 'Sprint', qualifying: 'Qualifying', sprint_qualifying: 'Sprint Qualifying', practice: 'Practice'},
+    qq: 'qualifying', and: ' and ', none: 'No sessions chosen: no alerts',
+    note: 'Alerts in English (change it under Language, below), times in your phone’s time zone ({TZ}). No account: your phone gets the alerts through an anonymous code that is deleted when you turn them off. You can also turn them off in your phone’s settings.',
+    off: 'Turn off notifications on this phone', saving: 'Saving…', saved: '✓ Saved',
+    pend: 'The notification service is not responding: your choices stay on this phone and are sent as soon as it answers.',
+    down: 'The notification service is not responding right now. Try again later: we won’t ask for permission until it answers.',
+    downOn: 'The notification service didn’t answer: nothing was turned on. Try again later.',
+    back: 'The service is answering now: tap “Turn on” again.', fail: 'Could not turn them on ({E}). Try again later.',
+    onOk: '✓ Notifications on for this phone', offOk: 'Notifications off: the anonymous code has been deleted.',
+    offPend: 'Notifications off on this phone. The service didn’t answer: the anonymous code will be dropped at the next send.',
+    lost: 'Notifications were switched off (the browser removed the subscription). Turn them on again here.',
+    ios: 'On iPhone and iPad, notifications only work when the app is on the Home Screen (iOS 16.4 or later). Add it, open it from the icon and turn them on here.',
+    iosBtn: 'Add to Home Screen', inapp: 'This in-app browser cannot receive notifications: open free-to-race.com/live in Chrome or Safari.',
+    no: 'This browser cannot receive web notifications. Try an up-to-date Chrome, Edge, Firefox or Safari.',
+    denied: 'Notifications for free-to-race.com are blocked. Allow them in your browser or phone settings, then come back here.',
+    twa: 'Notifications are not enabled in the Google Play app yet. Meanwhile you can turn them on by opening free-to-race.com/live in Chrome.',
+    bell: '🔔 Notify me when it starts', shH: 'Shall we tell you when it starts?', shYes: 'Yes, notify me', shNo: 'Not now',
+    shFoot: 'After “yes” your phone asks for permission. You can change it in Settings › Notifications.'}};
+const nT = (k, o) => { let s = N_T[LANG][k]; if(s == null) s = N_T.en[k] ?? k; if(o && typeof s === 'string') for(const x in o) s = s.split('{' + x + '}').join(o[x]); return s; };
+const N_SES = ['race', 'sprint', 'qualifying', 'sprint_qualifying', 'practice'];
+const N_DEF = {start: true, before15: true, results: true, top3: false, race: true, sprint: true, qualifying: true, sprint_qualifying: true, practice: false};
+const NP = {prefs: null, on: store.get('ftr.pushOn', '') === '1', reg: null, sub: null, srv: null, key: '', busy: false, msg: '', err: '', tm: 0, ping: null};
+function nPrefs(){ let p = {}; try{ p = JSON.parse(store.get('ftr.pushPrefs', '{}')) || {}; }catch(e){}
+  const o = {}; for(const k in N_DEF) o[k] = typeof p[k] === 'boolean' ? p[k] : N_DEF[k]; return o; }
+const nTz = () => { try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){ return ''; } };
+const nTwa = () => store.get('ftr.twa', '') === '1';
+function nCap(){
+  if(INAPP) return 'inapp';
+  const ok = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  if(IOS && !STANDALONE && !ok) return 'ios';
+  if(!ok) return IOS ? 'ios' : 'no';
+  if(Notification.permission === 'denied') return nTwa() ? 'twa' : 'denied';
+  return 'ok';
+}
+function nKeyBytes(k){ const s = atob(k.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - k.length % 4) % 4)); return Uint8Array.from(s, c => c.charCodeAt(0)); }
+function nB64(buf){ if(!buf) return ''; let s = ''; for(const b of new Uint8Array(buf)) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+async function nFetch(path, body, ms){
+  const ac = window.AbortController ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), ms || 7000) : 0;
+  try{
+    const r = await fetch(PUSH_API + path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: ac && ac.signal, cache: 'no-store'} : {signal: ac && ac.signal, cache: 'no-store'});
+    let j = {}; try{ j = await r.json(); }catch(e){}
+    return {ok: r.ok && j.ok !== false, status: r.status, j, net: r.status >= 500};
+  }catch(e){ return {ok: false, status: 0, j: {}, net: true}; }
+  finally{ if(tm) clearTimeout(tm); }
+}
+const nData = () => ({lang: LANG, tz: nTz(), prefs: NP.prefs});
+const nBody = sub => Object.assign({subscription: sub.toJSON()}, nData());
+async function nCfg(){   // per sw.js: server, chiave e scelte (servono per «Non per questo GP» e per il rinnovo dell'iscrizione)
+  try{ const c = await caches.open('ftr-push'); await c.put('push-cfg', new Response(JSON.stringify(Object.assign({api: PUSH_API, key: NP.key || PUSH_KEY, on: NP.on}, nData())), {headers: {'Content-Type': 'application/json'}})); }catch(e){}
+}
+async function nPing(){
+  if(NP.ping) return NP.ping;
+  NP.ping = (async () => { const r = await nFetch('/v1/vapid', null, 5000); NP.srv = r.ok && typeof r.j.publicKey === 'string';
+    if(NP.srv && r.j.publicKey !== NP.key){ NP.key = r.j.publicKey; if(NP.on && NP.sub) await nRekey(); }
+    NP.ping = null; return NP.srv; })();
+  return NP.ping;
+}
+async function nRekey(){   // chiavi del server rifatte: nuova iscrizione con la chiave nuova (il permesso c'e' gia')
+  const s = NP.sub; if(!s || !s.options || nB64(s.options.applicationServerKey) === NP.key) return;
+  try{ await s.unsubscribe(); NP.sub = await NP.reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: nKeyBytes(NP.key)});
+    await nFetch('/v1/subscribe', Object.assign(nBody(NP.sub), {old_endpoint: s.endpoint})); store.set('ftr.pushSent', JSON.stringify(nData())); }catch(e){}
+}
+async function nSync(quiet){
+  if(!NP.on || !NP.sub) return false;
+  if(!quiet){ NP.msg = 'saving'; nDraw(); }
+  const r = await nFetch('/v1/subscribe', nBody(NP.sub));
+  if(r.ok){ NP.srv = true; store.set('ftr.pushSent', JSON.stringify(nData())); if(!quiet || NP.msg === 'pend') NP.msg = 'saved'; }
+  else { if(r.net) NP.srv = false; NP.msg = r.net ? 'pend' : 'fail'; NP.err = r.j.error || String(r.status); }
+  nDraw(); return r.ok;
+}
+const nPending = () => NP.on && store.get('ftr.pushSent', '') !== JSON.stringify(nData());
+function nLater(){ clearTimeout(NP.tm); NP.tm = setTimeout(() => nSync(false), 600); }
+async function nOn(){
+  if(NP.busy) return;
+  if(nCap() !== 'ok'){ nDraw(); return; }
+  if(NP.srv === false){ NP.msg = 'down'; nDraw(); const ok = await nPing(); NP.msg = ok ? 'back' : 'down'; nDraw(); return; }
+  NP.busy = true; NP.msg = ''; nDraw();
+  let sub = null;
+  try{
+    const reg = NP.reg || await navigator.serviceWorker.ready; NP.reg = reg;
+    sub = await reg.pushManager.getSubscription();
+    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: nKeyBytes(NP.key || PUSH_KEY)});
+  }catch(e){ NP.busy = false; NP.msg = Notification.permission === 'denied' ? '' : 'fail'; NP.err = String(e && e.name || e); nDraw(); return; }
+  const r = await nFetch('/v1/subscribe', nBody(sub));
+  NP.busy = false;
+  if(!r.ok){ try{ await sub.unsubscribe(); }catch(e){} NP.sub = null; if(r.net) NP.srv = false; NP.msg = r.net ? 'downOn' : 'fail'; NP.err = r.j.error || String(r.status); nDraw(); return; }
+  NP.sub = sub; NP.on = true; NP.srv = true; store.set('ftr.pushOn', '1'); store.set('ftr.pushSent', JSON.stringify(nData())); await nCfg();
+  NP.msg = 'onOk'; nShClose(); nDraw(); drawRis(); eseEv('push_on'); toast(nT('onOk'));
+}
+async function nOff(){
+  if(NP.busy) return; NP.busy = true; nDraw();
+  let sub = NP.sub; try{ if(!sub && NP.reg) sub = await NP.reg.pushManager.getSubscription(); }catch(e){}
+  let ok = true;
+  if(sub){ const r = await nFetch('/v1/unsubscribe', {endpoint: sub.endpoint}); ok = r.ok; try{ await sub.unsubscribe(); }catch(e){} }
+  NP.sub = null; NP.on = false; NP.busy = false; store.set('ftr.pushOn', '0'); store.set('ftr.pushSent', ''); await nCfg();
+  NP.msg = ok ? 'offOk' : 'offPend'; nDraw(); drawRis(); eseEv('push_off');
+}
+async function nStatus(){   // all'apertura delle Impostazioni: stato vero sul server (un'iscrizione scaduta la cancella il server)
+  const ok = await nPing(); nDraw();
+  if(!ok || !NP.on || !NP.sub) return;
+  const r = await nFetch('/v1/status', {endpoint: NP.sub.endpoint});
+  if(!r.ok){ if(r.net){ NP.srv = false; if(nPending()) NP.msg = 'pend'; } nDraw(); return; }
+  if(!r.j.subscribed || nPending()) nSync(true);
+}
+function nSesList(){
+  const p = NP.prefs, on = N_SES.filter(k => p[k]), S = nT('ses');
+  if(!on.length) return nT('none');
+  const both = p.qualifying && p.sprint_qualifying;   // le due qualifiche insieme: «qualifiche»
+  let names = on.filter(k => !(both && k === 'sprint_qualifying')).map(k => both && k === 'qualifying' ? nT('qq') : S[k]);
+  names = names.map((x, i) => i ? (x === nT('qq') ? x : x.replace(/^Qualif/, 'qualif').replace(/^Libere/, 'libere').replace(/^Practice/, 'practice')) : x);
+  return names.length > 1 ? names.slice(0, -1).join(', ') + nT('and') + names[names.length - 1] : names[0];
+}
+function nMsgHtml(){
+  const m = NP.msg; if(!m) return '';
+  const cls = /^(saved|onOk|offOk)$/.test(m) ? 'ok' : m === 'saving' ? 'dim' : 'warn';
+  return `<div class="nMsg ${cls}" role="status">${esc(nT(m, {E: NP.err || '?'}))}</div>`;
+}
+function nOffHtml(cap){   // spiegazione al posto del pulsante, quando qui le notifiche non possono funzionare
+  if(cap === 'ios') return `<div class="nMsg warn">${esc(nT('ios'))}</div><a class="btn main nGo" href="#" data-install="1">${esc(nT('iosBtn'))}</a>`;
+  return `<div class="nMsg warn">${esc(nT(cap))}</div>`;
+}
+function nDraw(){
+  const box = $('#nSet'); if(box){
+    const cap = nCap(), p = NP.prefs;
+    let h = `<h4 class="nH"><span aria-hidden="true">🔔</span>${esc(nT('h'))}<em class="nNew">${esc(nT('nuovo'))}</em></h4>`;
+    if(!NP.on || cap !== 'ok'){
+      h += `<p class="nTx">${esc(nT('intro'))}</p><ul class="nUl"><li>${esc(nT('li1'))}</li><li>${esc(nT('li2'))}</li></ul>`;
+      h += cap === 'ok' ? `<button class="btn main nGo" data-non="1"${NP.busy ? ' disabled' : ''}>${esc(NP.busy ? nT('busy') : nT('go'))}</button>` : nOffHtml(cap);
+      if(cap === 'ok' && NP.srv === false && !NP.msg) h += `<div class="nMsg warn" role="status">${esc(nT('down'))}</div>`;
+      h += nMsgHtml();
+    } else {
+      const sw = (k, b, s, dis) => `<label class="nRow${dis ? ' dis' : ''}"><span class="tx"><b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span><input type="checkbox" class="nSw" data-np="${k}"${p[k] ? ' checked' : ''}${dis ? ' disabled' : ''}></label>`;
+      h += sw('start', nT('start'), nT('startS'));
+      h += `<div class="nSub"><div class="nChips">${N_SES.map(k => `<button data-nses="${k}" class="${p[k] ? 'on' : ''}" aria-pressed="${p[k]}">${p[k] ? '✓ ' : ''}${esc(nT('ses')[k])}</button>`).join('')}</div>${sw('before15', nT('b15'), '', !p.start)}</div>`;
+      h += sw('results', nT('res'), nSesList());
+      const rd = (v, b, s) => `<label class="nRad${p.results ? '' : ' dis'}"><input type="radio" name="nTop" data-ntop="${v}"${p.top3 === (v === '1') ? ' checked' : ''}${p.results ? '' : ' disabled'}><span><b>${esc(b)}</b><small>${esc(s)}</small></span></label>`;
+      h += `<div class="nSub">${rd('0', nT('nospo'), nT('nospoS'))}${rd('1', nT('top3'), nT('top3S'))}</div>`;
+      h += `<p class="nNote">${esc(nT('note', {TZ: nTz() || '?'}))}</p>` + nMsgHtml();
+      h += `<a href="#" class="nOff" data-noff="1">${esc(NP.busy ? nT('busy') : nT('off'))}</a>`;
+    }
+    box.innerHTML = h;
+  }
+  if($('#nSh') && $('#nSh').classList.contains('on')) nSheet(true);
+}
+function nSheet(again){
+  const sh = $('#nSh'), cap = nCap();
+  let h = `<div class="grab"></div><h3><span aria-hidden="true">🔔</span>${esc(nT('shH'))}</h3><p class="nTx">${esc(nT('intro'))}</p><ul class="nUl"><li>${esc(nT('li1'))}</li><li>${esc(nT('li2'))}</li></ul>`;
+  if(cap !== 'ok') h += nOffHtml(cap) + `<button class="nNo" data-nno="1">${esc(nT('shNo'))}</button>`;
+  else {
+    if(NP.srv === false && !NP.msg) h += `<div class="nMsg warn" role="status">${esc(nT('down'))}</div>`;
+    h += nMsgHtml() + `<button class="btn main nYes" data-non="1"${NP.busy ? ' disabled' : ''}>${esc(NP.busy ? nT('busy') : nT('shYes'))}</button><button class="nNo" data-nno="1">${esc(nT('shNo'))}</button><p class="nFoot">${esc(nT('shFoot'))}</p>`;
+  }
+  sh.querySelector('.box').innerHTML = h;
+  if(!again){ sh.classList.add('on'); NP.msg = ''; nPing().then(() => nSheet(true)); eseEv('push_sheet'); }
+}
+function nShClose(){ const s = $('#nSh'); if(s) s.classList.remove('on'); }
+const N_CSS = `
+#nSet>*{max-width:680px}
+#nSet .nH{display:flex;align-items:center;gap:8px}#nSet .nH em{font-style:normal;background:var(--yellow);color:#111;border-radius:5px;padding:1px 7px;font-size:11px;letter-spacing:1px;font-weight:900}
+.nTx{margin:0 0 6px;font-size:15px;line-height:1.4}.nUl{margin:4px 0 12px;padding-left:22px;font-size:14.5px;line-height:1.45}.nUl li{margin-bottom:3px}
+#nSet .nGo,#nSh .nGo,#nSh .nYes{background:#c40500;border-color:#c40500}#nSet .nGo{margin:2px 0 4px}#nSet .nGo[disabled]{opacity:.6}
+.nRow{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer}.nRow .tx{flex:1;min-width:0}
+.nRow b{display:block;font-weight:600;font-size:16px;line-height:1.25}.nRow small{display:block;color:var(--dim);font-size:13.5px;margin-top:1px}
+.nRow.dis,.nRad.dis{opacity:.45;cursor:default}
+.nSw{appearance:none;-webkit-appearance:none;flex:none;width:50px;height:30px;border-radius:15px;background:#3a4150;position:relative;margin:0;cursor:pointer;transition:background .15s}
+.nSw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.nSw:checked{background:#16a34a}.nSw:checked::after{left:23px}.nSw:focus-visible,.nRad input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nSub{padding:0 0 6px 14px;border-bottom:1px solid var(--line2)}
+.nChips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 4px}
+.nChips button{font:inherit;font-weight:700;font-size:14.5px;padding:6px 13px;border-radius:18px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
+.nChips button.on{background:#123d24;border-color:#1f7a45}
+.nRad{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer}.nRad b{display:block;font-weight:600;font-size:15.5px}.nRad small{display:block;color:var(--dim);font-size:13.5px}
+.nRad input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--dim);border-radius:50%;margin:1px 0 0;position:relative;cursor:pointer}
+.nRad input:checked{border-color:var(--accent)}.nRad input:checked::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.nNote{font-size:13px;color:var(--dim);margin:10px 0 6px;line-height:1.45}
+.nMsg{font-size:13.5px;line-height:1.4;margin:8px 0 4px}.nMsg.ok{color:var(--green)}.nMsg.dim{color:var(--dim)}
+.nMsg.warn{border:1px dashed var(--yellow);color:#ffe27a;background:rgba(255,209,46,.07);border-radius:10px;padding:9px 11px}
+.nOff{display:inline-block;color:var(--dim);font-size:13px;margin-top:4px}
+#ris .nBell{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--text);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+#nSh{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}#nSh.on{display:flex}
+#nSh .box{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:16px 16px 0 0;width:100%;max-width:480px;padding:12px 18px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto}
+#nSh .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+#nSh h3{margin:0 0 8px;font-size:21px;font-weight:900;display:flex;align-items:center;gap:10px;line-height:1.2}
+#nSh .nYes,#nSh .nGo{display:block;width:100%;margin:12px 0 0;padding:14px;font-size:17px;text-align:center;border:none;font-family:inherit;cursor:pointer}
+#nSh .nNo{display:block;width:100%;margin-top:10px;background:none;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 10px;font:inherit;font-weight:900;font-size:16px;cursor:pointer}
+#nSh .nFoot{text-align:center;color:#a3abbb;font-size:13px;margin:10px 0 0}`;
+function nOpen(type){   // tocco sulla notifica: Tempi; su «Iniziata» la domanda sul ritardo TV (se il ritardo e' ancora 0)
+  eseEv('push_tap', type || 'open');
+  const b = $('nav [data-tab="times"]'); if(b && tab !== 'times') b.click();
+  if(type === 'start' && delay === 0 && !dOpen){ store.set('ftr.tvAsk', ''); TVA.key = ''; safe('tv', tvTick); }
+}
+function pushInit(){
+  const q = new URLSearchParams(location.search);
+  if(q.get('src') === 'android') store.set('ftr.twa', '1');
+  if(q.has('n')){ const n = q.get('n'); q.delete('n'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    eseEv('push_tap', n); if(n === 'start') store.set('ftr.tvAsk', ''); }   // aperta dalla notifica d'inizio: la domanda sul ritardo TV
+  NP.prefs = nPrefs();
+  const st = document.createElement('style'); st.id = 'nCss'; st.textContent = N_CSS; document.head.appendChild(st);
+  $('#p-set').insertAdjacentHTML('afterbegin', '<div class="set" id="nSet"></div>');
+  document.body.insertAdjacentHTML('beforeend', '<div id="nSh" role="dialog" aria-modal="true"><div class="box"></div></div>');
+  window.FTR_BELL = () => (NP.on && nCap() === 'ok') || nCap() === 'no' ? '' : `<div><button class="nBell" data-nbell="1">${esc(nT('bell'))}</button></div>`;
+  document.addEventListener('click', e => {
+    if(e.target.closest('[data-non]')){ e.preventDefault(); nOn(); return; }
+    if(e.target.closest('[data-noff]')){ e.preventDefault(); nOff(); return; }
+    if(e.target.closest('[data-nbell]')){ e.preventDefault(); NP.msg = ''; nSheet(); return; }
+    if(e.target.closest('[data-nno]') || e.target.id === 'nSh'){ nShClose(); return; }
+    if(e.target.closest('#nSh [data-install]')) nShClose();
+    const c = e.target.closest('[data-nses]'); if(c){ const k = c.dataset.nses; NP.prefs[k] = !NP.prefs[k]; nSaveP(); return; }
+    if(e.target.closest('nav [data-tab="set"]')) nStatus();
+    if(e.target.closest('#p-set [data-l]')){ nDraw(); if(nPending()) nLater(); }
+  });
+  $('#nSet').addEventListener('change', e => {
+    const s = e.target.closest('[data-np]'); if(s){ NP.prefs[s.dataset.np] = s.checked; nSaveP(); return; }
+    const r = e.target.closest('[data-ntop]'); if(r){ NP.prefs.top3 = r.dataset.ntop === '1'; nSaveP(); }
+  });
+  if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { const o = e.data && e.data.ftrOpen; if(o) nOpen(o.type); });
+  nDraw();
+  if(nCap() === 'ok') (async () => {
+    try{ NP.reg = await navigator.serviceWorker.ready; NP.sub = await NP.reg.pushManager.getSubscription(); }catch(e){}
+    if(NP.on && !NP.sub){ NP.on = false; store.set('ftr.pushOn', '0'); NP.msg = 'lost'; }
+    nDraw(); drawRis(); nCfg();
+    if(NP.on && nPending()) nSync(true);   // scelte, lingua o fuso cambiati da quando sono state mandate
+  })();
+}
+function nSaveP(){ store.set('ftr.pushPrefs', JSON.stringify(NP.prefs)); nCfg(); nDraw(); nLater(); }
+
 if(ESE_ON) safe('ese', eseInit);
 if(ESE_ON) safe('tv', tvInit);
+if(ESE_ON) safe('push', pushInit);
 
 texts(); showDelay(); render();
 if(DEMO){ startDemo(); $$('[data-d]').forEach(b => { const st = b.closest('.set'); if(st) st.style.display='none'; }); }
