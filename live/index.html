@@ -48,6 +48,12 @@ header .ev small{color:var(--dim);font-size:12px;text-transform:uppercase;letter
 #conn.on i{background:var(--green);box-shadow:0 0 8px var(--green)}
 #conn .grow{flex:1}
 #conn>span{white-space:nowrap}
+/* una sola riga di stato (19.12, audit UX F5): fuori diretta lo stato lo dice la testata e la barra sparisce; in replay e demo
+   niente pallino verde (verde = diretta), ma un'etichetta col colore suo e l'uscita (F11) */
+#conn.idle{display:none}#conn.rp>i{display:none}
+#conn .mtag{font-weight:900;font-size:11px;letter-spacing:.6px;padding:2px 6px;border-radius:4px;color:#fff;background:#2459c4}#conn .mtag.demo{background:#6a3fc4}
+#rpX{flex:none;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 10px;font:inherit;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer}
+#welc{position:relative;margin:10px 0 4px;padding:10px 40px 10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--panel);font-size:14px;line-height:1.4}#welc b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:2px}#welc button{position:absolute;top:4px;right:4px;width:36px;height:36px;background:none;border:0;color:var(--dim);font-size:22px;cursor:pointer}
 #redBand{display:none;background:#e10600;color:#fff;padding:10px 14px;font-size:14px;line-height:1.35}#redBand.on{display:block}#redBand.chq{background:#fff;color:#111;position:relative;padding-top:20px}#redBand.chq::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/20px 20px}#redBand b{display:block;font-size:17px;font-weight:900;letter-spacing:.5px}#conn.lagw #connTxt{display:none}
 .dctl{display:flex;align-items:center;gap:5px;margin-left:8px}.dctl button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:3px 9px;font:inherit;font-weight:700}.dctl b{min-width:34px;text-align:center;color:var(--text)}
 #dctl #dBtn{min-width:58px}
@@ -378,7 +384,7 @@ body.tl nav button[data-tab=set]{margin-top:auto}
 body.tl #hicon,body.tb #hdot{display:none!important}
 body.tb header{gap:14px;min-height:54px}
 body.tb header .ev{flex:0 1 auto;max-width:34%}
-body.tb #conn{display:contents}body.tb #conn.hide{display:none}
+body.tb #conn{display:contents}body.tb #conn.hide,body.tb #conn.idle{display:none}body.tb #rpX{order:9}
 body.tb #conn>i{order:2;margin-left:12px}body.tb #connTxt{order:3;font-size:13px;font-weight:700;margin-left:-8px}body.tb #conn .grow{order:4;flex:1}
 body.tb #track{order:5}body.tb #wx{order:6}body.tb #delayTxt{order:7;font-size:12px;color:var(--dim)}body.tb #dctl{order:8;font-size:13px;color:var(--dim);margin-left:0}body.tb #lap{order:9}body.tb #shareH{order:10}
 body.tl #drv{left:auto;width:min(400px,40vw);top:var(--tlTop,0px)}
@@ -523,11 +529,11 @@ const T = {
   instInApp:'You are inside another app’s browser (Instagram, Facebook…), which cannot install. Tap <span class="k">⋯</span> or <span class="k">⋮</span> and choose <span class="k">Open in browser</span>, then come back here.',
   instPc:'Scan with your phone’s camera to open the app there and install it.', instPcProg:'On PC there is the full program:', pcDl:'⬇ Download for Windows', pc:'Free to Race for PC', coffee:'☕ Buy me a coffee',
   disc:'Unofficial fan project, not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V. Live data straight from the public F1 live timing to your phone. Circuit drawings: MultiViewer.',
-  live:'Live', idleConn:'Waiting for the next session', connecting:'Connecting…', reconnecting:'Reconnecting…', noSession:'No session live right now', last_:'Last session', next:'Next session', demo:'▶ Try the replay demo', demoSub:'2025 United States GP, the whole race on your phone', demoSubGp:'NAME: the whole race on your phone, ahead of this weekend', weekend:'Weekend schedule (your time)', bug:'🐞 Report a problem', introAgain:'▶ Watch the intro', privacy:'Privacy and safety: no account, no data collected', addCal:'📅 Add to calendar', share:'🔗 Share', shareTxt:'Free F1 live timing on your phone: times, track map and race control. No app to install.', copied:'Link copied: paste it anywhere', shareShort:'Share', shareLive:'I’m following NAME with the live track map, free:', shareRp:'Watch NAME again with the track map, free:', calAlarm:'starts in 15 minutes', soon:'Starting any moment', waitF1:'Not on the F1 timing yet: it will show up here as soon as data arrives', loadingCal:'Loading the calendar…', days:'days', hrs:'hrs', mins:'min', secsU:'sec', sess:{'Practice 1':'Practice 1','Practice 2':'Practice 2','Practice 3':'Practice 3','Sprint Qualifying':'Sprint Qualifying','Sprint':'Sprint','Qualifying':'Qualifying','Race':'Race'}, lap:'LAP', left:'LEFT',
+  live:'Live', idleConn:'Waiting for the next session', connecting:'Connecting…', reconnecting:'Reconnecting…', noSession:'No session live right now', last_:'Last session', next:'Next session', demo:'▶ Try the replay demo', demoSub:'2025 United States GP, the whole race on your phone', demoSubGp:'NAME: the whole race on your phone, ahead of this weekend', weekend:'Weekend schedule (your time)', bug:'🐞 Report a problem', introAgain:'▶ Watch the intro', welH:'Welcome', welT:'Free F1 live timing, track map and strategy, in sync with your TV. Between sessions: replays, results and the season.', rpExit:'✕ Exit', privacy:'Privacy and safety: no account, no data collected', addCal:'📅 Add to calendar', share:'🔗 Share', shareTxt:'Free F1 live timing on your phone: times, track map and race control. No app to install.', copied:'Link copied: paste it anywhere', shareShort:'Share', shareLive:'I’m following NAME with the live track map, free:', shareRp:'Watch NAME again with the track map, free:', calAlarm:'starts in 15 minutes', soon:'Starting any moment', waitF1:'Not on the F1 timing yet: it will show up here as soon as data arrives', loadingCal:'Loading the calendar…', days:'days', hrs:'hrs', mins:'min', secsU:'sec', sess:{'Practice 1':'Practice 1','Practice 2':'Practice 2','Practice 3':'Practice 3','Sprint Qualifying':'Sprint Qualifying','Sprint':'Sprint','Qualifying':'Qualifying','Race':'Race'}, lap:'LAP', left:'LEFT',
   retired:'OUT', pit:'PIT', mapApprox:'Approximate map: it gets precise after the first session on this circuit.', mapNone:'Track layout not available.', mapOk:'Cars estimated from the official timing, about 10 m accuracy.', mapReal:'Real car positions, from the session.', noMsg:'No messages yet.', locale:'en-GB',
-  redH:'RED FLAG', redP:'Race suspended: the cars are parked in the pit lane, nothing happens on track until the restart.', restartIn:'Restart in', skipRestart:'⏩ Skip', gridH:'START', gridP:'Cars on the grid, lights out in', goStart:'⏩ Go', goH:'LIGHTS OUT!', goP:'First lap: the order updates at every timing point.',
+  redH:'RED FLAG', redP:'{S}: the cars are parked in the pit lane, nothing happens on track until the restart.', redS:{race:'Race suspended', sprint:'Sprint suspended', q:'Qualifying suspended', sq:'Sprint Qualifying suspended', p:'Session suspended'}, restartIn:'Restart in', skipRestart:'⏩ Skip', gridH:'START', gridP:'Cars on the grid, lights out in', goStart:'⏩ Go', goH:'LIGHTS OUT!', goP:'First lap: the order updates at every timing point.',
   rpLoading:'Loading the demo race…', rpWhat:'2025 United States GP replay', rpFull:'full version', rpErr:'The demo could not load. Try again later.',
-  tbLead:'Battle for the lead', tbInt:'Int.', tbPace:'Pace', tbDp:'Δ pace', tbLeadN:'Int. = gap to the car ahead, now. Pace = average of the last 5 clean laps; Δ pace: ▲ faster than the car ahead, by this much per lap.', tbTyres:'Tyres and stops', tbTop:'top {n}', tbTyN:'Bar = race, blocks = tyre sets (compound and laps), white line = current lap. Everyone in the Strategy tab.', tbRcS:'latest messages', tbZs:'{n} to {q}', tbBest:'Best {q}', tbFrom:'to P{n}', tbZn:'Gap to the time of P{n} (the last one through). {q} times.', tbPole:'Fight for pole', tbGapP:'Gap', tbPoleN:'Gap to pole, Q3 times.', tbLr:'Long runs', tbLrS:'best series', tbAvg:'avg', tbLrN:'Series of at least 5 clean laps on the same tyres: each driver’s fastest. Counted from when you opened the app.', tbSec:'Sectors, current lap', tbOn:'on track: {n}', tbNoOn:'No cars on track.', tbSecN:'Purple = fastest overall, green = personal best, yellow = slower; — = sector not done yet.', tbKoN:'The slowest in Q1, with their time: they do not run in Q2.', tbKoN2:'Out in Q1 and Q2, with their best time in that part.', hdBest:'Best', hdPace5:'Pace 5', pvNext:'Preview · next GP', pvOpen:'Open the preview →', pvMiss:'<b>Missing data.</b> The {y} calendar is not available yet (Jolpica): the next GP, the countdown and the preview of the race will appear here.',
+  tbLead:'Battle for the lead', tbInt:'Int.', tbPace:'Pace', tbDp:'Δ pace', tbLeadN:'Int. = gap to the car ahead, now. Pace = average of the last 5 clean laps; Δ pace: ▲ faster than the car ahead, by this much per lap.', tbTyres:'Tyres and stops', tbTop:'top {n}', tbTyN:'Bar = race, blocks = tyre sets (compound and laps), white line = current lap. Everyone in the Strategy tab.', tbRcS:'latest messages', tbZs:'{n} to {q}', tbBest:'Best {q}', tbFrom:'to P{n}', tbZn:'Gap to the time of P{n} (the last one through). {q} times.', tbPole:'Fight for pole', tbGapP:'Gap', tbPoleN:'Gap to pole, Q3 times.', tbLr:'Long runs', tbLrS:'best series', tbAvg:'avg', tbLrN:'Series of at least 5 clean laps on the same tyres: each driver’s fastest. Counted from when you opened the app.', tbSec:'Sectors, current lap', tbOn:'on track: {n}', tbNoOn:'No cars on track.', tbSecN:'Purple = fastest overall, green = personal best, yellow = slower; — = sector not done yet.', tbKoN:'The slowest in Q1, with their time: they do not run in Q2.', tbKoN2:'Out in Q1 and Q2, with their best time in that part.', hdBest:'Best', hdPace5:'Pace 5', pvNext:'Preview · next GP', pvOpen:'Open the preview →', pvMiss:'The {y} calendar is not out yet: the first GP and the countdown will appear here.', offK:'{y} season',
   pace5:'Recent pace · fastest now', top10:'top 10', fastestNow:'fastest', paceWait:'after 2 clean laps', pace5s:'Recent pace', trackHide:'▴ hide', trackShow:'▾ show',
   hdSec:'Sectors', hdLast:'Last lap', hdStops:'Stops', air:'air', trk:'track', dry:'dry', wet:'wet', rain:'rain', stale:'data stopped N s ago · reconnecting…',
   uff:'Free to Race · unofficial, not associated with the Formula 1 companies', cut:'elimination zone', koIn:'Knocked out in', koBoth:'Knocked out in Q1 and Q2', outIn:'Out in', open:'▾ open', close:'▴ close',
@@ -558,11 +564,11 @@ const T = {
   instInApp:'Sei nel browser interno di un’altra app (Instagram, Facebook…), che non può installare. Tocca <span class="k">⋯</span> o <span class="k">⋮</span> e scegli <span class="k">Apri nel browser</span>, poi torna qui.',
   instPc:'Inquadra con la fotocamera del telefono: si apre l’app lì e la installi.', instPcProg:'Sul PC c’è il programma completo:', pcDl:'⬇ Scarica per Windows', pc:'Free to Race per PC', coffee:'☕ Offrimi un caffè',
   disc:'Progetto di appassionati non ufficiale, non associato in alcun modo alle società di Formula 1. F1, FORMULA ONE, FORMULA 1, GRAND PRIX e i marchi collegati appartengono a Formula One Licensing B.V. I dati arrivano al telefono direttamente dal cronometraggio pubblico F1. Disegni dei circuiti: MultiViewer.',
-  live:'In diretta', idleConn:'In attesa della prossima sessione', connecting:'Mi collego…', reconnecting:'Mi ricollego…', noSession:'Nessuna sessione in diretta adesso', last_:'Ultima sessione', next:'Prossima sessione', demo:'▶ Prova la demo in replay', demoSub:'GP degli Stati Uniti 2025, tutta la gara sul telefono', demoSubGp:'NAME: tutta la gara sul telefono, per prepararsi al weekend', weekend:'Programma del weekend (tua ora)', bug:'🐞 Segnala un problema', introAgain:'▶ Rivedi l’intro', privacy:'Privacy e sicurezza: niente account, nessun dato raccolto', addCal:'📅 Aggiungi al calendario', share:'🔗 Condividi', shareTxt:'Tempi F1 in diretta sul telefono, gratis: tempi, pista e direzione gara. Niente app da installare.', copied:'Link copiato: incollalo dove vuoi', shareShort:'Condividi', shareLive:'Sto seguendo NAME con la mappa in diretta, gratis:', shareRp:'Rivedi NAME con la mappa, gratis:', calAlarm:'inizia tra 15 minuti', soon:'Inizia a momenti', waitF1:'Non ancora sul cronometraggio F1: compare qui appena arrivano i dati', loadingCal:'Carico il calendario…', days:'giorni', hrs:'ore', mins:'min', secsU:'sec', sess:{'Practice 1':'Libere 1','Practice 2':'Libere 2','Practice 3':'Libere 3','Sprint Qualifying':'Qualifica Sprint','Sprint':'Sprint','Qualifying':'Qualifica','Race':'Gara'}, lap:'GIRO', left:'MANCANO',
+  live:'In diretta', idleConn:'In attesa della prossima sessione', connecting:'Mi collego…', reconnecting:'Mi ricollego…', noSession:'Nessuna sessione in diretta adesso', last_:'Ultima sessione', next:'Prossima sessione', demo:'▶ Prova la demo in replay', demoSub:'GP degli Stati Uniti 2025, tutta la gara sul telefono', demoSubGp:'NAME: tutta la gara sul telefono, per prepararsi al weekend', weekend:'Programma del weekend (tua ora)', bug:'🐞 Segnala un problema', introAgain:'▶ Guarda l’intro', welH:'Benvenuto', welT:'Tempi F1 in diretta, mappa delle auto e strategia, gratis e allineati alla TV. Fra una sessione e l’altra: replay, risultati e stagione.', rpExit:'✕ Esci', privacy:'Privacy e sicurezza: niente account, nessun dato raccolto', addCal:'📅 Aggiungi al calendario', share:'🔗 Condividi', shareTxt:'Tempi F1 in diretta sul telefono, gratis: tempi, pista e direzione gara. Niente app da installare.', copied:'Link copiato: incollalo dove vuoi', shareShort:'Condividi', shareLive:'Sto seguendo NAME con la mappa in diretta, gratis:', shareRp:'Rivedi NAME con la mappa, gratis:', calAlarm:'inizia tra 15 minuti', soon:'Inizia a momenti', waitF1:'Non ancora sul cronometraggio F1: compare qui appena arrivano i dati', loadingCal:'Carico il calendario…', days:'giorni', hrs:'ore', mins:'min', secsU:'sec', sess:{'Practice 1':'Libere 1','Practice 2':'Libere 2','Practice 3':'Libere 3','Sprint Qualifying':'Qualifica Sprint','Sprint':'Sprint','Qualifying':'Qualifica','Race':'Gara'}, lap:'GIRO', left:'MANCANO',
   retired:'RIT', pit:'BOX', mapApprox:'Mappa approssimata: diventa precisa dopo la prima sessione su questo circuito.', mapNone:'Disegno della pista non disponibile.', mapOk:'Auto stimate dal cronometraggio ufficiale, precisione circa 10 m.', mapReal:'Posizioni vere delle auto, dalla sessione.', noMsg:'Ancora nessun messaggio.', locale:'it-IT',
-  redH:'BANDIERA ROSSA', redP:'Gara sospesa: le auto sono ferme in corsia box, in pista non succede niente fino alla ripartenza.', restartIn:'Ripartenza fra', skipRestart:'⏩ Salta', gridH:'PARTENZA', gridP:'Auto schierate sulla griglia, semafori spenti fra', goStart:'⏩ Vai', goH:'VIA!', goP:'Primo giro: l’ordine si aggiorna a ogni passaggio cronometrato.',
+  redH:'BANDIERA ROSSA', redP:'{S}: le auto sono ferme in corsia box, in pista non succede niente fino alla ripartenza.', redS:{race:'Gara sospesa', sprint:'Sprint sospesa', q:'Qualifica sospesa', sq:'Qualifica Sprint sospesa', p:'Sessione sospesa'}, restartIn:'Ripartenza fra', skipRestart:'⏩ Salta', gridH:'PARTENZA', gridP:'Auto schierate sulla griglia, semafori spenti fra', goStart:'⏩ Vai', goH:'VIA!', goP:'Primo giro: l’ordine si aggiorna a ogni passaggio cronometrato.',
   rpLoading:'Carico la gara della demo…', rpWhat:'replay del GP degli Stati Uniti 2025', rpFull:'versione completa', rpErr:'La demo non si è caricata. Riprova più tardi.',
-  tbLead:'Lotta in testa', tbInt:'Interv.', tbPace:'Passo', tbDp:'Δ passo', tbLeadN:'Interv. = distacco da chi è davanti, adesso. Passo = media degli ultimi 5 giri puliti; Δ passo: ▲ più veloce di chi è davanti, di tanto al giro.', tbTyres:'Gomme e soste', tbTop:'primi {n}', tbTyN:'Barra = gara, blocchi = treni di gomme (mescola e giri), riga bianca = giro attuale. Tutti nella scheda Strategia.', tbRcS:'ultimi messaggi', tbZs:'{n} in {q}', tbBest:'Miglior {q}', tbFrom:'dal {n}°', tbZn:'Distacco dal tempo del {n}° (l’ultimo che passa). Tempi della {q} in corso.', tbPole:'Lotta per la pole', tbGapP:'Distacco', tbPoleN:'Distacco dalla pole, tempi della Q3.', tbLr:'Long run', tbLrS:'serie migliore', tbAvg:'media', tbLrN:'Serie di almeno 5 giri puliti con le stesse gomme: la più veloce di ogni pilota. Contate da quando hai aperto l’app.', tbSec:'Settori, giro in corso', tbOn:'in pista: {n}', tbNoOn:'Nessuna auto in pista.', tbSecN:'Viola = migliore di tutti, verde = migliore personale, giallo = più lento; — = settore non ancora fatto.', tbKoN:'I più lenti della Q1, col loro tempo: non corrono la Q2.', tbKoN2:'Fuori in Q1 e Q2, col miglior tempo della parte in cui sono usciti.', hdBest:'Migliore', hdPace5:'Passo 5', pvNext:'Anteprima · prossimo GP', pvOpen:'Apri l’anteprima →', pvMiss:'<b>Dato che manca.</b> Il calendario {y} non è ancora disponibile (Jolpica): qui compariranno il prossimo GP, il conto alla rovescia e l’anteprima della gara.',
+  tbLead:'Lotta in testa', tbInt:'Interv.', tbPace:'Passo', tbDp:'Δ passo', tbLeadN:'Interv. = distacco da chi è davanti, adesso. Passo = media degli ultimi 5 giri puliti; Δ passo: ▲ più veloce di chi è davanti, di tanto al giro.', tbTyres:'Gomme e soste', tbTop:'primi {n}', tbTyN:'Barra = gara, blocchi = treni di gomme (mescola e giri), riga bianca = giro attuale. Tutti nella scheda Strategia.', tbRcS:'ultimi messaggi', tbZs:'{n} in {q}', tbBest:'Miglior {q}', tbFrom:'dal {n}°', tbZn:'Distacco dal tempo del {n}° (l’ultimo che passa). Tempi della {q} in corso.', tbPole:'Lotta per la pole', tbGapP:'Distacco', tbPoleN:'Distacco dalla pole, tempi della Q3.', tbLr:'Long run', tbLrS:'serie migliore', tbAvg:'media', tbLrN:'Serie di almeno 5 giri puliti con le stesse gomme: la più veloce di ogni pilota. Contate da quando hai aperto l’app.', tbSec:'Settori, giro in corso', tbOn:'in pista: {n}', tbNoOn:'Nessuna auto in pista.', tbSecN:'Viola = migliore di tutti, verde = migliore personale, giallo = più lento; — = settore non ancora fatto.', tbKoN:'I più lenti della Q1, col loro tempo: non corrono la Q2.', tbKoN2:'Fuori in Q1 e Q2, col miglior tempo della parte in cui sono usciti.', hdBest:'Migliore', hdPace5:'Passo 5', pvNext:'Anteprima · prossimo GP', pvOpen:'Apri l’anteprima →', pvMiss:'Il calendario {y} non è ancora uscito: qui compariranno il primo GP e il conto alla rovescia.', offK:'Stagione {y}',
   pace5:'Passo recente · i più veloci adesso', top10:'primi 10', fastestNow:'il più veloce', paceWait:'dopo 2 giri puliti', pace5s:'Passo recente', trackHide:'▴ nascondi', trackShow:'▾ mostra',
   hdSec:'Settori', hdLast:'Ult. giro', hdStops:'Soste', air:'aria', trk:'asfalto', dry:'asciutta', wet:'bagnata', rain:'pioggia', stale:'dati fermi da N s · ricollego…',
   uff:'Free to Race · non ufficiale, non associato alle società di Formula 1', cut:'zona eliminazione', koIn:'Eliminati in', koBoth:'Eliminati in Q1 e Q2', outIn:'Fuori in', open:'▾ apri', close:'▴ chiudi',
@@ -587,7 +593,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261218-233857';
+const BUILD = '20261219-004228';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -898,8 +904,9 @@ setInterval(()=>{
 // del via non si mostra: lo schermo resta sulla griglia, i dati restano in coda, e si sceglie con un tocco quando in TV si
 // spengono i semafori (ritardo = tocco - arrivo del via) o con «Mostra la diretta». Qualunque ritardo scelto vale come
 // scelta. Aperta a via gia' avvenuto: diretta come sempre.
-let viaArm = null, viaChosen = false, viaHold = null;
-function viaReset(){ viaArm = null; viaChosen = false; viaHold = null; }
+// viaNo (19.12, audit UX F6): «No, mostra la diretta» detto esplicitamente: niente piu' fascia del via, resta il comando in barra
+let viaArm = null, viaChosen = false, viaHold = null, viaNo = false;
+function viaReset(){ viaArm = null; viaChosen = false; viaHold = null; viaNo = false; }
 function wouldStart(k, d){   // il messaggio porta lo stato della sessione a «Started» (stessa regola di curStatus)
   if(k!=='SessionData' && k!=='SessionInfo') return false;
   const sv = ST[k]; ST[k] = merge(JSON.parse(JSON.stringify(sv || {})), d);
@@ -921,7 +928,7 @@ function pump(){
   if(changed) render();
   showEff();
 }
-function viaLive(){ viaChosen = true; viaHold = null; alArm = false; alHeld = null; showEff(); dRender(); }
+function viaLive(){ viaChosen = true; viaNo = true; viaHold = null; alArm = false; alHeld = null; if(typeof TVA !== 'undefined') TVA.x = true; showEff(); dRender(); }
 setInterval(pump, 250);
 // tutto cio' che e' stato mostrato dal primo stato completo della sessione: serve a tornare indietro quando si
 // aumenta il ritardo (si rifa' lo stato fino a «adesso meno il ritardo nuovo», e il resto torna in coda). Una gara
@@ -974,9 +981,10 @@ function showEff(){
   else if(alArm) ph = `<button class="alBig" data-al2="1">${esc(t('alArmB'))}</button><button class="x" data-alx="1" aria-label="×">×</button>`;
   else if(alHeld!=null) ph = `<span>${esc(t('alHeldB'))}</span><button class="x" data-alx="1" aria-label="×">×</button>`;
   else if(done) ph = `<span>✓ ${esc(t('alDoneB').replace('{D}', fmtD(alDone.d)))}</span><button data-alundo="1">${esc(t('alUndo'))}</button>`;
-  else if(pre){ const t0 = sessStartUtc(), left = t0==null ? 0 : (t0 - feedNowMs())/1000 + delay, race = isRaceS();
+  else if(pre && !viaNo){ const t0 = sessStartUtc(), left = t0==null ? 0 : (t0 - feedNowMs())/1000 + delay, race = isRaceS();
     ph = `<span>${esc(t(race ? 'preRace' : 'preSess'))}${left >= 1 ? ` ${esc(t('preIn'))} <b class="tn">${fmtT(Math.ceil(left))}</b>` : ''}${race ? ' · ' + esc(t('preHint')) : ''}</span>` + (race ? `<button data-al1="1">${esc(t('alStartH'))}</button>` : ''); }
-  if(pb._h !== ph){ pb.innerHTML = ph; pb._h = ph; pb.classList.toggle('on', !!ph); pb.classList.toggle('two', ph.includes('class="vb"')); }
+  if(pb._h !== ph){ pb.innerHTML = ph; pb._h = ph; pb.classList.toggle('two', ph.includes('class="vb"')); }
+  pb.classList.toggle('on', !!ph && !dOpen);   // col pannello aperto niente fascia: un comando alla volta (19.12, audit UX F6)
   if(dOpen) dRender();
 }
 // ---------------- pannello del ritardo TV: rifinitura e allineamento ----------------
@@ -990,8 +998,8 @@ function lapChoices(){
   const s = new Set(); for(let n = f; n >= Math.max(1, f-5); n--) s.add(n); if(shown >= 1) s.add(shown);
   return [...s].sort((a,b) => b-a);
 }
-function dShow(mode){ dOpen = true; dMode = mode; dMsg = ''; $('#dSh').classList.add('on'); dRender(); }
-function dHide(){ dOpen = false; $('#dSh').classList.remove('on'); }
+function dShow(mode){ dOpen = true; dMode = mode; dMsg = ''; $('#dSh').classList.add('on'); dRender(); showEff(); }
+function dHide(){ dOpen = false; $('#dSh').classList.remove('on'); showEff(); }
 function dRender(){
   if(!dOpen) return;
   const box = $('#dBox'), now = performance.now()/1000;
@@ -1088,7 +1096,14 @@ function fitIos(){
   document.body.style.height = Math.max(innerHeight, full) + 'px';
 }
 fitIos(); addEventListener('resize', fitIos); addEventListener('orientationchange', () => setTimeout(fitIos, 300));
-function setConn(txt, on){ $('#conn').classList.toggle('on', on); $('#connTxt').textContent = txt; }
+function setConn(txt, on){ $('#conn').classList.toggle('on', on); $('#connTxt').textContent = txt; if(!DEMO && !isLive()) idleSes(); }
+// fuori diretta una riga sola (19.12, audit UX F5): la testata dice «Nessuna sessione in diretta adesso» (o «Mi collego…»), la barra
+// di stato sparisce, niente pallino verde
+function idleSes(){ const s = $('#ses'); s.textContent = connected ? t('noSession') : $('#connTxt').textContent || t('connecting'); s.classList.remove('stale'); s._h = null; }
+// bandiera rossa: «Gara sospesa», «Qualifica sospesa»... secondo la sessione (19.12, audit UX F8)
+function redTxt(){ const si = ST.SessionInfo || {}, ty = String(si.Type || ''), nm = String(si.Name || ''), sp = /sprint/i.test(nm);
+  const k = ty === 'Race' ? (sp ? 'sprint' : 'race') : /qualif|shootout/i.test(ty + ' ' + nm) ? (sp ? 'sq' : 'q') : 'p';
+  return t('redP').replace('{S}', t('redS')[k]); }
 
 // ---------------- tempi ----------------
 function drivers(){
@@ -1118,7 +1133,8 @@ function render(){
   // in attesa la testata non mostra la sessione finita (giro 62/62 e simili): solo il nome
   // in diretta: luogo sulla prima riga, sessione (con Q1/Q2/Q3) sulla seconda, che diventa l'avviso rosso se i dati si fermano
   $('#ev').textContent = live ? (m.Location || m.Name || 'Free to Race') : 'Free to Race';
-  if(!live){ $('#ses').textContent = t('noSession'); $('#ses').classList.remove('stale'); $('#ses')._h = null; }
+  if(!live && !DEMO) idleSes(); else if(!live){ $('#ses').textContent = t('noSession'); $('#ses').classList.remove('stale'); $('#ses')._h = null; }
+  $('#conn').classList.toggle('idle', !live && !DEMO);
   $('#ses').style.display = '';
   $('#hicon').style.display = live ? 'none' : '';
   // meteo compatto: solo i valori che ci sono (mai «NaN°»)
@@ -1134,7 +1150,7 @@ function render(){
   const lastSt = asList((ST.SessionData||{}).StatusSeries).map(x => x && x.SessionStatus).filter(Boolean).pop();
   const aborted = !DEMO && lastSt === 'Aborted';
   const ts = susp || aborted ? '5' : String((ST.TrackStatus||{}).Status||''), tc = TRACKC[ts], tp=$('#track');
-  if(live && tc && ts!=='1'){ tp.style.display=''; tp.textContent=t('track')[ts]; tp.style.background=tc[0]; tp.style.color=tc[1]; } else tp.style.display='none';
+  if(live && tc && ts!=='1' && ts!=='5'){ tp.style.display=''; tp.textContent=t('track')[ts]; tp.style.background=tc[0]; tp.style.color=tc[1]; } else tp.style.display='none';
   const lc = ST.LapCount || {};
   $('header').classList.toggle('busy', live);
   if(!live) $('#lap').innerHTML = '';
@@ -1155,7 +1171,7 @@ function render(){
   // l'app non mostrava niente)
   const red = live && !DEMO && ts === '5', chq = live && !DEMO && !red && fin, rb = $('#redBand');
   rb.classList.toggle('on', red || chq); rb.classList.toggle('chq', chq);
-  const bh = red ? `<b>🟥 ${t('redH')}</b>${t('redP')}` : chq ? `<b>🏁 ${t('chqH')}</b>${race ? t('chqRace') : t('chqSess')}` : '';
+  const bh = red ? `<b>🟥 ${t('redH')}</b>${redTxt()}` : chq ? `<b>🏁 ${t('chqH')}</b>${race ? t('chqRace') : t('chqSess')}` : '';
   if(rb._h !== bh){ rb.innerHTML = bh; rb._h = bh; }
   const ds = drivers();
   let ref = null; if(!race){ for(const d of ds){ const b=secs(d.best); if(b!=null && (ref==null || b<ref)) ref=b; } }
@@ -1577,6 +1593,9 @@ function stratRender(ds, kind){
   const w = kind ? null : wkCur(), nb = $('nav [data-tab="strat"] em');
   const p = kind || w || DEMO || !weekend ? null : weekend, lb = w ? 'tWk' : p ? 'tPv' : 'tStrat';
   if(nb && nb.dataset.t !== lb){ nb.dataset.t = lb; nb.innerHTML = t(lb); }
+  // fuori stagione (niente sessione, weekend o anteprima) la voce avrebbe una riga sola: si nasconde (19.12, audit UX F3)
+  const sb = nb && nb.parentNode, off = !kind && !w && !p && !DEMO && CALTRY;
+  if(sb && (sb.style.display === 'none') !== off){ sb.style.display = off ? 'none' : ''; if(off && tab === 'strat') $('nav [data-tab="times"]').click(); }
   const h = kind==='race' ? stratRace(ds) : kind==='fp' ? stratFp(ds) : kind==='quali' ? stratQ(ds) : w ? wkHtml(w) : p ? pvHtml(p) : `<div class="note" style="padding:24px 12px">${t('stIdle')}</div>`;
   const W = box.clientWidth;   // a ogni cambio di larghezza (rotazione) si ridisegna, poi sbarFit sulle misure nuove
   if(box._h !== h || (W && box._w !== W)){ box.innerHTML = h; box._h = h; }
@@ -1675,6 +1694,7 @@ function pvHtml(wk){
 }
 // SCHEDA WEEKEND (fuori sessione, dalle 00:00 del giorno delle Libere 1 alle 00:00 del lunedì dopo la gara, ora del telefono):
 // passo dei long run e degrado dell'ultima sessione di libere pubblicata (risultati: passo, degrado). Fuori dal weekend resta «Strategia».
+let CALOK = false, CALTRY = false;      // calendario letto / almeno provato (anche senza risposta): da li' una voce vuota si nasconde
 let WKS = [];                           // tutti i weekend del calendario (Jolpica), anche quelli finiti
 const WKO = new Set(), WKP = new Set(); // mescole aperte per intero; risultati in lettura
 function wkCur(){
@@ -1906,8 +1926,8 @@ async function loadNext(){
     WDC.races = r.MRData.RaceTable.Races.length;
     out.sort((a,b)=>a.d-b.d); CAL = out; for(const w of new Set(out.map(x => x.wk))) w.sessions.sort((a,b)=>a.d-b.d);
     nextSess = CAL.find(x => !sessDone(x)) || null; weekend = nextSess ? nextSess.wk : null;
-    render(); drawRis();
-  }catch(e){}
+    CALOK = CALTRY = true; render(); drawRis();
+  }catch(e){ CALTRY = true; render(); drawRis(); }
 }
 // la prossima sessione e' la prima non ancora finita: finita se e' passata la sua durata, se il feed la da' conclusa o se
 // i suoi risultati sono pubblicati (31.10: FP3 restava «Inizia a momenti» fino a 2 ore dopo l'inizio, anche a sessione chiusa)
@@ -2621,8 +2641,11 @@ function texts(){ document.documentElement.lang=LANG; $$('[data-t]').forEach(e =
 async function startDemo(){
   $('#rpLoad').style.display='flex'; $('#rpMsg').textContent = t('rpLoading');
   const base = REPLAY ? `../replay/${encodeURIComponent(REPLAY)}/` : '../demo/';
-  const what = w => { $('#connTxt').innerHTML = `<b style="color:var(--accent)">${REPLAY?'REPLAY':'DEMO'}</b> ${w} · <a href="${base}?full=1" style="color:var(--text)">${t('rpFull')}</a>`; };
-  $('#conn').classList.add('on'); what(REPLAY ? '' : t('rpWhat'));
+  const what = w => { $('#connTxt').innerHTML = `<b class="mtag${REPLAY ? '' : ' demo'}">${REPLAY?'REPLAY':'DEMO'}</b> ${w} · <a href="${base}?full=1" style="color:var(--text)">${t('rpFull')}</a>`; };
+  // 19.12 (audit UX F5, F11): niente pallino verde in replay e demo, e un'uscita verso la pagina dell'app (diretta o apertura)
+  $('#conn').classList.add('rp'); what(REPLAY ? '' : t('rpWhat'));
+  if(!$('#rpX')){ $('#conn .grow').insertAdjacentHTML('afterend', `<button id="rpX" data-t="rpExit" data-ev="${REPLAY ? 'replay' : 'demo'}-exit" aria-label="${esc(REPLAY ? L('Esci dal replay', 'Exit the replay') : L('Esci dalla demo', 'Exit the demo'))}">${esc(t('rpExit'))}</button>`);
+    $('#rpX').onclick = () => { const ws = new URLSearchParams(location.search).get('ws'); location.href = location.pathname + (ws ? '?ws=' + encodeURIComponent(ws) : ''); }; }
   if(REPLAY) $('#rpLoad b').textContent = 'FREE TO RACE · REPLAY';
   try{
     const r = await fetch(base + 'data/race.jsonl.gz');
@@ -2684,7 +2707,7 @@ function rpNote(){
   const box=$('#rpNote'), m=rp.marks, now=rp.t; let kind='', h='';
   const red = m.phases.find(x=>x.kind==='red' && now>=x.from && now<x.to);
   if(red){ kind='red'; const resume = m.starts.find(x=>Math.abs(x-red.to)<2000);
-    h=`<b class="h">🟥 ${t('redH')}</b><span>${t('redP')}</span>` + (resume ? `<span>${t('restartIn')} <span class="cd tn">${fmtT((resume-now)/1000)}</span></span><button data-go="${resume-12000}">${t('skipRestart')}</button>` : ''); }
+    h=`<b class="h">🟥 ${t('redH')}</b><span>${redTxt()}</span>` + (resume ? `<span>${t('restartIn')} <span class="cd tn">${fmtT((resume-now)/1000)}</span></span><button data-go="${resume-12000}">${t('skipRestart')}</button>` : ''); }
   else if(isRaceS() && m.starts.length && now < m.starts[0] && m.starts[0]-now < 600000){ kind='grid'; const left=(m.starts[0]-now)/1000, lit=Math.max(0,Math.min(5,Math.ceil(6-left)));
     h=`<b class="h">🚦 ${t('gridH')}</b><span class="lights">${[0,1,2,3,4].map(i=>`<i class="${i<lit?'on':''}"></i>`).join('')}</span><span>${t('gridP')} <span class="cd tn">${fmtT(left)}</span></span>` + (left>8 ? `<button data-go="${m.starts[0]-6000}">${t('goStart')}</button>` : ''); }
   else if(isRaceS() && m.starts.some(x=>now>=x && now-x<25000)){ kind='go'; h=`<b class="h">🏁 ${t('goH')}</b><span>${t('goP')}</span>`; }
@@ -2888,8 +2911,19 @@ function cdLine(){
   const v = d ? `${d} ${t('dU')} ${h} ${t('hU')} ${String(m).padStart(2,'0')} ${t('mU')}` : h ? `${h} ${t('hU')} ${String(m).padStart(2,'0')} ${t('mU')}` : `${m}:${String(sec).padStart(2,'0')}`;
   return `${t('inP')} <span class="cd tn">${v}</span>`;
 }
+// fuori stagione, calendario letto ma senza sessioni (19.12, audit UX F13): una riga per l'utente al posto della prossima sessione
+const offYear = () => WKS.length ? Math.max(...WKS.map(w => w.year || 0)) + 1 : new Date().getFullYear() + (new Date().getMonth() > 9 ? 1 : 0);
+const offHtml = () => { const y = offYear(); return `<div class="nxc"><div class="kick">${esc(t('offK').replace('{y}', y))}</div><div class="l2" style="font-size:14px;line-height:1.4">${esc(t('pvMiss').replace('{y}', y))}</div></div>`; };
+// prima apertura (19.12, audit UX F4): al posto dell'intro animata, che copriva per 10 s la pagina gia' mostrata, una riga che dice
+// che cosa fa l'app; c'e' nelle prime 3 aperture fuori diretta o finche' non si chiude. Chi aveva gia' visto l'intro non la vede.
+let WELN = null;
+function welHtml(){
+  if(WELN === null && !isLive()){ const n = +store.get('ftr.wel', '0') || 0, ok = n >= 0 && n < 3 && !(n === 0 && store.get('ftr.intro', '') === '1');
+    WELN = ok ? n + 1 : -1; if(ok) store.set('ftr.wel', String(n + 1)); }
+  return WELN > 0 ? `<div id="welc" role="note"><b>${esc(t('welH'))}</b>${esc(t('welT'))}<button data-welx="1" aria-label="×">×</button></div>` : '';
+}
 function nextHtml(wk){
-  if(!nextSess) return '';
+  if(!nextSess) return CALOK ? offHtml() : '';
   const when = new Date(nextSess.d).toLocaleString(t('locale'), {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}).replace(',', '');
   const fmtD = d => new Date(d).toLocaleString(t('locale'), {weekday:'short', hour:'2-digit', minute:'2-digit'}).replace(',', '');
   const byS = {}; if(wk && wk.same) for(const x of wk.items) byS[x.session] = x;
@@ -2960,11 +2994,18 @@ function risWeek(){                     // risultati del weekend in programma, o
 function chipFade(){ for(const c of document.querySelectorAll('#ris .chips')) c.classList.toggle('fd', c.scrollLeft + c.clientWidth < c.scrollWidth - 2); }
 document.addEventListener('scroll', e => { if(e.target && e.target.classList && e.target.classList.contains('chips')) chipFade(); }, true);
 addEventListener('resize', chipFade);
+// risultati completi (risultati.js): il titolo col nome del GP nella lingua dell'app, come i primi 5 del telefono
+// (19.12, audit UX F9: sul tablet «Abu Dhabi Grand Prix 2026 · Gara» nell'app in italiano)
+function risFull(body, doc){
+  const sn = t('sess')[doc.session] || doc.session;
+  FTRRis.render(body, doc, LANG, {sessName: sn, replay: null});
+  const b = body.querySelector('.rh b'); if(b) b.textContent = `${gpYear(doc.meeting, doc.year)} · ${sn}`;
+}
 async function drawRis(){
   const box = $('#ris'); safe('tablet', tlLayout);   // due colonne sul tablet: il modo si sa gia' al primo disegno
   if(DEMO){ box.innerHTML = ''; return; }
   // senza i risultati (index.json non raggiungibile): prossima sessione e demo
-  if(!RIS.ok){ box.innerHTML = (nextSess ? nextHtml(null) : `<div class="nxc"><div class="kick">${t('noSession')}</div><div class="l2">${t('loadingCal')}</div></div>`) + demoBtn() + `<div id="wdc">${wdcHtml()}</div><div class="uffI">${t('uff')}</div>`; chipFade(); return; }
+  if(!RIS.ok){ box.innerHTML = welHtml() + (nextSess || CALOK ? nextHtml(null) : `<div class="nxc"><div class="kick">${t('noSession')}</div><div class="l2">${t('loadingCal')}</div></div>`) + demoBtn() + `<div id="wdc">${wdcHtml()}</div><div class="uffI">${t('uff')}</div>`; chipFade(); return; }
   const wk = risWeek();
   const show = RIS.cur && wk.items.some(x => x.name === RIS.cur) ? RIS.cur : (wk.items.length ? wk.items[wk.items.length - 1].name : null);
   RIS.cur = show;
@@ -2972,8 +3013,8 @@ async function drawRis(){
   const btn = last && RIS.replays.has(last.name) ? lastBtn(last) : demoBtn(), two = TB;   // tablet: due colonne (mockup app_tablet 4)
   let h = nextHtml(wk) + (two ? '' : btn);
   if(wk.items.length) h += `<div class="rhd"><b>${last && show === last.name ? `${t('wkLast')} · ${esc(t('sess')[last.session]||last.session)}` : `${t(wk.same ? 'thisWk' : 'lastWk')} · ${esc(gpName(wk.items[0].meeting))}`}</b><a href="../risultati/${show ? '?s=' + encodeURIComponent(show) : ''}">${t('risAll')} →</a></div>`;
-  box.innerHTML = two ? `<div class="c2"><div class="cA">${h}<div id="risBody"></div></div><div class="cB">${btn}<div id="wdc">${wdcHtml()}</div>${pvTeaser()}</div></div><div class="uffI">${t('uff')}</div>`
-    : h + `<div id="risBody"></div><div id="wdc">${wdcHtml()}</div><div class="uffI">${t('uff')}</div>`; chipFade();
+  box.innerHTML = welHtml() + (two ? `<div class="c2"><div class="cA">${h}<div id="risBody"></div></div><div class="cB">${btn}<div id="wdc">${wdcHtml()}</div>${pvTeaser()}</div></div><div class="uffI">${t('uff')}</div>`
+    : h + `<div id="risBody"></div><div id="wdc">${wdcHtml()}</div><div class="uffI">${t('uff')}</div>`); chipFade();
   if(!show) return;
   box.querySelectorAll('[data-ris]').forEach(b => b.classList.toggle('on', b.dataset.ris === show));
   try{
@@ -2981,13 +3022,14 @@ async function drawRis(){
     if(RIS.cur !== show) return;
     const body = $('#risBody'); if(!body) return;
     if(RIS.full === show || TL){   // tablet in orizzontale: ordine completo nella colonna di sinistra (mockup 4); in verticale i primi 5 come sul telefono   // ordine completo e il resto dei risultati, senza «Rivedi la sessione» (la demo sta sopra)
-      FTRRis.render(body, doc, LANG, {sessName: t('sess')[doc.session] || doc.session, replay: null});
+      risFull(body, doc);
       if(!TL) body.insertAdjacentHTML('beforeend', `<button class="less" data-full="0">${t('lessRows')}</button>`);
     } else { if(!document.getElementById('risCss')) FTRRis.render(document.createElement('div'), doc, LANG, {});   // lo stile delle tabelle lo mette risultati.js al primo disegno
-      body.innerHTML = top5Html(doc) || (FTRRis.render(body, doc, LANG, {sessName: t('sess')[doc.session] || doc.session, replay: null}), body.innerHTML); }
+      body.innerHTML = top5Html(doc) || (risFull(body, doc), body.innerHTML); }
   }catch(e){ const b = $('#risBody'); if(b) b.innerHTML = ''; }
 }
 $('#ris').addEventListener('click', e => {
+  if(e.target.closest('[data-welx]')){ WELN = -1; store.set('ftr.wel', '-1'); const w = $('#welc'); if(w) w.remove(); return; }
   if(e.target.closest('[data-pvopen]')){ e.preventDefault(); $('nav [data-tab="strat"]').click(); return; }
   const w = e.target.closest('[data-wdc]');
   if(w){ const v = w.dataset.wdc; if(v === 'all') WDC.all = !WDC.all; else WDC.tab = v; store.set('ftr.wdcTab', WDC.tab); drawWdc(); return; }
@@ -3005,9 +3047,8 @@ const teamName = c => TEAMN[c.constructorId] || String(c.name || '').replace(/ F
 const dTeam = x => (WDC.last && WDC.last[x.Driver.driverId]) || (x.Constructors || []).slice(-1)[0] || {};
 // tablet (mockup app_tablet 4): anteprima del prossimo GP sotto il Mondiale; senza calendario un segnaposto col dato che manca
 function pvTeaser(){
-  const w = weekend, y = new Date().getFullYear() + (new Date().getMonth() > 9 ? 1 : 0);
-  const body = w ? `<div class="l1" style="margin-top:6px"><b>${esc(gpName(w.name))}</b> · ${esc(w.circuit)}</div><a href="#" data-pvopen="1">${t('pvOpen')}</a>`
-    : `<div class="miss">${t('pvMiss').replace('{y}', y)}</div>`;
+  const w = weekend; if(!w) return '';   // senza calendario la riga «Stagione …» sta in cima (19.12, audit UX F13)
+  const body = `<div class="l1" style="margin-top:6px"><b>${esc(gpName(w.name))}</b> · ${esc(w.circuit)}</div><a href="#" data-pvopen="1">${t('pvOpen')}</a>`;
   return `<div class="pvt"><b class="k">${t('pvNext')}</b>${body}</div>`;
 }
 function wdcHtml(){
@@ -3341,9 +3382,7 @@ function eseHomeHtml(){
   const y = ESE.d.anno, card = (k, ic, h, s, extra) => `<button class="eCard${k ? '' : ' off'}${k === 'ep' ? ' hot' : ''}" ${k ? `data-ego="${k}"` : 'disabled'}><i>${ic}</i><div><b class="h">${h}${extra || ''}</b><span class="s">${s}</span></div>${k ? '<span class="go">›</span>' : ''}</button>`;
   return eseTop(et('h')) + `<p class="eIntro">${et('intro', {y})}</p><div class="eCards">`
     + card('ep', '★', et('epH'), eseTeaser()) + card('ar', '✋', et('arH'), et('arS'))
-    + card('', '↺', et('penH'), et('penS'), `<span class="eBadge nx">${et('next')}</span>`)
-    + card('', '⚡', et('spH'), et('spS'), `<span class="eBadge">${et('soon')}</span>`)
-    + card('', '◷', et('qH'), et('qS'), `<span class="eBadge">${et('soon')}</span>`) + '</div>' + eFoot();
+    + '</div>' + eFoot();   // 19.12 (audit UX N2): tolte le tre voci «prossima» e «in arrivo» finche' non ci sono
 }
 const eDelta = d => d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : '<span class="eq">=</span>';
 function eseEpHtml(){
@@ -4365,10 +4404,9 @@ if(PUSH_ON) safe('push', pushInit);
 texts(); showDelay(); render();
 if(DEMO){ startDemo(); $$('[data-d]').forEach(b => { const st = b.closest('.set'); if(st) st.style.display='none'; }); }
 else { loadNext(); connect();
-  // prima apertura: l'intro, ma non se c'e' una sessione in diretta (chi apre al volo vuole i tempi)
-  // ne' se si e' arrivati per installare: prima la finestra con il pulsante
+  // arrivati dal pulsante del sito per installare: prima la finestra con il pulsante
   if(INSTALL_ASK && !STANDALONE) setTimeout(instSheet, 800);   // un attimo per l'invito di Chrome
-  else setTimeout(() => { if(!isLive() && !RT.deep) playIntro(false); }, 2500); }   // da un indirizzo di una vista: niente intro
+  }   // 19.12 (audit UX F4): niente intro automatica, al suo posto la riga di benvenuto (welHtml); resta «Guarda l'intro» nelle Impostazioni
 safe('route', rtInit);
 </script>
 </body>
