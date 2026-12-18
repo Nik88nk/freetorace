@@ -587,7 +587,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261218-004953';
+const BUILD = '20261218-192406';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -996,7 +996,8 @@ function dRender(){
   if(!dOpen) return;
   const box = $('#dBox'), now = performance.now()/1000;
   let h = `<div class="grab"></div><div class="sh1"><b>${esc(t('tvDelay'))}</b><button class="x" data-dx="1" aria-label="×">×</button></div>`;
-  if(dMode==='help') h += `<div class="dhelp">${t('dHelp')}</div>`;
+  if(dMode==='first') h = tvFirstHtml();   // A.4 (con la bandiera): domanda all'apertura
+  else if(dMode==='help') h += `<div class="dhelp">${t('dHelp')}</div>`;
   else {
     h += `<div class="dbig tn">${fmtD(delay)}</div><div class="dcap">${esc(t('dCap'))}</div>
       <div class="dsteps"><button data-d="-10">−10</button><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="10">+10</button><button data-d="0" data-r="1" class="z">${esc(t('dZero'))}</button></div>`;
@@ -3206,8 +3207,8 @@ const eTeam = id => (ESE.d && ESE.d.squadre[id]) || id;
 function eseLoad(){
   if(ESE.d || ESE.st === 'load') return; ESE.st = 'load';
   fetch('stagione_2026.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
-    ESE.d = d; ESE.st = 'ok'; ESE.real = eseCalc(ESE_SIS['2026']); ESE.r = d.gare[d.gare.length - 1].r; eseDraw(); eseIn(true); })
-    .catch(() => { ESE.st = 'err'; eseDraw(); });
+    ESE.d = d; ESE.st = 'ok'; ESE.real = eseCalc(ESE_SIS['2026']); ESE.r = d.gare[d.gare.length - 1].r; stgDraw(); eseIn(true); })
+    .catch(() => { ESE.st = 'err'; stgDraw(); });
 }
 // classifica piloti e costruttori con il sistema s; ordFor(g) da' l'arrivo (cambiato) di una gara. Pari punti: piazzamenti migliori (FIA).
 function eseCalc(s, ordFor){
@@ -3335,7 +3336,6 @@ function eseHomeHtml(){
   return eseTop(et('h')) + `<p class="eIntro">${et('intro', {y})}</p><div class="eCards">`
     + card('ep', '★', et('epH'), eseTeaser()) + card('ar', '✋', et('arH'), et('arS'))
     + card('', '↺', et('penH'), et('penS'), `<span class="eBadge nx">${et('next')}</span>`)
-    + card('', '⚔', et('h2hH'), et('h2hS'), `<span class="eBadge">${et('soon')}</span>`)
     + card('', '⚡', et('spH'), et('spS'), `<span class="eBadge">${et('soon')}</span>`)
     + card('', '◷', et('qH'), et('qS'), `<span class="eBadge">${et('soon')}</span>`) + '</div>' + eFoot();
 }
@@ -3534,18 +3534,20 @@ function eseNav(){
   const b = $('nav [data-tab="rc"]') || $('nav [data-tab="ese"]'); if(!b) return;
   const off = eseOff(), want = off ? 'ese' : 'rc', em = b.querySelector('em');
   if(b.dataset.tab !== want){ const was = b.classList.contains('on');
-    b.dataset.tab = want; b.querySelector('span').textContent = off ? '⇄' : '⚑';
-    if(off){ em.removeAttribute('data-t'); em.textContent = et('tab'); } else { em.dataset.t = 'tRc'; em.innerHTML = t('tRc'); }
+    b.dataset.tab = want; b.querySelector('span').textContent = off ? '★' : '⚑';
+    if(off){ em.removeAttribute('data-t'); em.textContent = sT('tab'); } else { em.dataset.t = 'tRc'; em.innerHTML = t('tRc'); }
     if(was) b.click(); }
-  else if(off && em.textContent !== et('tab')) em.textContent = et('tab');
+  else if(off && em.textContent !== sT('tab')) em.textContent = sT('tab');
 }
-function eseOpen(){ eseEv('whatif_open'); eseDraw(); }
+function eseOpen(){ if(STG.sec === 'ese') eseEv('whatif_open'); else sEv('season_open'); stgDraw(); }
 function eseInit(){
-  const st = document.createElement('style'); st.id = 'eseCss'; st.textContent = ESE_CSS; document.head.appendChild(st);
-  $('main').insertAdjacentHTML('beforeend', '<div class="pane" id="p-ese"><div id="ese"></div></div>');
+  const st = document.createElement('style'); st.id = 'eseCss'; st.textContent = ESE_CSS + STG_CSS; document.head.appendChild(st);
+  $('main').insertAdjacentHTML('beforeend', '<div class="pane" id="p-ese"><div id="stgSeg"></div><div id="stg"></div><div id="ese"></div></div>');
+  $('#stgSeg').addEventListener('click', stgClick); $('#stg').addEventListener('click', stgClick); $('#stg').addEventListener('click', sChartTap);
+  if(window.ResizeObserver) new ResizeObserver(() => { const w = Math.round($('#stg').clientWidth); if(w && w !== STG.rw){ STG.rw = w; sCharts(); } }).observe($('#stg'));
   $('nav').addEventListener('click', e => { const b = e.target.closest('[data-tab="ese"]'); if(b) eseOpen(); });
   new MutationObserver(() => eseIn()).observe($('#ris'), {childList: true, subtree: false});
-  $('#ris').addEventListener('click', e => { if(!e.target.closest('[data-eseopen]')) return; e.preventDefault(); ESE.view = 'home'; const b = $('nav [data-tab="ese"]'); if(b) b.click(); });
+  $('#ris').addEventListener('click', e => { if(!e.target.closest('[data-eseopen]')) return; e.preventDefault(); ESE.view = 'home'; STG.sec = 'ese'; STG.view = ''; const b = $('nav [data-tab="ese"]'); if(b) b.click(); });
   const box = $('#ese');
   box.addEventListener('click', e => {
     const go = e.target.closest('[data-ego]'); if(go){ ESE.view = go.dataset.ego; eseDraw(); $('main').scrollTop = 0; return; }
@@ -3565,10 +3567,403 @@ function eseInit(){
     if(e.target.closest('#eseSh [data-ego2]')){ eseShareGo(); return; }
     if(e.target.closest('#eseSh [data-eclose]') || e.target.id === 'eseSh') $('#eseSh').classList.remove('on');
   });
-  const tick = () => { safe('ese', () => { eseNav(); eseIn(); if(ESE.lang && ESE.lang !== LANG && $('#p-ese.on')) eseDraw(); }); };
+  const tick = () => { safe('ese', () => { eseNav(); eseIn(); if($('#p-ese.on') && (STG.lang !== LANG || STG.w !== sWide() || (STG.sec === 'ese' && ESE.lang !== LANG))) stgDraw(); }); };
   tick(); setInterval(tick, 1000);
 }
+// ---------------- «Stagione» (piano 2027 A.3; fuori stagione, con la stessa bandiera ?ese=1 di «E se…?») ----------------
+// Fuori stagione la terza voce in basso e' «Stagione», con una barra Numeri · Duelli · E se…?. Dati da
+// live/stagione_<anno>.json, blocco «numeri» (strumenti/stagione_json.py, Jolpica CC BY-NC-SA 4.0, controllato contro le
+// classifiche ufficiali); «motore o curva» e «dove guadagna» sono analisi Free to Race ferme al GP del Messico.
+// Mockup approvato: mockup/app_fuori_weekend (A3a-A3g). Niente card da condividere in questa versione.
+const STG_T = {
+ it:{tab:'Stagione', num:'Numeri', duel:'Duelli', numH:'Stagione in numeri', numK:'Mondiale {y} · fuori stagione', chartH:'Il Mondiale gara per gara',
+  more:'+ altri', less:'− meno', rest:'altri primi 10', clinch:'titolo matematico', round:'Round', champ:'{n} campione', pt:'pt',
+  tChamp:'Campione', tChampS:'matematico al round {r}, {m} gare prima della fine', tChampS1:'matematico al round {r}, una gara prima della fine', tChampS0:'deciso all’ultima gara',
+  tCons:'Costruttori', tConsS:'titolo al round {r}, {gp}', tConsS0:'deciso all’ultima gara', tWin:'Vincitori diversi', tPole:'Pole diverse', tPoleS:'{p} pole su {n} diventate vittoria',
+  tClose:'Vittoria più stretta', tOver:'su', tClimb:'Rimonta più lunga', tPit:'dalla corsia box', recH:'Record', rWins:'Vittorie', rPoles:'Pole', rPod:'Podi', rFl:'Giri più veloci',
+  rBig:'Vittoria più larga', rLead:'In testa al Mondiale', rLeadS:'round su {n}',
+  howN:'punti dopo ogni round (gara + Sprint dello stesso weekend). Tocca un pilota per metterlo in evidenza (al massimo 3), tocca il grafico per i punti di quel round. Il ricalcolo ridà la classifica ufficiale Jolpica.',
+  how:'Come si legge', autoC:'Le auto {y}: motore o curva?', autoS:'Velocità in rettilineo e nelle curve veloci, squadra per squadra', autoK:'Stagione in numeri',
+  aTeam:'Squadra', aVmax:'Velocità massima', aFast:'Minima nelle curve veloci', aKmh:'km/h', aGain:'dove guadagna, s al giro',
+  aDet:'Verde = più veloce della media delle squadre. Giro: {g} s dalla media, {n} qualifiche.',
+  howA:'scarto dalla media delle squadre nella stessa qualifica: a destra più veloce. Giro più veloce di ogni squadra in {n} qualifiche asciutte al massimo, dal {a} al {b}; telemetria OpenF1 a circa 4 Hz, analisi Free to Race del {d}.',
+  stopA:'Dati fermi al {gp} (round {r}): le ultime {k} gare non sono dentro.', tapA:'Tocca una squadra per vedere dove guadagna.',
+  duelH:'Duelli fra compagni', duelK:'Stagione {y} · {n} coppie', mQ:'Qualifiche', mG:'Gare', mP:'Punti', uQ:'qualifiche', uG:'gare', uP:'punti', vs:'vs',
+  howD:'chi è stato davanti nei weekend corsi insieme (colore della squadra = primo nome, chi ha fatto più punti). Le gare contano solo quando sono arrivati tutti e due. Tocca una coppia per il dettaglio.',
+  hQ:'Qualifiche', hG:'Gare, tutti e due arrivati', hP:'Punti con la squadra', gapH:'Distacco in qualifica', med:'mediana', even:'pari', ahead:'davanti',
+  gapS:'Ultima sessione fatta da tutti e due (Q3, Q2 o Q1); {k} qualifiche su {n}', gapX:'; {w}: {l} (oltre 1,5 s: pioggia o problema)', excl1:'esclusa', exclN:'escluse',
+  wk:'Weekend corsi insieme: {n} su {t}', wkO:'; nella squadra anche {l}', doveH:'Dove guadagna chi · s al giro',
+  doveS:'{n} qualifiche asciutte fino al {gp} (round {r}), telemetria OpenF1 a circa 4 Hz; differenze sotto 0,05 s sono nel rumore. Dai Reel «Teammate duels».',
+  doveNo:'«Dove guadagna»', doveNoS:'per questa coppia arriva più avanti: oggi c’è solo per Mercedes e Ferrari.', soon:'in arrivo', back:'Indietro',
+  disc:'<b>Non ufficiale</b>, non associato alle società di Formula 1 · dati <b>Jolpica</b> (CC BY-NC-SA 4.0)', discA:' · analisi delle auto Free to Race su telemetria OpenF1',
+  noData:'Numeri della stagione non disponibili: riprova più tardi.',
+  TR:{'braking + traction':'Frenata + trazione', 'slow corners':'Curve lente', 'medium corners':'Curve medie', 'fast corners':'Curve veloci', 'straights':'Rettilinei'},
+  tvK:'Ritardo TV', tvRace:'Guardi la gara in TV?', tvSprint:'Guardi la Sprint in TV?', tvQ:'Guardi la qualifica in TV?', tvP:'Guardi le libere in TV?',
+  tvTxt:'Qui i tempi arrivano <b>prima della TV</b> (di solito 30-60 s). Allinea l’app alla TV: vedi tutto insieme, senza spoiler.',
+  tvStartH:'Allinea alla partenza', tvTvH:'Allinea alla TV', tvNo:'No, mostra la diretta', tvFoot:'Puoi cambiarlo quando vuoi da «Ritardo TV», in alto.',
+  tvNoLap:'Fra poco qui compaiono i piloti che chiudono un giro: scegline uno e tocca quando in TV passa il traguardo.',
+  tvBandH:'Guardi in TV?', tvBandT:'Qui sei <b>in diretta</b>: la TV di solito è 30-60 s indietro.', tvBandB:'Allinea'},
+ en:{tab:'Season', num:'Numbers', duel:'Duels', numH:'Season in numbers', numK:'{y} championship · off-season', chartH:'The title race, round by round',
+  more:'+ more', less:'− less', rest:'rest of top 10', clinch:'title clinched', round:'Round', champ:'{n} champion', pt:'pts',
+  tChamp:'Champion', tChampS:'clinched at round {r}, {m} races early', tChampS1:'clinched at round {r}, one race early', tChampS0:'decided at the last race',
+  tCons:'Constructors', tConsS:'title at round {r}, {gp}', tConsS0:'decided at the last race', tWin:'Different winners', tPole:'Different polesitters', tPoleS:'{p} of {n} poles turned into a win',
+  tClose:'Closest win', tOver:'over', tClimb:'Longest climb', tPit:'from the pit lane', recH:'Records', rWins:'Wins', rPoles:'Poles', rPod:'Podiums', rFl:'Fastest laps',
+  rBig:'Biggest winning margin', rLead:'Championship leader', rLeadS:'rounds of {n}',
+  howN:'points after each round (race + Sprint of the same weekend). Tap a driver to highlight it (up to 3), tap the chart for that round’s points. The recalculation matches the official Jolpica standings.',
+  how:'How to read', autoC:'{y} cars: engine or corners?', autoS:'Speed on the straights and in fast corners, team by team', autoK:'Season in numbers',
+  aTeam:'Team', aVmax:'Top speed', aFast:'Min. speed, fast corners', aKmh:'km/h', aGain:'where it gains, s per lap',
+  aDet:'Green = faster than the average team. Lap: {g} s from the average, {n} qualifyings.',
+  howA:'difference from the average team in the same qualifying: right = faster. Each team’s fastest lap in up to {n} dry qualifyings, from the {a} to the {b}; OpenF1 telemetry at about 4 Hz, Free to Race analysis of {d}.',
+  stopA:'Data stop at the {gp} (round {r}): the last {k} races are not in.', tapA:'Tap a team to see where it gains.',
+  duelH:'Teammate duels', duelK:'{y} season · {n} pairs', mQ:'Qualifying', mG:'Races', mP:'Points', uQ:'qualifying', uG:'races', uP:'points', vs:'vs',
+  howD:'who finished ahead in the weekends they raced together (team colour = first name, the one with more points). Races count only when both finished. Tap a pair for details.',
+  hQ:'Qualifying', hG:'Races, both finished', hP:'Points for the team', gapH:'Qualifying gap', med:'median', even:'even', ahead:'ahead',
+  gapS:'Last session both took part in (Q3, Q2 or Q1); {k} of {n} qualifyings', gapX:'; {w}: {l} (over 1.5 s: rain or a problem)', excl1:'excluded', exclN:'excluded',
+  wk:'Weekends raced together: {n} of {t}', wkO:'; the team also ran {l}', doveH:'Who gains where · s per lap',
+  doveS:'{n} dry qualifyings up to the {gp} (round {r}), OpenF1 telemetry at about 4 Hz; differences below 0.05 s are noise. From the «Teammate duels» Reels.',
+  doveNo:'«Who gains where»', doveNoS:'for this pair comes later: today it exists only for Mercedes and Ferrari.', soon:'coming soon', back:'Back',
+  disc:'<b>Unofficial</b>, not associated with the Formula 1 companies · data <b>Jolpica</b> (CC BY-NC-SA 4.0)', discA:' · car analysis by Free to Race on OpenF1 telemetry',
+  noData:'Season numbers not available: try again later.',
+  TR:{'braking + traction':'Braking + traction', 'slow corners':'Slow corners', 'medium corners':'Medium corners', 'fast corners':'Fast corners', 'straights':'Straights'},
+  tvK:'TV delay', tvRace:'Watching the race on TV?', tvSprint:'Watching the Sprint on TV?', tvQ:'Watching qualifying on TV?', tvP:'Watching practice on TV?',
+  tvTxt:'Times arrive here <b>before the TV</b> (usually 30-60 s). Line the app up with your TV: see everything together, no spoilers.',
+  tvStartH:'Sync at the start', tvTvH:'Sync with the TV', tvNo:'No, show live', tvFoot:'You can change it any time from «TV delay», at the top.',
+  tvNoLap:'Drivers who complete a lap will appear here in a moment: pick one and tap when the TV shows them crossing the line.',
+  tvBandH:'Watching on TV?', tvBandT:'You are <b>live</b> here: TV usually runs 30-60 s behind.', tvBandB:'Sync'}};
+const sT = (k, o) => { let s = STG_T[LANG][k]; if(s == null) s = STG_T.en[k] ?? k; if(o && typeof s === 'string') for(const x in o) s = s.split('{' + x + '}').join(o[x]); return s; };
+const STG = {sec: 'num', view: '', sel: null, tip: undefined, more: false, dm: 'q', di: 0, at: null, lang: '', w: null, ev: {}};
+const sLoc = () => t('locale');
+const sN = (v, d) => Number(v).toLocaleString(sLoc(), {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0});
+const sPt = v => Number(v).toLocaleString(sLoc(), {maximumFractionDigits: 1});
+const sWide = () => innerWidth >= 900;
+const sGare = () => ESE.d.gare;
+const sGp = r => { const g = sGare().find(x => x.r === r); return g ? gpName(g.nome) : String(r); };
+const sCol = c => TEAMC[eLastTeam(c)] || '#888';
+const sName = c => (ESE.d.piloti[c] || {}).n || c;
+const sTeam = id => eTeam(id) || id;
+// secondo colore dei duelli: grigio chiaro, ma piu' scuro se la squadra e' gia' grigia (Haas, Cadillac)
+function sBcol(col){ const m = /^#?(..)(..)(..)$/.exec(col || ''); if(!m) return '#c3cad8'; const [r, g, b] = m.slice(1).map(x => parseInt(x, 16));
+  return Math.max(r, g, b) - Math.min(r, g, b) < 40 ? '#59627a' : '#c3cad8'; }
+function sEv(name, title){ const k = name + '|' + (title || ''); if(STG.ev[k]) return; STG.ev[k] = 1; eseEv(name, title); }   // una volta per apertura
+function sHead(title, back, sub){
+  return `<div class="eTop">${back ? `<button class="bk" data-sback="1" aria-label="${sT('back')}">‹</button>` : ''}<div class="tt"><h2>${title}</h2><small>${sub || ''}</small></div></div>`;
+}
+const sFoot = a => `<div class="eFoot">${sT('disc')}${a ? sT('discA') : ''}</div>`;
+const sHow = s => `<p class="sHow"><b>${sT('how')}</b> · ${s}</p>`;
+function stgDraw(){
+  const seg = $('#stgSeg'), box = $('#stg'), ese = $('#ese'); if(!seg || !box) return; STG.lang = LANG; STG.w = sWide();
+  seg.innerHTML = `<div class="sSeg" role="tablist">${[['num', sT('num')], ['duel', sT('duel')], ['ese', et('tab')]].map(([k, l]) => `<button role="tab" data-ssec="${k}" aria-selected="${k === STG.sec}" class="${k === STG.sec ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const isE = STG.sec === 'ese'; box.style.display = isE ? 'none' : ''; ese.style.display = isE ? '' : 'none';
+  box.style.setProperty('--sMainH', Math.max(240, $('main').clientHeight - 16) + 'px');
+  if(isE){ eseDraw(); return; }
+  ese.innerHTML = '';   // una sola icona di condivisione: quella di «E se…?» resta solo nella sua sezione
+  const y = ESE.d ? ESE.d.anno : 2026, title = STG.sec === 'num' ? sT('numH') : sT('duelH');
+  if(!ESE.d || !ESE.d.numeri){ box.innerHTML = sHead(title) + `<div class="eMsg">${ESE.st === 'err' || (ESE.d && !ESE.d.numeri) ? sT('noData') : et('load')}</div>` + sFoot(); if(!ESE.d && ESE.st !== 'err') eseLoad(); return; }
+  box.innerHTML = STG.sec === 'num' ? (STG.view === 'auto' && ESE.d.numeri.auto ? sAutoHtml() : sNumHtml()) : (STG.view === 'det' && !STG.w ? sDetPage() : sDuelHtml());
+  sCharts();
+}
+function sCharts(){ safe('stagione', () => { sChart(); sGapChart(); }); }
+
+// ---------------- Numeri ----------------
+function sSel(){
+  const N = ESE.d.numeri;
+  if(!STG.sel) STG.sel = N.ord.slice(0, 2);   // in evidenza all'apertura: i primi due della classifica
+  return STG.sel;
+}
+function sTiles(){
+  const N = ESE.d.numeri, R = N.rec, T = N.titolo, C = N.ctitolo, D = ESE.d, ng = sGare().length;
+  const champ = T ? T.chi : N.ord[0], cons = C ? C.chi : N.cord[0], mm = R.margine_min, rm = R.rimonta;
+  const lst = a => a.map(x => `${x[0]} ${x[1]}`).join(' · ');
+  const tl = [
+    [sT('tChamp'), `${champ} <small>${sPt(N.cum[champ][ng - 1])} ${sT('pt')}</small>`, !T || !T.mancano ? sT('tChampS0') : sT(T.mancano === 1 ? 'tChampS1' : 'tChampS', {r: T.r, m: T.mancano})],
+    [sT('tCons'), esc(sTeam(cons)), `${sPt(N.ccum[cons][ng - 1])} ${sT('pt')} · ` + (!C || !C.mancano ? sT('tConsS0') : sT('tConsS', {r: C.r, gp: esc(sGp(C.r))}))],
+    [sT('tWin'), `${R.vincitori_diversi}`, lst(R.vittorie)],
+    [sT('tPole'), `${R.poleman_diversi}`, sT('tPoleS', {p: R.pole_vinte, n: R.n_quali})]];
+  if(mm) tl.push([sT('tClose'), `${sN(mm.s, 3)} <small>s</small>`, `${mm.c} ${sT('tOver')} ${mm.c2}, ${esc(sGp(mm.r))}`]);
+  if(rm) tl.push([sT('tClimb'), `${eOrd(rm.grid)} → ${eOrd(1)}`, `${rm.c}, ${esc(sGp(rm.r))}${rm.box ? ' (' + sT('tPit') + ')' : ''}`]);
+  return `<div class="sTiles">${tl.map(x => `<div class="sTl"><span class="k">${x[0]}</span><span class="v">${x[1]}</span><span class="s">${x[2]}</span></div>`).join('')}</div>`;
+}
+function sRec(){
+  const N = ESE.d.numeri, R = N.rec, mx = R.margine_max, lst = (a, k) => a.slice(0, k).map(x => `${x[0]} ${x[1]}`).join(' · ');
+  const rows = [[sT('rWins'), lst(R.vittorie, 4)], [sT('rPoles'), lst(R.pole, 4)], [sT('rPod'), lst(R.podi, 4)], [sT('rFl'), lst(R.giri_veloci, 3)]];
+  if(mx) rows.push([sT('rBig'), `${mx.c} ${sN(mx.s, 3)} s<em>${sT('tOver')} ${mx.c2}, ${esc(sGp(mx.r))}</em>`]);
+  rows.push([sT('rLead'), `${lst(R.in_testa, 3)}<em>${sT('rLeadS', {n: sGare().length})}</em>`]);
+  return `<div class="sLab">${sT('recH')}</div><div class="sRec">${rows.map(r => `<div class="r"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`;
+}
+function sNumHtml(){
+  const N = ESE.d.numeri, y = ESE.d.anno, sel = sSel(), list = STG.more ? N.ord : N.ord.slice(0, 8);
+  const chips = list.map(c => `<button data-sdrv="${c}" class="${sel.includes(c) ? 'on' : ''}" aria-pressed="${sel.includes(c)}"><i style="background:${sCol(c)}"></i>${c}</button>`).join('')
+    + (N.ord.length > 8 ? `<button data-smore="1" class="mo">${STG.more ? sT('less') : sT('more')}</button>` : '');
+  const auto = N.auto ? `<button class="eCard sAutoC" data-sauto="1"><i>⚙</i><div><b class="h">${sT('autoC', {y})}</b><span class="s">${sT('autoS')}</span></div><span class="go">›</span></button>` : '';
+  const left = `<div class="sLab">${sT('chartH')}</div><div class="sChips">${chips}</div><div class="sCh" id="sCh"></div>${sHow(sT('howN'))}`;
+  const right = sTiles() + sRec() + auto;
+  return sHead(sT('numH'), false, sT('numK', {y})) + `<div class="sG sGn"><div>${left}</div><div>${right}</div></div>` + sFoot();
+}
+// grafico del Mondiale gara per gara: misurato sulla larghezza vera, ridisegnato al tocco e alla rotazione
+function sChart(){
+  const el = $('#sCh'); if(!el) return;
+  const N = ESE.d.numeri, ng = sGare().length, sel = sSel(), W = Math.max(260, Math.round(el.clientWidth)), H = W > 560 ? Math.round(Math.min(400, Math.max(280, W * .55))) : Math.round(Math.max(220, W * .66));
+  const pl = 34, pr = 66, pt = 12, pb = 24, top = N.ord.slice(0, 10);
+  const max = Math.max(1, ...N.ord.map(c => N.cum[c][ng - 1])), stp = max > 250 ? 100 : 50, ymax = Math.ceil(max / stp) * stp;
+  const x = i => pl + (W - pl - pr) * (ng > 1 ? i / (ng - 1) : 0), y = v => pt + (H - pt - pb) * (1 - v / ymax);
+  let g = '';
+  for(let v = 0; v <= ymax; v += stp) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#262c37"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end" class="ax">${v}</text>`;
+  [...new Set([1, Math.round(ng * .25), Math.round(ng * .5), Math.round(ng * .75), ng])].filter(r => r >= 1).forEach(r => g += `<text x="${x(r - 1)}" y="${H - 6}" text-anchor="middle" class="ax">${r}</text>`);
+  const path = c => N.cum[c].map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  top.filter(c => !sel.includes(c)).forEach(c => g += `<path d="${path(c)}" fill="none" stroke="#4a5263" stroke-width="1.2"/>`);
+  const T = N.titolo; if(T) g += `<line x1="${x(T.r - 1)}" x2="${x(T.r - 1)}" y1="${pt}" y2="${H - pb}" stroke="#ffd12e" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  const seen = {}; const dash = {};
+  sel.forEach(c => { const k = sCol(c); dash[c] = !!seen[k]; seen[k] = 1; });
+  sel.forEach(c => g += `<path d="${path(c)}" fill="none" stroke="${sCol(c)}" stroke-width="2.6" stroke-linejoin="round"${dash[c] ? ' stroke-dasharray="7 4"' : ''}/>`);
+  const lab = sel.map(c => ({c, v: N.cum[c][ng - 1], yy: y(N.cum[c][ng - 1])})).sort((a, b) => a.yy - b.yy);
+  for(let i = 1; i < lab.length; i++) if(lab[i].yy - lab[i - 1].yy < 16) lab[i].yy = lab[i - 1].yy + 16;
+  lab.forEach(l => g += `<circle cx="${x(ng - 1)}" cy="${y(l.v)}" r="4" fill="${sCol(l.c)}" stroke="#14181f" stroke-width="2"/><text x="${x(ng - 1) + 7}" y="${l.yy + 4}" class="el">${l.c} ${sPt(l.v)}</text>`);
+  if(STG.tip === undefined) STG.tip = T ? T.r : null;   // all'apertura: il round del titolo, come nel mockup
+  let tip = '';
+  if(STG.tip){ const i = STG.tip - 1, xi = x(i);
+    g += `<line x1="${xi}" x2="${xi}" y1="${pt}" y2="${H - pb}" stroke="#c3cad8" stroke-width="1"/>`;
+    sel.forEach(c => g += `<circle cx="${xi}" cy="${y(N.cum[c][i])}" r="4.5" fill="${sCol(c)}" stroke="#14181f" stroke-width="2"/>`);
+    const rows = sel.slice().sort((a, b) => N.cum[b][i] - N.cum[a][i]).map(c => `<span><i style="background:${sCol(c)}"></i>${c} <b>${sPt(N.cum[c][i])}</b></span>`).join('');
+    const side = xi > W / 2 ? `right:${Math.round(W - xi + 10)}px` : `left:${Math.round(xi + 10)}px`;
+    tip = `<div class="sTip" style="${side};top:${Math.round(pt + 4)}px"><b>${sT('round')} ${STG.tip} · ${esc(sGp(STG.tip))}</b>${rows}${T && T.r === STG.tip ? `<em>${sT('champ', {n: esc((ESE.d.piloti[T.chi] || {}).c || T.chi)})}</em>` : ''}</div>`; }
+  const lg = `<div class="sLg">${sel.map(c => `<span><i style="background:${sCol(c)}${dash[c] ? ';background:repeating-linear-gradient(90deg,' + sCol(c) + ' 0 6px,transparent 6px 9px)' : ''}"></i>${esc(sName(c))}</span>`).join('')}<span><i style="background:#4a5263"></i>${sT('rest')}</span>${T ? `<span><i class="ti"></i>${sT('clinch')}</span>` : ''}</div>`;
+  el.innerHTML = `<div class="sSvg"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${sT('chartH')}" data-sx="${pl},${W - pr},${ng}">${g}</svg>${tip}</div>${lg}`;
+}
+function sChartTap(e){
+  const s = e.target.closest('#sCh svg'); if(!s) return;
+  const [a, b, ng] = s.dataset.sx.split(',').map(Number), r = s.getBoundingClientRect(), px = (e.clientX - r.left) * (s.viewBox.baseVal.width / r.width);
+  const i = Math.max(0, Math.min(ng - 1, Math.round((px - a) / ((b - a) / Math.max(1, ng - 1)))));
+  STG.tip = STG.tip === i + 1 && e.type === 'click' ? STG.tip : i + 1; sChart(); sEv('season_chart_tap');
+}
+// motore o curva (analisi f2r-dati dell'11.11.2026, ferma al GP del Messico)
+function sAutoHtml(){
+  const A = ESE.d.numeri.auto, y = ESE.d.anno, M = 13, pos = v => 50 + 50 * Math.max(-M, Math.min(M, v)) / M;
+  if(!STG.at) STG.at = A.squadre[0].t;
+  const cell = (v, col) => { const a = pos(Math.min(0, v)), b = pos(Math.max(0, v)), lb = Math.abs(v) < .05 ? '0' : (v > 0 ? '+' : '−') + sN(Math.abs(v), 1);
+    return `<span class="c"><u style="left:${a}%;width:${Math.max(.6, b - a)}%;background:${col}"></u><em style="${v >= 0 ? 'right:50%;margin-right:5px' : 'left:50%;margin-left:5px'}">${lb}</em></span>`; };
+  const rows = A.squadre.map(s => `<button class="br${s.t === STG.at ? ' hi' : ''}" data-steam="${s.t}"><span class="n"><i style="background:${TEAMC[s.t] || '#888'}"></i>${esc(sTeam(s.t).replace('Red Bull Racing', 'Red Bull'))}</span>${cell(s.vmax, '#6c9cff')}${cell(s.veloci, '#22d36b')}</button>`).join('');
+  const tab = `<div class="sBars"><div class="br h"><span class="n">${sT('aTeam')}</span><span>${sT('aVmax')}<br>${sT('aKmh')}</span><span>${sT('aFast')}<br>${sT('aKmh')}</span></div>${rows}</div>`;
+  const g0 = sGare()[0], rf = A.r_fino, k = sGare().length - rf;
+  const how = sHow(sT('howA', {n: A.n_max, a: esc(gpName(g0.nome)), b: esc(sGp(rf)), d: new Date(A.generato + 'T12:00:00Z').toLocaleDateString(sLoc(), {day: 'numeric', month: 'long', year: 'numeric'})})
+    + ' <b class="stop">' + sT('stopA', {gp: esc(sGp(rf)), r: rf, k}) + '</b> ' + sT('tapA'));
+  return sHead(sT('autoC', {y}), true, sT('autoK')) + `<div class="sG sGa"><div>${tab}${how}</div><div>${sAutoDet(STG.at)}</div></div>` + sFoot(true);
+}
+function sAutoDet(t){
+  const a = ESE.d.numeri.auto.squadre.find(x => x.t === t); if(!a) return ''; const M = .8, TR = sT('TR');
+  const rows = Object.keys(TR).filter(k => k in a.tratti).map(k => { const g = -a.tratti[k], w = 50 * Math.min(M, Math.abs(g)) / M;
+    return `<div class="tr2"><span>${TR[k]}</span><span class="c"><u style="${g >= 0 ? 'left:50%' : 'right:50%'};width:${Math.max(.6, w)}%;background:${g >= 0 ? '#22d36b' : '#ff6b6b'}"></u></span><span class="v">${g >= 0 ? '+' : '−'}${sN(Math.abs(g), 2)}</span></div>`; }).join('');
+  return `<div class="sBox" id="sAutoDet"><b class="t1"><i style="background:${TEAMC[t] || '#888'}"></i>${esc(sTeam(t))} · ${sT('aGain')}</b>${rows}<span class="src">${sT('aDet', {g: (a.giro < 0 ? '−' : '+') + sN(Math.abs(a.giro), 2), n: a.n})}</span></div>`;
+}
+
+// ---------------- Duelli ----------------
+function sDuelVal(x){ return STG.dm === 'g' ? [x.ra, x.rb, sT('uG')] : STG.dm === 'p' ? [x.pa, x.pb, sT('uP')] : [x.qa, x.qb, sT('uQ')]; }
+function sDuelRow(x, i, hi){
+  const col = TEAMC[x.t] || '#888', bc = sBcol(col), [va, vb, u] = sDuelVal(x), tot = va + vb, wa = tot ? 100 * va / tot : 50;
+  return `<button class="sDr${hi ? ' hi' : ''}" data-sdi="${i}"><span class="tc" style="background:${col}"></span><span class="nm"><span class="nn"><b>${x.a}</b> ${sT('vs')} <b>${x.b}</b> <small>${esc(sTeam(x.t))}</small></span>`
+    + `<span class="hb"><u style="width:${wa}%;background:${col}"></u><u style="width:${100 - wa}%;background:${bc}"></u></span></span><span class="sc">${sPt(va)}-${sPt(vb)}<small>${u}</small></span></button>`;
+}
+function sDuelHtml(){
+  const N = ESE.d.numeri, y = ESE.d.anno, L = N.duelli, w = sWide(); if(STG.di >= L.length) STG.di = 0;
+  const tg = `<div class="sTg" role="tablist">${[['q', sT('mQ')], ['g', sT('mG')], ['p', sT('mP')]].map(([k, l]) => `<button role="tab" data-sdm="${k}" aria-selected="${k === STG.dm}" class="${k === STG.dm ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const list = `${tg}<div class="sDl">${L.map((x, i) => sDuelRow(x, i, w && i === STG.di)).join('')}</div>${sHow(sT('howD'))}`;
+  return sHead(sT('duelH'), false, sT('duelK', {y, n: L.length})) + (w ? `<div class="sG sGd"><div>${list}</div><div class="sDet">${sDet(L[STG.di])}</div></div>` : list) + sFoot();
+}
+function sDetPage(){
+  const x = ESE.d.numeri.duelli[STG.di];
+  return sHead(`${x.a} ${sT('vs')} ${x.b}`, true, `${sT('duelH')} · ${ESE.d.anno}`) + `<div class="sDet">${sDet(x)}</div>` + sFoot();
+}
+function sDet(x){
+  if(!x) return '';
+  const col = TEAMC[x.t] || '#888', bc = sBcol(col), ng = sGare().length;
+  const bar = (a, b) => `<span class="bb"><u style="flex:${a || .001};background:${col}"></u><u style="flex:${b || .001};background:${bc}"></u></span>`;
+  const hr = (k, a, b, fa, fb) => `<div class="hr"><span class="a">${fa}</span><span class="m"><span>${k}</span>${bar(a, b)}</span><span class="b">${fb}</span></div>`;
+  const med = x.gap_med, mtxt = med == null ? '' : Math.abs(med) < .0005 ? sT('even') : `${sT('med')} ${med < 0 ? x.a : x.b} ${sN(Math.abs(med), 3)} s`;
+  const ex = x.escl.length ? sT('gapX', {w: sT(x.escl.length > 1 ? 'exclN' : 'excl1'), l: x.escl.map(e => esc(sGp(e.r))).join(', ')}) : '';
+  const wk = x.n < ng ? ' ' + sT('wk', {n: x.n, t: ng}) + (x.altri.length ? sT('wkO', {l: x.altri.map(o => o.coppia.join('-') + ' (' + o.n + ')').join(', ')}) : '') + '.' : '';
+  const dv = (ESE.d.numeri.dove || {})[x.t];
+  let dove;
+  if(dv){ const M = .1, TR = sT('TR');
+    const rows = Object.keys(TR).filter(k => k in dv.valori).map(k => { const v = dv.valori[k], who = v >= 0 ? dv.A : dv.B, w = 50 * Math.min(M, Math.abs(v)) / M, c = who === x.a ? col : bc;
+      return `<div class="tr2"><span>${TR[k]}</span><span class="c"><u style="${v >= 0 ? 'left:50%' : 'right:50%'};width:${Math.max(.6, w)}%;background:${c}"></u></span><span class="v">${Math.abs(v) < .005 ? sT('even') : who + ' ' + sN(Math.abs(v), 2)}</span></div>`; }).join('');
+    dove = `<div class="sBox"><b class="t1">${sT('doveH')}</b>${rows}<span class="src">${sT('doveS', {n: dv.n, gp: esc(sGp(19)), r: 19})}</span></div>`; }
+  else dove = `<div class="sBox off"><b class="t1">${sT('doveNo')} <span class="eBadge">${sT('soon')}</span></b><span class="src">${sT('doveNoS')}</span></div>`;
+  return `<div class="sDh"><span class="p"><b style="border-color:${col}">${x.a}</b><small>${esc(sName(x.a))}</small></span><span class="vs">${esc(sTeam(x.t))}</span><span class="p"><b style="border-color:${bc}">${x.b}</b><small>${esc(sName(x.b))}</small></span></div>`
+    + `<div class="sH2h">${hr(sT('hQ'), x.qa, x.qb, x.qa, x.qb)}${hr(sT('hG'), x.ra, x.rb, x.ra, x.rb)}${hr(sT('hP'), x.pa, x.pb, sPt(x.pa), sPt(x.pb))}</div>`
+    + (x.gap_n ? `<div class="sLab2"><span>${sT('gapH')}</span><span>${mtxt}</span></div><div class="sGap" id="sGap" data-sdi="${ESE.d.numeri.duelli.indexOf(x)}"></div>` : '')
+    + `<p class="sNote">${sT('gapS', {k: x.gap_n, n: x.n})}${ex}.${wk}</p>${dove}`;
+}
+function sGapChart(){
+  const el = $('#sGap'); if(!el) return;
+  const x = ESE.d.numeri.duelli[+el.dataset.sdi], col = TEAMC[x.t] || '#888', bc = sBcol(col), W = Math.max(240, Math.round(el.clientWidth)), H = W > 500 ? 140 : 120;
+  const pl = 34, pr = 8, pt = 22, pb = 22, M = .8, rr = x.righe, n = rr.length, bw = (W - pl - pr) / n, y = v => pt + (H - pt - pb) * (.5 - v / (2 * M));
+  let g = `<line x1="${pl}" x2="${W - pr}" y1="${y(0)}" y2="${y(0)}" stroke="#3a4250"/>`;
+  [-.5, .5].forEach(v => g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#262c37"/><text x="${pl - 5}" y="${y(v) + 4}" text-anchor="end" class="ax">${v > 0 ? '+' : '−'}${sN(.5, 1)}</text>`);
+  rr.forEach((r, i) => { const cx = pl + bw * i + 1, gap = r[1];
+    if(gap == null){ g += `<text x="${cx + bw / 2 - 1}" y="${y(0) + 4}" text-anchor="middle" class="ax">·</text>`; return; }
+    const v = -gap, c = Math.max(-M, Math.min(M, v)), y0 = y(0), y1 = y(c);
+    g += `<rect x="${cx.toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${Math.max(1, Math.abs(y1 - y0)).toFixed(1)}" rx="1.5" fill="${v >= 0 ? col : bc}"><title>${esc(sGp(r[0]))}: ${v >= 0 ? x.a : x.b} ${sN(Math.abs(gap), 3)} s</title></rect>`; });
+  [1, Math.round(n / 2), n].forEach(i => g += `<text x="${pl + bw * (i - .5)}" y="${H - 6}" text-anchor="middle" class="ax">${rr[i - 1][0]}</text>`);
+  g += `<text x="${pl + 2}" y="${13}" class="el"><tspan fill="${col}">▲</tspan> ${x.a} ${sT('ahead')}</text><text x="${pl + 2}" y="${H - pb - 4}" class="el"><tspan fill="${bc}">▼</tspan> ${x.b} ${sT('ahead')}</text>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${sT('gapH')}">${g}</svg>`;
+}
+
+// ---------------- comandi ----------------
+function stgClick(e){
+  const s = e.target.closest('[data-ssec]'); if(s){ if(s.dataset.ssec === STG.sec) return; STG.sec = s.dataset.ssec; STG.view = '';
+    if(STG.sec === 'ese'){ ESE.view = 'home'; eseEv('whatif_open'); } else sEv('season_section', STG.sec); stgDraw(); $('main').scrollTop = 0; return; }
+  if(e.target.closest('[data-sback]')){ STG.view = ''; stgDraw(); $('main').scrollTop = 0; return; }
+  const d = e.target.closest('[data-sdrv]'); if(d){ const c = d.dataset.sdrv, sel = sSel(), i = sel.indexOf(c);
+    if(i >= 0){ if(sel.length > 1) sel.splice(i, 1); } else { sel.push(c); if(sel.length > 3) sel.shift(); }
+    const sc = $('main').scrollTop; stgDraw(); $('main').scrollTop = sc; sEv('season_driver'); return; }
+  if(e.target.closest('[data-smore]')){ STG.more = !STG.more; const sc = $('main').scrollTop; stgDraw(); $('main').scrollTop = sc; return; }
+  if(e.target.closest('[data-sauto]')){ STG.view = 'auto'; stgDraw(); $('main').scrollTop = 0; sEv('season_cars'); return; }
+  const tm = e.target.closest('[data-steam]'); if(tm){ STG.at = tm.dataset.steam; const sc = $('main').scrollTop; stgDraw(); $('main').scrollTop = sc;
+    if(!sWide()){ const b = $('#sAutoDet'); if(b) b.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } return; }
+  const m = e.target.closest('[data-sdm]'); if(m){ STG.dm = m.dataset.sdm; const sc = $('main').scrollTop; stgDraw(); $('main').scrollTop = sc; return; }
+  const r = e.target.closest('[data-sdi]'); if(r && r.matches('button')){ STG.di = +r.dataset.sdi; sEv('season_duel', ESE.d.numeri.duelli[STG.di].t);
+    if(sWide()){ const sc = $('main').scrollTop; stgDraw(); $('main').scrollTop = sc; } else { STG.view = 'det'; stgDraw(); $('main').scrollTop = 0; } return; }
+}
+const STG_CSS = `
+#stgSeg{max-width:760px;margin:0 auto;padding:10px 16px 0}body.tb #stgSeg{max-width:1180px;padding:12px 20px 0}
+.sSeg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.sSeg button{flex:1;background:none;border:0;border-radius:9px;padding:10px 6px;color:#c9ced8;font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-width:0}
+.sSeg button.on{background:#b00000;color:#fff}
+body.tb .sSeg{max-width:560px}
+#stg{max-width:760px;margin:0 auto;padding:10px 16px 18px}body.tb #stg{max-width:1180px;padding:12px 20px 18px}
+#stg .eTop{display:flex;align-items:center;gap:8px;margin:2px 0 12px;min-height:44px}
+#stg .eTop .bk{flex:none;background:none;border:0;color:var(--text);font:inherit;font-size:26px;line-height:1;padding:6px 10px 8px 0;cursor:pointer}
+#stg .eTop .tt{flex:1;min-width:0}#stg .eTop h2{margin:0;font-size:22px;font-weight:900;line-height:1.1}
+#stg .eTop small{display:block;color:var(--dim);font-size:12px;letter-spacing:.8px;text-transform:uppercase;margin-top:2px}
+#stg .eMsg{color:#c9ced8;padding:30px 0;text-align:center}
+#stg .eFoot{color:var(--dim);font-size:12.5px;text-align:center;margin:22px 0 4px;line-height:1.45}#stg .eFoot b{color:#c9ced8}
+.sLab{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);font-weight:700;margin:4px 0 8px}
+.sChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sChips button{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);color:#c9ced8;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sChips button i{width:9px;height:9px;border-radius:50%;flex:none}.sChips button.on{background:#262c37;border-color:#7d879a;color:#fff}.sChips .mo{color:var(--text)}
+.sCh{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 8px 10px;overflow:hidden}
+.sSvg{position:relative}.sSvg svg{display:block;touch-action:manipulation;cursor:pointer}
+#stg svg .ax{fill:#8b94a7;font-size:11px;font-family:inherit}#stg svg .el{fill:#eef1f6;font-size:11.5px;font-weight:700;font-family:inherit}
+.sTip{position:absolute;background:#0b0d12f2;border:1px solid #3a4250;border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.35;pointer-events:none;max-width:62%}
+.sTip>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.sTip span{display:block;white-space:nowrap}.sTip span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.sTip em{display:block;font-style:normal;color:var(--yellow)}
+.sLg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 4px 0;font-size:13px;color:#c9ced8}.sLg span{display:inline-flex;align-items:center;gap:6px}
+.sLg i{width:16px;height:3px;border-radius:2px;flex:none}.sLg i.ti{height:0;background:none;border-top:2px dashed var(--yellow)}
+.sHow{color:#c9ced8;font-size:13.5px;line-height:1.45;margin:10px 0}.sHow b{color:var(--text)}.sHow b.stop{color:var(--yellow);font-weight:700}
+.sTiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0 4px}
+.sTl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-width:0}
+.sTl .k{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);font-weight:700}
+.sTl .v{display:block;font-size:28px;font-weight:900;line-height:1.15;margin:2px 0;overflow-wrap:anywhere}.sTl .v small{font-size:15px;font-weight:700;color:#c9ced8}
+.sTl .s{display:block;font-size:13.5px;color:#c9ced8;line-height:1.3}
+.sRec{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.sRec .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line2)}.sRec .r:last-child{border-bottom:0}
+.sRec .r span{color:#c9ced8;font-size:14.5px;flex:none}.sRec .r b{text-align:right;font-weight:900;font-size:14.5px;min-width:0}
+.sRec .r b em{display:block;font-style:normal;font-weight:600;color:#a3abbb;font-size:12.5px}
+.sAutoC{margin:4px 0 6px}
+.sBars{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 8px}
+.sBars .br{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;width:100%;background:none;border:0;border-radius:10px;padding:8px 4px;color:var(--text);font:inherit;text-align:left;cursor:pointer;position:relative}
+.sBars .br.h{cursor:default;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);font-weight:700;text-align:center;padding:6px 4px 8px}
+.sBars .br.hi{background:#1f2633;box-shadow:inset 3px 0 0 var(--accent)}
+.sBars .n{display:flex;align-items:center;gap:7px;font-weight:900;font-size:15px;text-align:left;min-width:0}.sBars .n i{width:4px;height:18px;border-radius:2px;flex:none}
+.sBars .c{position:relative;height:20px;border-left:0}.sBars .c::before{content:'';position:absolute;left:50%;top:-8px;bottom:-8px;border-left:1px solid #3a4250}
+.sBars .c u{position:absolute;top:3px;height:14px;border-radius:3px}.sBars .c em{position:absolute;top:0;font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap;line-height:20px}
+.sBox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}.sBox.off{background:#11141a}
+.sBox .t1{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;margin-bottom:6px}.sBox .t1 i{width:4px;height:18px;border-radius:2px;flex:none}
+.sBox .tr2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 0;font-size:14.5px}
+.sBox .tr2 .c{position:relative;height:16px}.sBox .tr2 .c::before{content:'';position:absolute;left:50%;top:-6px;bottom:-6px;border-left:1px solid #3a4250}
+.sBox .tr2 .c u{position:absolute;top:2px;height:12px;border-radius:3px}.sBox .tr2 .v{font-weight:900;text-align:right;white-space:nowrap;min-width:64px}
+.sBox .src{display:block;color:#a3abbb;font-size:12.5px;line-height:1.4;margin-top:6px}
+.sTg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.sTg button{background:var(--panel2);border:1px solid var(--line);color:#c9ced8;border-radius:10px;padding:9px 4px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.sTg button.on{background:#b00000;border-color:#b00000;color:#fff}
+.sDl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sDr{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line2);padding:10px 12px 10px 0;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.sDr:last-child{border-bottom:0}.sDr.hi{background:#1f2633}
+.sDr .tc{flex:none;width:4px;align-self:stretch;border-radius:0 2px 2px 0}.sDr .nm{flex:1;min-width:0}
+.sDr .nn{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sDr .nn b{font-weight:900}.sDr .nn small{color:#c9ced8;font-size:13.5px}
+.sDr .hb{display:flex;gap:3px;height:9px;margin-top:6px}.sDr .hb u{display:block;height:100%;border-radius:3px}
+.sDr .sc{flex:none;text-align:right;font-weight:900;font-size:19px;line-height:1.1;min-width:70px}.sDr .sc small{display:block;font-size:12px;font-weight:600;color:#a3abbb}
+.sDh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px;margin:2px 0 12px;text-align:center}
+.sDh .p b{display:block;font-size:28px;font-weight:900;line-height:1.1;border-bottom:4px solid;padding-bottom:3px}.sDh .p small{display:block;color:#c9ced8;font-size:13.5px;margin-top:4px;overflow-wrap:anywhere}
+.sDh .vs{color:#c9ced8;font-weight:700;font-size:14px;padding-bottom:30px;max-width:110px;line-height:1.15}
+.sH2h{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 12px}
+.sH2h .hr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)}.sH2h .hr:last-child{border-bottom:0}
+.sH2h .a,.sH2h .b{flex:none;min-width:40px;font-weight:900;font-size:19px}.sH2h .b{text-align:right}
+.sH2h .m{flex:1;min-width:0;text-align:center}.sH2h .m>span:first-child{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#a3abbb;font-weight:700;margin-bottom:4px}
+.sH2h .bb{display:flex;gap:3px;height:10px}.sH2h .bb u{display:block;border-radius:3px}
+.sLab2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);font-weight:700;margin:16px 0 8px}
+.sGap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;overflow:hidden}.sGap svg{display:block}
+.sNote{color:#c9ced8;font-size:13.5px;line-height:1.45;margin:8px 0}
+@media (min-width:900px){.sG{display:grid;gap:24px;align-items:start}.sGn{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.sGa{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ .sGd{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.sGd>.sDet{position:sticky;top:8px;max-height:var(--sMainH,none);overflow:auto;overscroll-behavior:contain}.sGa>div:last-child{position:sticky;top:8px}.sGn .sTiles{margin-top:0}.sGa .sBox{margin-top:0}}
+@media (max-width:370px){.sTl .v{font-size:24px}.sSeg button{font-size:14px}}
+#tvBand{display:none;align-items:center;gap:10px;padding:9px 12px;background:#2a2410;border-bottom:1px solid #4d4215}#tvBand.on{display:flex}
+#tvBand .ic{flex:none;font-size:26px;line-height:1}#tvBand .tx{flex:1;min-width:0;font-size:14px;line-height:1.3}#tvBand .tx b.h{display:block;color:var(--yellow);font-size:16px}
+#tvBand .go{flex:none;background:var(--yellow);color:#111;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:900;font-size:15px;cursor:pointer}
+#tvBand .x{flex:none;background:none;border:0;color:var(--text);font:inherit;font-size:24px;padding:0 4px;cursor:pointer}
+#dSh .tvK{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:6px 0 2px}
+#dSh .tvH{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:900;line-height:1.15;margin:2px 0 6px}
+#dSh .tvT{font-size:15px;line-height:1.4;margin:0 0 4px;color:#dfe3ea}#dSh .tvT b{color:#fff}
+#dSh .tvNo{display:block;width:100%;margin-top:12px;background:none;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 10px;font:inherit;font-weight:900;font-size:16px;cursor:pointer}
+#dSh .tvF{text-align:center;color:#a3abbb;font-size:13px;margin:10px 0 0}`;
+
+// ---------------- A.4 ritardo TV all'apertura (con la bandiera) ----------------
+// Una volta per sessione, alla prima apertura durante la sessione (anche prima del via), il pannello del ritardo si apre
+// da solo con la domanda «Guardi … in TV?» (variante A del mockup); alle aperture dopo, finche' il ritardo e' 0, una fascia
+// gialla «Guardi in TV? · Allinea» (variante B), chiudibile. Il ritardo riparte sempre da 0 (regola del 02.11): si ricorda
+// solo che la domanda per quella sessione e' gia' stata fatta (ftr.tvAsk). Mai fuori sessione, in replay o demo.
+const TVA = {key: '', now: false, x: false};
+const tvKey = () => { const si = ST.SessionInfo || {}; return (si.StartDate || '') + '|' + (si.Name || ''); };
+function tvCan(){
+  return !DEMO && !!ST.SessionInfo && isLive() && !/^(Finalised|Ends)$/i.test(curStatus()) && !queue.some(q => q[1] === '__full__') && !!RAW.type;
+}
+function tvTitle(){ const si = ST.SessionInfo || {}, nm = String(si.Name || ''), ty = String(si.Type || RAW.type || '');
+  return /sprint/i.test(nm) && ty === 'Race' ? sT('tvSprint') : ty === 'Race' ? sT('tvRace') : /qualif/i.test(ty + nm) ? sT('tvQ') : sT('tvP'); }
+function tvFirstHtml(){
+  const race = RAW.type === 'Race', st = startT(), s = curStatus();
+  let h = `<div class="grab"></div><div class="tvK">${esc(sT('tvK'))}</div><div class="tvH"><span aria-hidden="true">📺</span><span>${esc(tvTitle())}</span></div><p class="tvT">${sT('tvTxt')}</p>`;
+  if(race && (st == null || s === 'Inactive' || s === 'Aborted')) h += `<h4>${esc(sT('tvStartH'))}</h4><button class="dgo yel" data-al2="1">${esc(t('alArmB'))}</button>`;
+  else if(race){
+    const laps = lapChoices(), shown = +((ST.LapCount || {}).CurrentLap) || 0;
+    if(!laps.includes(dSel)) dSel = laps.includes(shown) ? shown : laps[0] ?? null;
+    if(dSel != null) h += `<h4>${esc(sT('tvTvH'))}</h4><p class="dq">${esc(t('alLapQ'))}</p><div class="dchips">${laps.map(n => `<button data-lap="${n}" class="${n === dSel ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <button class="dgo blue" data-al="lap">${esc(t('alLapB'))}<small>${esc(t('alLapS').replace('{N}', dSel + 1))}</small></button>`;
+  } else {
+    const dl = ST.DriverList || {}, tla = n => (dl[n] && dl[n].Tla) || n, ql = RAW.ql.filter(e => e.v).slice(0, 10);
+    if(dSelQ && !ql.includes(dSelQ)) dSelQ = null;
+    h += `<h4>${esc(sT('tvTvH'))}</h4>`;
+    if(!ql.length) h += `<p class="dnone">${esc(sT('tvNoLap'))}</p>`;   // senza −1/+1 qui: i piloti compaiono appena chiudono un giro
+    else h += `<p class="dq">${esc(t('alDrvQ'))}</p><div class="dchips">${ql.map((e, i) => `<button data-ql="${i}" class="${e === dSelQ ? 'on' : ''}">${esc(tla(e.n))}<small class="tn">${esc(e.v)}</small></button>`).join('')}</div>
+      <button class="dgo blue" data-al="drv"${dSelQ ? '' : ' disabled style="opacity:.45"'}>${esc(dSelQ ? t('alDrvB').replace('{NAME}', tla(dSelQ.n)) : t('alDrvPick'))}${dSelQ ? `<small class="tn">${esc(dSelQ.v)}</small>` : ''}</button>`;
+    $('#dBox')._ql = ql;
+  }
+  if(dMsg) h += `<div class="dmsg${dOk ? ' ok' : ''}">${esc(dMsg)}</div>`;
+  return h + `<button class="tvNo" data-tvno="1">${esc(sT('tvNo'))}</button><p class="tvF">${esc(sT('tvFoot'))}</p>`;
+}
+function tvTick(){
+  const band = $('#tvBand'); if(!band) return;
+  let on = false;
+  if(tvCan()){
+    const k = tvKey();
+    if(k !== TVA.key){ TVA.key = k; TVA.now = false; TVA.x = false;
+      if(store.get('ftr.tvAsk', '') !== k){ store.set('ftr.tvAsk', k); TVA.now = true; if(!dOpen){ dSel = null; dSelQ = null; dShow('first'); eseEv('tvdelay_ask'); } } }
+    on = !TVA.now && !TVA.x && delay === 0 && !dOpen && !alArm && alHeld == null && !$('#preBand').classList.contains('on');
+  } else if(dOpen && dMode === 'first') dHide();
+  if(on && !band._h){ band._h = 1; band.innerHTML = `<span class="ic" aria-hidden="true">📺</span><span class="tx"><b class="h">${esc(sT('tvBandH'))}</b>${sT('tvBandT')}</span><button class="go" data-tvgo="1">${esc(sT('tvBandB'))}</button><button class="x" data-tvx="1" aria-label="×">×</button>`; band.dataset.l = LANG; }
+  if(on && band.dataset.l !== LANG) band._h = 0;
+  band.classList.toggle('on', on);
+}
+function tvInit(){
+  $('#preBand').insertAdjacentHTML('afterend', '<div id="tvBand" role="status"></div>');
+  document.addEventListener('pointerdown', e => { if(dMode === 'first' && e.target.closest('#dSh [data-al],#dSh [data-al2]')) dMode = ''; }, true);   // dopo il tocco: il pannello solito con l'esito
+  document.addEventListener('click', e => {
+    if(e.target.closest('[data-tvno]')){ viaLive(); dHide(); return; }
+    if(e.target.closest('[data-tvgo]')){ dShow(''); return; }
+    if(e.target.closest('[data-tvx]')){ TVA.x = true; tvTick(); }
+  });
+  setInterval(() => safe('tv', tvTick), 1000);
+}
+
 if(ESE_ON) safe('ese', eseInit);
+if(ESE_ON) safe('tv', tvInit);
 
 texts(); showDelay(); render();
 if(DEMO){ startDemo(); $$('[data-d]').forEach(b => { const st = b.closest('.set'); if(st) st.style.display='none'; }); }
