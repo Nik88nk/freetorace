@@ -46,12 +46,17 @@ footer{color:var(--dim2);font-size:13px;padding:26px 0 40px;border-top:1px solid
 const T = {
 en: `
 <h1>Privacy and safety</h1>
-<p class="lead">Free to Race needs no account and collects no personal data. Here is exactly what it connects to and what it keeps on your computer.</p>
+<p class="lead">Free to Race needs no account and collects no personal data. Here is exactly what it connects to and what it keeps on your computer. If you turn on notifications, see below.</p>
 <div class="card"><h2>What it collects: no personal data</h2>
 <p><span class="ok">✓</span>No account, no sign-in, no email.</p>
 <p><span class="ok">✓</span>No advertising, no cookies, no tracking in the program, in the phone app or on this site.</p>
 <p><span class="ok">✓</span>This site and the phone app count visits with <b>GoatCounter</b>, without cookies and without keeping your IP address: only how many times a page is opened or a download button is pressed, and from which site people arrive. The program on your PC counts nothing.</p>
 <p><span class="ok">✓</span>Your settings (language, TV delay) stay on your device.</p></div>
+<div class="card"><h2>Notifications (only if you turn them on)</h2>
+<p><span class="ok">✓</span>App notifications are off until you ask for them. If you turn them on, your phone gives us an <b>anonymous code</b> from its notification service (Google, Apple, Mozilla or Microsoft), used only to send the alerts. With the code we keep your language, time zone (to show the right time) and your choices (which sessions, 15 minutes before, results with or without names).</p>
+<p><span class="ok">✓</span>No name, email, IP address or location. The code does not say who you are and we use it for nothing else.</p>
+<p><span class="ok">✓</span>When you turn notifications off in the app the code is deleted at once; if you turn them off in the phone settings, it is deleted the first time an alert cannot be delivered.</p>
+<p><span class="ok">✓</span>The code is stored on Cloudflare (push.free-to-race.com) on behalf of Free to Race. The message travels encrypted through your phone’s notification service, which cannot read it.</p></div>
 <div class="card"><h2>What it connects to</h2>
 <ul>
 <li><b>F1 live timing</b> (livetiming.formula1.com): the public timing feed, the same one the official live timing uses. Read only.</li>
@@ -59,6 +64,7 @@ en: `
 <li><b>Jolpica</b> (api.jolpi.ca): the season calendar and standings.</li>
 <li><b>free-to-race.com</b>: track drawings and map calibrations.</li>
 <li><b>GitHub</b>, at most every 6 hours: “is there a newer version?”. Nothing about you is sent.</li>
+<li><b>push.free-to-race.com</b>, only if you turn on notifications: stores the anonymous code and your choices.</li>
 <li>This site and the phone app load their font from <b>Google Fonts</b> and send the visit count to <b>GoatCounter</b> (goatcounter.com).</li>
 </ul>
 <p>Like any website, these services see the usual technical details of a connection (such as your IP address). Free to Race adds nothing to it.</p></div>
@@ -76,12 +82,17 @@ en: `
 <footer>Unofficial fan project, not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.</footer>`,
 it: `
 <h1>Privacy e sicurezza</h1>
-<p class="lead">Free to Race non chiede account e non raccoglie dati personali. Ecco esattamente a cosa si collega e cosa tiene sul tuo computer.</p>
+<p class="lead">Free to Race non chiede account e non raccoglie dati personali. Ecco esattamente a cosa si collega e cosa tiene sul tuo computer. Se attivi le notifiche, vedi sotto.</p>
 <div class="card"><h2>Cosa raccoglie: nessun dato personale</h2>
 <p><span class="ok">✓</span>Niente account, niente accesso, niente email.</p>
 <p><span class="ok">✓</span>Niente pubblicità, cookie o tracciamento: né nel programma, né nell’app per il telefono, né su questo sito.</p>
 <p><span class="ok">✓</span>Il sito e l’app per il telefono contano le visite con <b>GoatCounter</b>, senza cookie e senza conservare l’indirizzo IP: solo quante volte si apre una pagina o si preme un pulsante di download, e da quale sito si arriva. Il programma sul PC non conta nulla.</p>
 <p><span class="ok">✓</span>Le tue impostazioni (lingua, ritardo per la TV) restano sul tuo dispositivo.</p></div>
+<div class="card"><h2>Notifiche (solo se le attivi)</h2>
+<p><span class="ok">✓</span>Le notifiche dell’app sono spente finché non le chiedi tu. Se le attivi, il telefono ci dà un <b>codice anonimo</b> del suo servizio di notifiche (Google, Apple, Mozilla o Microsoft): serve solo a mandare gli avvisi. Insieme al codice teniamo la lingua, il fuso orario (per scrivere l’ora giusta) e le tue scelte (quali sessioni, 15 minuti prima, risultati con o senza nomi).</p>
+<p><span class="ok">✓</span>Niente nome, email, indirizzo IP o posizione. Il codice non dice chi sei e non lo usiamo per altro.</p>
+<p><span class="ok">✓</span>Quando spegni le notifiche dall’app il codice viene cancellato subito; se le spegni dalle impostazioni del telefono, viene cancellato al primo avviso che non arriva.</p>
+<p><span class="ok">✓</span>Il codice sta su Cloudflare (push.free-to-race.com), che lo conserva per conto di Free to Race. Il messaggio passa cifrato dal servizio di notifiche del tuo telefono, che non può leggerlo.</p></div>
 <div class="card"><h2>A cosa si collega</h2>
 <ul>
 <li><b>Cronometraggio F1</b> (livetiming.formula1.com): il flusso pubblico dei tempi, lo stesso del live timing ufficiale. Solo in lettura.</li>
@@ -89,6 +100,7 @@ it: `
 <li><b>Jolpica</b> (api.jolpi.ca): calendario e classifiche della stagione.</li>
 <li><b>free-to-race.com</b>: disegni delle piste e tarature della mappa.</li>
 <li><b>GitHub</b>, al massimo ogni 6 ore: «c’è una versione nuova?». Non viene inviato nulla su di te.</li>
+<li><b>push.free-to-race.com</b>, solo se attivi le notifiche: registra il codice anonimo e le tue scelte.</li>
 <li>Questo sito e l’app per il telefono caricano il carattere da <b>Google Fonts</b> e mandano il conteggio delle visite a <b>GoatCounter</b> (goatcounter.com).</li>
 </ul>
 <p>Come per qualsiasi sito, questi servizi vedono i normali dati tecnici di un collegamento (per esempio l’indirizzo IP). Free to Race non aggiunge nulla.</p></div>

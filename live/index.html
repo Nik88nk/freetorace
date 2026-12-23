@@ -594,7 +594,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261223-220400';
+const BUILD = '20261223-224024';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -3174,14 +3174,14 @@ else if(INSTALL_ASK) $('#instBar').classList.add('on');   // 04.11: in apertura 
 // CC BY-NC-SA 4.0): punteggi di altre epoche e arrivo di una gara cambiato (maniglia o frecce ▲▼). Niente server, niente
 // finestre iniziali. Fuori stagione prende il posto di «Direzione gara» nella barra e ha una card sopra il Mondiale.
 // Stagione, E se…? e ritardo TV all'apertura sono per tutti; ?ese=0 li spegne (e ricorda la scelta), ?ese=1 li riaccende.
-// Le notifiche (A.2) restano dietro la bandiera loro finche' il server non e' online: ?push=1 (o ?ese=1) le accende, ?push=0 le spegne.
+// Notifiche (A.2): per tutti, server online dal 23.12.2026; ?push=0 le nasconde (e ricorda la scelta), ?push=1 le riaccende.
 const [ESE_ON, PUSH_ON] = (() => { const q = new URLSearchParams(location.search), e = q.get('ese'), p = q.get('push');
   try{ const ls = localStorage;
     if(e === '1' || e === '0') ls.setItem('ftr.ese', e);
     if(p === '1' || p === '0') ls.setItem('ftr.push', p);
     const on = ls.getItem('ftr.ese') !== '0', ps = ls.getItem('ftr.push');
-    return [on, on && (ps === '1' || (ps !== '0' && ls.getItem('ftr.ese') === '1'))]; }
-  catch(x){ return [e !== '0', e !== '0' && (p === '1' || e === '1')]; } })();
+    return [on, on && ps !== '0']; }
+  catch(x){ return [e !== '0', e !== '0' && p !== '0']; } })();
 const ESE_T = {
  it:{tab:'E se…?', k:'Fuori stagione · Mondiale {y}', h:'E se…?', intro:'Rigioca il Mondiale {y} con regole e arrivi diversi. È un gioco: i risultati veri non cambiano.',
   epH:'Punteggi di altre epoche', epS0:'Sei sistemi di punti, dal 1981 a oggi.', epS:'Con i punti {s} <b>{a}</b> passa davanti a <b>{b}</b>.', epSC:'Con i punti {s} <b>{a}</b> sarebbe campione.',
