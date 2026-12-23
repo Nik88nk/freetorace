@@ -594,7 +594,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261219-012924';
+const BUILD = '20261223-220400';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -3783,7 +3783,7 @@ function sChartTap(e){
   const i = Math.max(0, Math.min(ng - 1, Math.round((px - a) / ((b - a) / Math.max(1, ng - 1)))));
   STG.tip = STG.tip === i + 1 && e.type === 'click' ? STG.tip : i + 1; sChart(); sEv('season_chart_tap');
 }
-// motore o curva (analisi f2r-dati dell'11.11.2026, ferma al GP del Messico)
+// motore o curva (analisi f2r-dati: data e ultima gara nel file; l'avviso «dati fermi» compare solo se mancano gare)
 function sAutoHtml(){
   const A = ESE.d.numeri.auto, y = ESE.d.anno, M = 13, pos = v => 50 + 50 * Math.max(-M, Math.min(M, v)) / M;
   if(!STG.at) STG.at = A.squadre[0].t;
@@ -3793,7 +3793,7 @@ function sAutoHtml(){
   const tab = `<div class="sBars"><div class="br h"><span class="n">${sT('aTeam')}</span><span>${sT('aVmax')}<br>${sT('aKmh')}</span><span>${sT('aFast')}<br>${sT('aKmh')}</span></div>${rows}</div>`;
   const g0 = sGare()[0], rf = A.r_fino, k = sGare().length - rf;
   const how = sHow(sT('howA', {n: A.n_max, a: esc(gpName(g0.nome)), b: esc(sGp(rf)), d: new Date(A.generato + 'T12:00:00Z').toLocaleDateString(sLoc(), {day: 'numeric', month: 'long', year: 'numeric'})})
-    + ' <b class="stop">' + sT('stopA', {gp: esc(sGp(rf)), r: rf, k}) + '</b> ' + sT('tapA'));
+    + (k > 0 ? ' <b class="stop">' + sT('stopA', {gp: esc(sGp(rf)), r: rf, k}) + '</b> ' : ' ') + sT('tapA'));
   return sHead(sT('autoC', {y}), true, sT('autoK')) + `<div class="sG sGa"><div>${tab}${how}</div><div>${sAutoDet(STG.at)}</div></div>` + sFoot(true);
 }
 function sAutoDet(t){
