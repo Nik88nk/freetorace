@@ -595,7 +595,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261223-224755';
+const BUILD = '20261223-232349';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -4039,7 +4039,7 @@ const PUSH_KEY = 'BKdZRZWpHumA0MWlVHoG2Jk4Ls5zTPHmkGvcKaz3st0K8Py5cAYiUv9siJoVFr
 const N_T = {
   it: {h: 'Notifiche', nuovo: 'Nuovo', intro: 'Un avviso quando parte una sessione e quando ci sono i risultati. Niente pubblicità, niente account.',
     li1: 'Gara, Sprint e qualifiche (le libere le aggiungi tu)', li2: 'Risultati senza spoiler: nessun nome nell’avviso',
-    go: '🔔 Attiva le notifiche', busy: 'Un attimo…', start: 'Quando inizia una sessione', startS: 'Un tocco apre i tempi in diretta',
+    go: '🔔 Attiva le notifiche', busy: 'Un attimo…', perm:'Il telefono ti sta chiedendo il permesso: tocca «Consenti». Se non vedi la domanda, tocca la campanella o il lucchetto vicino all’indirizzo.', permNo:'Manca il permesso del telefono. Tocca il lucchetto (o l’icona a sinistra dell’indirizzo) › Autorizzazioni › Notifiche › Consenti, poi riprova. Controlla anche che le notifiche di Chrome siano accese nelle impostazioni di Android.', slow:'Il servizio di notifiche del telefono non ha risposto (Google Play Services). Controlla la connessione, togli risparmio dati o VPN e riprova.', start: 'Quando inizia una sessione', startS: 'Un tocco apre i tempi in diretta',
     b15: 'Anche 15 minuti prima', res: 'Quando ci sono i risultati', nospo: 'Senza spoiler', nospoS: '«Risultati pronti», nessun nome',
     top3: 'Con i primi tre', top3S: 'Pole o vincitore nel testo',
     ses: {race: 'Gara', sprint: 'Sprint', qualifying: 'Qualifica', sprint_qualifying: 'Qualifica Sprint', practice: 'Libere'},
@@ -4062,7 +4062,7 @@ const N_T = {
     shFoot: 'Dopo il «sì» il telefono chiede il permesso. Si cambia da Impostazioni › Notifiche.'},
   en: {h: 'Notifications', nuovo: 'New', intro: 'An alert when a session starts and when the results are in. No ads, no account.',
     li1: 'Race, Sprint and qualifying (add practice if you like)', li2: 'Spoiler-free results: no names in the alert',
-    go: '🔔 Turn on notifications', busy: 'One moment…', start: 'When a session starts', startS: 'One tap opens live timing',
+    go: '🔔 Turn on notifications', busy: 'One moment…', perm:'Your phone is asking for permission: tap “Allow”. If you do not see the question, tap the bell or the padlock next to the address.', permNo:'The phone permission is missing. Tap the padlock (or the icon left of the address) › Permissions › Notifications › Allow, then try again. Also check that Chrome notifications are on in the Android settings.', slow:'The phone’s notification service did not answer (Google Play Services). Check the connection, turn off data saver or VPN and try again.', start: 'When a session starts', startS: 'One tap opens live timing',
     b15: 'Also 15 minutes before', res: 'When the results are in', nospo: 'Spoiler-free', nospoS: '“Results ready”, no names',
     top3: 'With the top three', top3S: 'Pole sitter or winner in the text',
     ses: {race: 'Race', sprint: 'Sprint', qualifying: 'Qualifying', sprint_qualifying: 'Sprint Qualifying', practice: 'Practice'},
@@ -4137,6 +4137,7 @@ async function nSync(quiet){
 }
 const nPending = () => NP.on && store.get('ftr.pushSent', '') !== JSON.stringify(nData());
 function nLater(){ clearTimeout(NP.tm); NP.tm = setTimeout(() => nSync(false), 600); }
+const nMax = (p, ms, stop) => Promise.race([p, new Promise((_, no) => setTimeout(() => no({nStop: stop}), ms))]);
 async function nOn(){
   if(NP.busy) return;
   if(nCap() !== 'ok'){ nDraw(); return; }
@@ -4144,10 +4145,18 @@ async function nOn(){
   NP.busy = true; NP.msg = ''; nDraw();
   let sub = null;
   try{
-    const reg = NP.reg || await navigator.serviceWorker.ready; NP.reg = reg;
-    sub = await reg.pushManager.getSubscription();
-    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: nKeyBytes(NP.key || PUSH_KEY)});
-  }catch(e){ NP.busy = false; NP.msg = Notification.permission === 'denied' ? '' : 'fail'; NP.err = String(e && e.name || e); nDraw(); return; }
+    // 23.12 (telefono di Nikita: «Un momento…» per sempre): ogni passo ha un tempo massimo e un messaggio suo
+    if(Notification.permission === 'default'){ NP.msg = 'perm'; nDraw();
+      const a = await nMax(Notification.requestPermission(), 40e3, 'perm');
+      if(a !== 'granted'){ NP.busy = false; NP.msg = a === 'denied' ? '' : 'permNo'; nDraw(); return; }
+      NP.msg = ''; nDraw(); }
+    let reg = NP.reg;
+    if(!reg){ navigator.serviceWorker.register('sw.js').catch(() => {}); reg = await nMax(navigator.serviceWorker.ready, 12e3, 'sw'); }
+    NP.reg = reg;
+    sub = await nMax(reg.pushManager.getSubscription(), 8e3, 'sub');
+    if(!sub) sub = await nMax(reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: nKeyBytes(NP.key || PUSH_KEY)}), 25e3, 'push');
+  }catch(e){ NP.busy = false; if(e && e.nStop){ NP.msg = e.nStop === 'perm' ? 'permNo' : e.nStop === 'push' ? 'slow' : 'fail'; NP.err = 'timeout-' + e.nStop; nDraw(); return; }
+    NP.msg = Notification.permission === 'denied' ? '' : 'fail'; NP.err = String(e && e.name || e); nDraw(); return; }
   const r = await nFetch('/v1/subscribe', nBody(sub));
   NP.busy = false;
   if(!r.ok){ try{ await sub.unsubscribe(); }catch(e){} NP.sub = null; if(r.net) NP.srv = false; NP.msg = r.net ? 'downOn' : 'fail'; NP.err = r.j.error || String(r.status); nDraw(); return; }
