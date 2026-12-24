@@ -595,7 +595,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261224-082840';
+const BUILD = '20261224-084126';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -4159,7 +4159,9 @@ async function nOn(){
     if(!reg){ navigator.serviceWorker.register('sw.js').catch(() => {}); reg = await nMax(navigator.serviceWorker.ready, 12e3, 'sw'); }
     NP.reg = reg;
     sub = await nMax(reg.pushManager.getSubscription(), 8e3, 'sub');
-    if(!sub) sub = await nMax(reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: nKeyBytes(NP.key || PUSH_KEY)}), 25e3, 'push');
+    const iscr = () => nMax(reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: nKeyBytes(NP.key || PUSH_KEY)}), 25e3, 'push');
+    // il primo tentativo puo' fallire con AbortError subito dopo il permesso (visto su Android il 24.12): se ne fa un secondo
+    if(!sub) sub = await iscr().catch(e => e && e.name === 'AbortError' ? new Promise(r => setTimeout(r, 3000)).then(iscr) : Promise.reject(e));
   }catch(e){ NP.busy = false; if(e && e.nStop){ NP.msg = e.nStop === 'perm' ? nPermNo() : e.nStop === 'push' ? 'slow' : 'fail'; NP.err = 'timeout-' + e.nStop; nDraw(); return; }
     NP.msg = Notification.permission === 'denied' ? '' : 'fail'; NP.err = String(e && e.name || e); nDraw(); return; }
   const r = await nFetch('/v1/subscribe', nBody(sub));
