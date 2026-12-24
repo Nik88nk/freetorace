@@ -595,7 +595,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261223-232349';
+const BUILD = '20261224-082840';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -4039,7 +4039,7 @@ const PUSH_KEY = 'BKdZRZWpHumA0MWlVHoG2Jk4Ls5zTPHmkGvcKaz3st0K8Py5cAYiUv9siJoVFr
 const N_T = {
   it: {h: 'Notifiche', nuovo: 'Nuovo', intro: 'Un avviso quando parte una sessione e quando ci sono i risultati. Niente pubblicità, niente account.',
     li1: 'Gara, Sprint e qualifiche (le libere le aggiungi tu)', li2: 'Risultati senza spoiler: nessun nome nell’avviso',
-    go: '🔔 Attiva le notifiche', busy: 'Un attimo…', perm:'Il telefono ti sta chiedendo il permesso: tocca «Consenti». Se non vedi la domanda, tocca la campanella o il lucchetto vicino all’indirizzo.', permNo:'Manca il permesso del telefono. Tocca il lucchetto (o l’icona a sinistra dell’indirizzo) › Autorizzazioni › Notifiche › Consenti, poi riprova. Controlla anche che le notifiche di Chrome siano accese nelle impostazioni di Android.', slow:'Il servizio di notifiche del telefono non ha risposto (Google Play Services). Controlla la connessione, togli risparmio dati o VPN e riprova.', start: 'Quando inizia una sessione', startS: 'Un tocco apre i tempi in diretta',
+    go: '🔔 Attiva le notifiche', busy: 'Un attimo…', perm:'Il telefono ti sta chiedendo il permesso: tocca «Consenti». Se non la vedi, in Chrome tocca la campanella o il lucchetto vicino all’indirizzo.', permNo:'Manca il permesso del telefono. Tocca il lucchetto (o l’icona a sinistra dell’indirizzo) › Autorizzazioni › Notifiche › Consenti, poi riprova. Controlla anche che le notifiche di Chrome siano accese nelle impostazioni di Android.', permApp:'Manca il permesso del telefono. Tieni premuta l’icona di Free to Race › Informazioni app › Notifiche › Consenti, poi riapri l’app e riprova.', slow:'Il servizio di notifiche del telefono non ha risposto (Google Play Services). Controlla la connessione, togli risparmio dati o VPN e riprova.', start: 'Quando inizia una sessione', startS: 'Un tocco apre i tempi in diretta',
     b15: 'Anche 15 minuti prima', res: 'Quando ci sono i risultati', nospo: 'Senza spoiler', nospoS: '«Risultati pronti», nessun nome',
     top3: 'Con i primi tre', top3S: 'Pole o vincitore nel testo',
     ses: {race: 'Gara', sprint: 'Sprint', qualifying: 'Qualifica', sprint_qualifying: 'Qualifica Sprint', practice: 'Libere'},
@@ -4057,12 +4057,12 @@ const N_T = {
     iosBtn: 'Aggiungi alla schermata Home', inapp: 'Questo browser interno non riceve notifiche: apri free-to-race.com/live in Chrome o Safari.',
     no: 'Questo browser non riceve notifiche web. Prova con Chrome, Edge, Firefox o Safari aggiornati.',
     denied: 'Le notifiche per free-to-race.com sono bloccate. Riattivale dalle impostazioni del browser o del telefono, poi torna qui.',
-    twa: 'Nell’app di Google Play le notifiche non sono ancora abilitate. Intanto puoi attivarle aprendo free-to-race.com/live in Chrome.',
+    twa: 'Per ricevere le notifiche nell’app di Google Play serve la versione 1.0.4, in arrivo: aggiornala dal Play Store appena esce.',
     bell: '🔔 Avvisami quando inizia', shH: 'Ti avvisiamo quando inizia?', shYes: 'Sì, avvisami', shNo: 'Non ora',
     shFoot: 'Dopo il «sì» il telefono chiede il permesso. Si cambia da Impostazioni › Notifiche.'},
   en: {h: 'Notifications', nuovo: 'New', intro: 'An alert when a session starts and when the results are in. No ads, no account.',
     li1: 'Race, Sprint and qualifying (add practice if you like)', li2: 'Spoiler-free results: no names in the alert',
-    go: '🔔 Turn on notifications', busy: 'One moment…', perm:'Your phone is asking for permission: tap “Allow”. If you do not see the question, tap the bell or the padlock next to the address.', permNo:'The phone permission is missing. Tap the padlock (or the icon left of the address) › Permissions › Notifications › Allow, then try again. Also check that Chrome notifications are on in the Android settings.', slow:'The phone’s notification service did not answer (Google Play Services). Check the connection, turn off data saver or VPN and try again.', start: 'When a session starts', startS: 'One tap opens live timing',
+    go: '🔔 Turn on notifications', busy: 'One moment…', perm:'Your phone is asking for permission: tap “Allow”. If you do not see it, in Chrome tap the bell or the padlock next to the address.', permNo:'The phone permission is missing. Tap the padlock (or the icon left of the address) › Permissions › Notifications › Allow, then try again. Also check that Chrome notifications are on in the Android settings.', permApp:'The phone permission is missing. Press and hold the Free to Race icon › App info › Notifications › Allow, then reopen the app and try again.', slow:'The phone’s notification service did not answer (Google Play Services). Check the connection, turn off data saver or VPN and try again.', start: 'When a session starts', startS: 'One tap opens live timing',
     b15: 'Also 15 minutes before', res: 'When the results are in', nospo: 'Spoiler-free', nospoS: '“Results ready”, no names',
     top3: 'With the top three', top3S: 'Pole sitter or winner in the text',
     ses: {race: 'Race', sprint: 'Sprint', qualifying: 'Qualifying', sprint_qualifying: 'Sprint Qualifying', practice: 'Practice'},
@@ -4080,7 +4080,7 @@ const N_T = {
     iosBtn: 'Add to Home Screen', inapp: 'This in-app browser cannot receive notifications: open free-to-race.com/live in Chrome or Safari.',
     no: 'This browser cannot receive web notifications. Try an up-to-date Chrome, Edge, Firefox or Safari.',
     denied: 'Notifications for free-to-race.com are blocked. Allow them in your browser or phone settings, then come back here.',
-    twa: 'Notifications are not enabled in the Google Play app yet. Meanwhile you can turn them on by opening free-to-race.com/live in Chrome.',
+    twa: 'To get notifications in the Google Play app you need version 1.0.4, coming soon: update it from the Play Store when it is out.',
     bell: '🔔 Notify me when it starts', shH: 'Shall we tell you when it starts?', shYes: 'Yes, notify me', shNo: 'Not now',
     shFoot: 'After “yes” your phone asks for permission. You can change it in Settings › Notifications.'}};
 const nT = (k, o) => { let s = N_T[LANG][k]; if(s == null) s = N_T.en[k] ?? k; if(o && typeof s === 'string') for(const x in o) s = s.split('{' + x + '}').join(o[x]); return s; };
@@ -4090,13 +4090,18 @@ const NP = {prefs: null, on: store.get('ftr.pushOn', '') === '1', reg: null, sub
 function nPrefs(){ let p = {}; try{ p = JSON.parse(store.get('ftr.pushPrefs', '{}')) || {}; }catch(e){}
   const o = {}; for(const k in N_DEF) o[k] = typeof p[k] === 'boolean' ? p[k] : N_DEF[k]; return o; }
 const nTz = () => { try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){ return ''; } };
-const nTwa = () => store.get('ftr.twa', '') === '1';
+// app di Google Play: vale solo per questa finestra (Chrome ha la stessa memoria del sito). Fino alla 1.0.3 (versionCode 4) non puo'
+// chiedere il permesso; dalla 1.0.4 l'indirizzo d'avvio porta av=5
+const nTwa = () => { try{ return +sessionStorage.getItem('ftr.twa') || 0; }catch(e){ return 0; } };
+const nTwaOld = () => nTwa() > 0 && nTwa() < 5;
+const nPermNo = () => nTwaOld() ? 'twa' : nTwa() || STANDALONE ? 'permApp' : 'permNo';
 function nCap(){
   if(INAPP) return 'inapp';
   const ok = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   if(IOS && !STANDALONE && !ok) return 'ios';
   if(!ok) return IOS ? 'ios' : 'no';
-  if(Notification.permission === 'denied') return nTwa() ? 'twa' : 'denied';
+  if(nTwaOld() && Notification.permission !== 'granted') return 'twa';
+  if(Notification.permission === 'denied') return nTwa() || STANDALONE ? 'permApp' : 'denied';
   return 'ok';
 }
 function nKeyBytes(k){ const s = atob(k.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - k.length % 4) % 4)); return Uint8Array.from(s, c => c.charCodeAt(0)); }
@@ -4148,14 +4153,14 @@ async function nOn(){
     // 23.12 (telefono di Nikita: «Un momento…» per sempre): ogni passo ha un tempo massimo e un messaggio suo
     if(Notification.permission === 'default'){ NP.msg = 'perm'; nDraw();
       const a = await nMax(Notification.requestPermission(), 40e3, 'perm');
-      if(a !== 'granted'){ NP.busy = false; NP.msg = a === 'denied' ? '' : 'permNo'; nDraw(); return; }
+      if(a !== 'granted'){ NP.busy = false; NP.msg = a === 'denied' ? '' : nPermNo(); nDraw(); return; }
       NP.msg = ''; nDraw(); }
     let reg = NP.reg;
     if(!reg){ navigator.serviceWorker.register('sw.js').catch(() => {}); reg = await nMax(navigator.serviceWorker.ready, 12e3, 'sw'); }
     NP.reg = reg;
     sub = await nMax(reg.pushManager.getSubscription(), 8e3, 'sub');
     if(!sub) sub = await nMax(reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: nKeyBytes(NP.key || PUSH_KEY)}), 25e3, 'push');
-  }catch(e){ NP.busy = false; if(e && e.nStop){ NP.msg = e.nStop === 'perm' ? 'permNo' : e.nStop === 'push' ? 'slow' : 'fail'; NP.err = 'timeout-' + e.nStop; nDraw(); return; }
+  }catch(e){ NP.busy = false; if(e && e.nStop){ NP.msg = e.nStop === 'perm' ? nPermNo() : e.nStop === 'push' ? 'slow' : 'fail'; NP.err = 'timeout-' + e.nStop; nDraw(); return; }
     NP.msg = Notification.permission === 'denied' ? '' : 'fail'; NP.err = String(e && e.name || e); nDraw(); return; }
   const r = await nFetch('/v1/subscribe', nBody(sub));
   NP.busy = false;
@@ -4267,7 +4272,7 @@ function nOpen(type){   // tocco sulla notifica: Tempi; su «Iniziata» la doman
 }
 function pushInit(){
   const q = new URLSearchParams(location.search);
-  if(q.get('src') === 'android') store.set('ftr.twa', '1');
+  if(q.get('src') === 'android' || /^android-app:\/\/com\.freetorace\.app/.test(document.referrer)) try{ sessionStorage.setItem('ftr.twa', String(+q.get('av') || nTwa() || 1)); }catch(e){}
   if(q.has('n')){ const n = q.get('n'); q.delete('n'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
     eseEv('push_tap', n); if(n === 'start') store.set('ftr.tvAsk', ''); }   // aperta dalla notifica d'inizio: la domanda sul ritardo TV
   NP.prefs = nPrefs();
