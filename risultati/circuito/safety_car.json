@@ -1,13 +1,103 @@
 {
  "fonte": "OpenF1 race_control",
- "creato": "2026-11-10T21:01:11+00:00",
- "calendario": 2026,
+ "creato": "2026-12-25T09:05:23+00:00",
+ "calendario": 2027,
  "anni": [
   2023,
-  2025
+  2026
  ],
  "nota": "giro = giro del leader al messaggio di ingresso; fino = giro del messaggio di rientro",
  "circuiti": {
+  "63": {
+   "nome": "Sakhir",
+   "gp": "Bahrain Grand Prix",
+   "sessioni": [
+    {
+     "anno": 2023,
+     "sessione": "Race",
+     "session_key": 7953,
+     "messaggi": 75,
+     "giri_max_messaggi": 57,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 41,
+       "fino": 42
+      }
+     ]
+    },
+    {
+     "anno": 2024,
+     "sessione": "Race",
+     "session_key": 9472,
+     "messaggi": 71,
+     "giri_max_messaggi": 57,
+     "eventi": []
+    },
+    {
+     "anno": 2025,
+     "sessione": "Race",
+     "session_key": 10014,
+     "messaggi": 93,
+     "giri_max_messaggi": 57,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 32,
+       "fino": 35
+      }
+     ]
+    }
+   ]
+  },
+  "149": {
+   "nome": "Jeddah",
+   "gp": "Saudi Arabian Grand Prix",
+   "sessioni": [
+    {
+     "anno": 2023,
+     "sessione": "Race",
+     "session_key": 7779,
+     "messaggi": 58,
+     "giri_max_messaggi": 50,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 18,
+       "fino": 20
+      }
+     ]
+    },
+    {
+     "anno": 2024,
+     "sessione": "Race",
+     "session_key": 9480,
+     "messaggi": 68,
+     "giri_max_messaggi": 50,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 7,
+       "fino": 9
+      }
+     ]
+    },
+    {
+     "anno": 2025,
+     "sessione": "Race",
+     "session_key": 10022,
+     "messaggi": 67,
+     "giri_max_messaggi": 50,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 1,
+       "fino": 3
+      }
+     ]
+    }
+   ]
+  },
   "10": {
    "nome": "Melbourne",
    "gp": "Australian Grand Prix",
@@ -98,6 +188,91 @@
        "fino": 51
       }
      ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11234,
+     "messaggi": 169,
+     "giri_max_messaggi": 58,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 12,
+       "fino": 14
+      },
+      {
+       "tipo": "VSC",
+       "giro": 18,
+       "fino": 20
+      },
+      {
+       "tipo": "VSC",
+       "giro": 34,
+       "fino": 34
+      }
+     ]
+    }
+   ]
+  },
+  "46": {
+   "nome": "Suzuka",
+   "gp": "Japanese Grand Prix",
+   "sessioni": [
+    {
+     "anno": 2023,
+     "sessione": "Race",
+     "session_key": 9173,
+     "messaggi": 73,
+     "giri_max_messaggi": 53,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 1,
+       "fino": 4
+      },
+      {
+       "tipo": "VSC",
+       "giro": 14,
+       "fino": 14
+      }
+     ]
+    },
+    {
+     "anno": 2024,
+     "sessione": "Race",
+     "session_key": 9496,
+     "messaggi": 70,
+     "giri_max_messaggi": 53,
+     "eventi": [
+      {
+       "tipo": "ROSSA",
+       "giro": 1,
+       "fino": null
+      }
+     ]
+    },
+    {
+     "anno": 2025,
+     "sessione": "Race",
+     "session_key": 10006,
+     "messaggi": 25,
+     "giri_max_messaggi": 53,
+     "eventi": []
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11253,
+     "messaggi": 49,
+     "giri_max_messaggi": 53,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 22,
+       "fino": 27
+      }
+     ]
     }
    ]
   },
@@ -152,141 +327,32 @@
      "messaggi": 58,
      "giri_max_messaggi": 56,
      "eventi": []
-    }
-   ]
-  },
-  "46": {
-   "nome": "Suzuka",
-   "gp": "Japanese Grand Prix",
-   "sessioni": [
+    },
     {
-     "anno": 2023,
-     "sessione": "Race",
-     "session_key": 9173,
-     "messaggi": 73,
-     "giri_max_messaggi": 53,
+     "anno": 2026,
+     "sessione": "Sprint",
+     "session_key": 11240,
+     "messaggi": 51,
+     "giri_max_messaggi": 19,
      "eventi": [
       {
        "tipo": "SC",
-       "giro": 1,
-       "fino": 4
-      },
-      {
-       "tipo": "VSC",
-       "giro": 14,
-       "fino": 14
+       "giro": 13,
+       "fino": 16
       }
      ]
     },
     {
-     "anno": 2024,
+     "anno": 2026,
      "sessione": "Race",
-     "session_key": 9496,
-     "messaggi": 70,
-     "giri_max_messaggi": 53,
-     "eventi": [
-      {
-       "tipo": "ROSSA",
-       "giro": 1,
-       "fino": null
-      }
-     ]
-    },
-    {
-     "anno": 2025,
-     "sessione": "Race",
-     "session_key": 10006,
-     "messaggi": 25,
-     "giri_max_messaggi": 53,
-     "eventi": []
-    }
-   ]
-  },
-  "63": {
-   "nome": "Sakhir",
-   "gp": "Bahrain Grand Prix",
-   "sessioni": [
-    {
-     "anno": 2023,
-     "sessione": "Race",
-     "session_key": 7953,
-     "messaggi": 75,
-     "giri_max_messaggi": 57,
-     "eventi": [
-      {
-       "tipo": "VSC",
-       "giro": 41,
-       "fino": 42
-      }
-     ]
-    },
-    {
-     "anno": 2024,
-     "sessione": "Race",
-     "session_key": 9472,
-     "messaggi": 71,
-     "giri_max_messaggi": 57,
-     "eventi": []
-    },
-    {
-     "anno": 2025,
-     "sessione": "Race",
-     "session_key": 10014,
-     "messaggi": 93,
-     "giri_max_messaggi": 57,
+     "session_key": 11245,
+     "messaggi": 88,
+     "giri_max_messaggi": 56,
      "eventi": [
       {
        "tipo": "SC",
-       "giro": 32,
-       "fino": 35
-      }
-     ]
-    }
-   ]
-  },
-  "149": {
-   "nome": "Jeddah",
-   "gp": "Saudi Arabian Grand Prix",
-   "sessioni": [
-    {
-     "anno": 2023,
-     "sessione": "Race",
-     "session_key": 7779,
-     "messaggi": 58,
-     "giri_max_messaggi": 50,
-     "eventi": [
-      {
-       "tipo": "SC",
-       "giro": 18,
-       "fino": 20
-      }
-     ]
-    },
-    {
-     "anno": 2024,
-     "sessione": "Race",
-     "session_key": 9480,
-     "messaggi": 68,
-     "giri_max_messaggi": 50,
-     "eventi": [
-      {
-       "tipo": "SC",
-       "giro": 7,
-       "fino": 9
-      }
-     ]
-    },
-    {
-     "anno": 2025,
-     "sessione": "Race",
-     "session_key": 10022,
-     "messaggi": 67,
-     "giri_max_messaggi": 50,
-     "eventi": [
-      {
-       "tipo": "SC",
-       "giro": 1,
-       "fino": 3
+       "giro": 10,
+       "fino": 13
       }
      ]
     }
@@ -380,6 +446,28 @@
        "fino": 34
       }
      ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Sprint",
+     "session_key": 11275,
+     "messaggi": 84,
+     "giri_max_messaggi": 19,
+     "eventi": []
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11280,
+     "messaggi": 178,
+     "giri_max_messaggi": 57,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 6,
+       "fino": 11
+      }
+     ]
     }
    ]
   },
@@ -438,6 +526,38 @@
        "fino": null
       }
      ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Sprint",
+     "session_key": 11286,
+     "messaggi": 71,
+     "giri_max_messaggi": 23,
+     "eventi": []
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11291,
+     "messaggi": 287,
+     "giri_max_messaggi": 68,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 31,
+       "fino": 32
+      },
+      {
+       "tipo": "VSC",
+       "giro": 46,
+       "fino": 46
+      },
+      {
+       "tipo": "VSC",
+       "giro": 53,
+       "fino": 54
+      }
+     ]
     }
    ]
   },
@@ -480,40 +600,132 @@
        "fino": 4
       }
      ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11299,
+     "messaggi": 269,
+     "giri_max_messaggi": 78,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 60,
+       "fino": 65
+      },
+      {
+       "tipo": "SC",
+       "giro": 66,
+       "fino": 68
+      },
+      {
+       "tipo": "ROSSA",
+       "giro": 68,
+       "fino": null
+      }
+     ]
     }
    ]
   },
-  "15": {
-   "nome": "Catalunya",
-   "gp": "Barcelona Grand Prix",
+  "147": {
+   "nome": "Algarve International Circuit",
+   "gp": "Portuguese Grand Prix",
+   "sessioni": []
+  },
+  "2": {
+   "nome": "Silverstone",
+   "gp": "British Grand Prix",
    "sessioni": [
     {
      "anno": 2023,
      "sessione": "Race",
-     "session_key": 9102,
-     "messaggi": 49,
-     "giri_max_messaggi": 66,
-     "eventi": []
+     "session_key": 9126,
+     "messaggi": 46,
+     "giri_max_messaggi": 52,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 33,
+       "fino": 33
+      },
+      {
+       "tipo": "SC",
+       "giro": 33,
+       "fino": 38
+      }
+     ]
     },
     {
      "anno": 2024,
      "sessione": "Race",
-     "session_key": 9539,
-     "messaggi": 107,
-     "giri_max_messaggi": 66,
+     "session_key": 9558,
+     "messaggi": 110,
+     "giri_max_messaggi": 52,
      "eventi": []
     },
     {
      "anno": 2025,
      "sessione": "Race",
-     "session_key": 9971,
-     "messaggi": 102,
-     "giri_max_messaggi": 66,
+     "session_key": 9947,
+     "messaggi": 158,
+     "giri_max_messaggi": 52,
      "eventi": [
       {
+       "tipo": "VSC",
+       "giro": 2,
+       "fino": 4
+      },
+      {
+       "tipo": "VSC",
+       "giro": 5,
+       "fino": 7
+      },
+      {
        "tipo": "SC",
-       "giro": 55,
-       "fino": 60
+       "giro": 14,
+       "fino": 17
+      },
+      {
+       "tipo": "SC",
+       "giro": 18,
+       "fino": 21
+      }
+     ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Sprint",
+     "session_key": 11321,
+     "messaggi": 95,
+     "giri_max_messaggi": 17,
+     "eventi": []
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11326,
+     "messaggi": 250,
+     "giri_max_messaggi": 52,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 22,
+       "fino": 22
+      },
+      {
+       "tipo": "VSC",
+       "giro": 39,
+       "fino": 39
+      },
+      {
+       "tipo": "SC",
+       "giro": 48,
+       "fino": 51
+      },
+      {
+       "tipo": "SC",
+       "giro": 51,
+       "fino": 52
       }
      ]
     }
@@ -585,66 +797,23 @@
        "fino": 3
       }
      ]
-    }
-   ]
-  },
-  "2": {
-   "nome": "Silverstone",
-   "gp": "British Grand Prix",
-   "sessioni": [
+    },
     {
-     "anno": 2023,
+     "anno": 2026,
      "sessione": "Race",
-     "session_key": 9126,
-     "messaggi": 46,
-     "giri_max_messaggi": 52,
+     "session_key": 11315,
+     "messaggi": 213,
+     "giri_max_messaggi": 71,
      "eventi": [
       {
        "tipo": "VSC",
-       "giro": 33,
-       "fino": 33
-      },
-      {
-       "tipo": "SC",
-       "giro": 33,
-       "fino": 38
-      }
-     ]
-    },
-    {
-     "anno": 2024,
-     "sessione": "Race",
-     "session_key": 9558,
-     "messaggi": 110,
-     "giri_max_messaggi": 52,
-     "eventi": []
-    },
-    {
-     "anno": 2025,
-     "sessione": "Race",
-     "session_key": 9947,
-     "messaggi": 158,
-     "giri_max_messaggi": 52,
-     "eventi": [
-      {
-       "tipo": "VSC",
-       "giro": 2,
-       "fino": 4
+       "giro": 25,
+       "fino": 26
       },
       {
        "tipo": "VSC",
-       "giro": 5,
-       "fino": 7
-      },
-      {
-       "tipo": "SC",
-       "giro": 14,
-       "fino": 17
-      },
-      {
-       "tipo": "SC",
-       "giro": 18,
-       "fino": 21
+       "giro": 52,
+       "fino": 53
       }
      ]
     }
@@ -706,6 +875,30 @@
        "prima_del_via": true
       }
      ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11334,
+     "messaggi": 151,
+     "giri_max_messaggi": 44,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 1,
+       "fino": 4
+      },
+      {
+       "tipo": "VSC",
+       "giro": 18,
+       "fino": 18
+      },
+      {
+       "tipo": "VSC",
+       "giro": 20,
+       "fino": 21
+      }
+     ]
     }
    ]
   },
@@ -736,71 +929,18 @@
      "messaggi": 95,
      "giri_max_messaggi": 70,
      "eventi": []
-    }
-   ]
-  },
-  "55": {
-   "nome": "Zandvoort",
-   "gp": "Dutch Grand Prix",
-   "sessioni": [
-    {
-     "anno": 2023,
-     "sessione": "Race",
-     "session_key": 9149,
-     "messaggi": 78,
-     "giri_max_messaggi": 72,
-     "eventi": [
-      {
-       "tipo": "SC",
-       "giro": 16,
-       "fino": 21
-      },
-      {
-       "tipo": "VSC",
-       "giro": 64,
-       "fino": 64
-      },
-      {
-       "tipo": "ROSSA",
-       "giro": 64,
-       "fino": null
-      }
-     ]
     },
     {
-     "anno": 2024,
+     "anno": 2026,
      "sessione": "Race",
-     "session_key": 9582,
-     "messaggi": 84,
-     "giri_max_messaggi": 72,
-     "eventi": []
-    },
-    {
-     "anno": 2025,
-     "sessione": "Race",
-     "session_key": 9920,
-     "messaggi": 110,
-     "giri_max_messaggi": 72,
+     "session_key": 11342,
+     "messaggi": 81,
+     "giri_max_messaggi": 70,
      "eventi": [
       {
-       "tipo": "SC",
-       "giro": 23,
-       "fino": 26
-      },
-      {
        "tipo": "VSC",
-       "giro": 31,
-       "fino": 32
-      },
-      {
-       "tipo": "SC",
-       "giro": 53,
+       "giro": 56,
        "fino": 57
-      },
-      {
-       "tipo": "SC",
-       "giro": 65,
-       "fino": 68
       }
      ]
     }
@@ -833,13 +973,52 @@
      "messaggi": 73,
      "giri_max_messaggi": 53,
      "eventi": []
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11361,
+     "messaggi": 158,
+     "giri_max_messaggi": 53,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 3,
+       "fino": 3
+      },
+      {
+       "tipo": "ROSSA",
+       "giro": 3,
+       "fino": null
+      },
+      {
+       "tipo": "VSC",
+       "giro": 28,
+       "fino": 29
+      }
+     ]
     }
    ]
   },
   "153": {
    "nome": "Madring",
    "gp": "Spanish Grand Prix",
-   "sessioni": []
+   "sessioni": [
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11369,
+     "messaggi": 185,
+     "giri_max_messaggi": 57,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 14,
+       "fino": 15
+      }
+     ]
+    }
+   ]
   },
   "144": {
    "nome": "Baku",
@@ -905,12 +1084,31 @@
        "fino": 4
       }
      ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11377,
+     "messaggi": 141,
+     "giri_max_messaggi": 51,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 31,
+       "fino": 35
+      },
+      {
+       "tipo": "SC",
+       "giro": 36,
+       "fino": 38
+      }
+     ]
     }
    ]
   },
-  "12": {
-   "nome": "Kuala Lumpur",
-   "gp": "Bahrain Grand Prix",
+  "59": {
+   "nome": "Istanbul",
+   "gp": "Turkish Grand Prix",
    "sessioni": []
   },
   "61": {
@@ -951,6 +1149,39 @@
      "messaggi": 121,
      "giri_max_messaggi": 62,
      "eventi": []
+    },
+    {
+     "anno": 2026,
+     "sessione": "Sprint",
+     "session_key": 11383,
+     "messaggi": 159,
+     "giri_max_messaggi": 20,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 2,
+       "fino": 6
+      }
+     ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11388,
+     "messaggi": 155,
+     "giri_max_messaggi": 62,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 8,
+       "fino": 9
+      },
+      {
+       "tipo": "VSC",
+       "giro": 39,
+       "fino": 40
+      }
+     ]
     }
    ]
   },
@@ -1028,12 +1259,31 @@
        "fino": 8
       }
      ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11396,
+     "messaggi": 173,
+     "giri_max_messaggi": 56,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 2,
+       "fino": 2
+      },
+      {
+       "tipo": "VSC",
+       "giro": 51,
+       "fino": 53
+      }
+     ]
     }
    ]
   },
   "65": {
    "nome": "Mexico City",
-   "gp": "Mexico City Grand Prix",
+   "gp": "Mexican Grand Prix",
    "sessioni": [
     {
      "anno": 2023,
@@ -1084,6 +1334,35 @@
        "tipo": "VSC",
        "giro": 70,
        "fino": 71
+      }
+     ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11404,
+     "messaggi": 169,
+     "giri_max_messaggi": 71,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 7,
+       "fino": 8
+      },
+      {
+       "tipo": "SC",
+       "giro": 44,
+       "fino": 45
+      },
+      {
+       "tipo": "ROSSA",
+       "giro": 45,
+       "fino": null
+      },
+      {
+       "tipo": "SC",
+       "giro": 59,
+       "fino": 62
       }
      ]
     }
@@ -1200,6 +1479,14 @@
        "fino": 8
       }
      ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11412,
+     "messaggi": 212,
+     "giri_max_messaggi": 71,
+     "eventi": []
     }
    ]
   },
@@ -1255,6 +1542,20 @@
        "tipo": "VSC",
        "giro": 16,
        "fino": 16
+      }
+     ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11420,
+     "messaggi": 110,
+     "giri_max_messaggi": 50,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 19,
+       "fino": 25
       }
      ]
     }
@@ -1360,6 +1661,20 @@
        "fino": 10
       }
      ]
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11428,
+     "messaggi": 131,
+     "giri_max_messaggi": 57,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 11,
+       "fino": 12
+      }
+     ]
     }
    ]
   },
@@ -1396,9 +1711,135 @@
      "messaggi": 109,
      "giri_max_messaggi": 58,
      "eventi": []
+    },
+    {
+     "anno": 2026,
+     "sessione": "Race",
+     "session_key": 11436,
+     "messaggi": 163,
+     "giri_max_messaggi": 58,
+     "eventi": [
+      {
+       "tipo": "VSC",
+       "giro": 2,
+       "fino": 2
+      },
+      {
+       "tipo": "VSC",
+       "giro": 38,
+       "fino": 39
+      }
+     ]
     }
    ]
+  },
+  "15": {
+   "nome": "Catalunya",
+   "gp": "Barcelona Grand Prix",
+   "sessioni": [
+    {
+     "anno": 2023,
+     "sessione": "Race",
+     "session_key": 9102,
+     "messaggi": 49,
+     "giri_max_messaggi": 66,
+     "eventi": []
+    },
+    {
+     "anno": 2024,
+     "sessione": "Race",
+     "session_key": 9539,
+     "messaggi": 107,
+     "giri_max_messaggi": 66,
+     "eventi": []
+    },
+    {
+     "anno": 2025,
+     "sessione": "Race",
+     "session_key": 9971,
+     "messaggi": 102,
+     "giri_max_messaggi": 66,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 55,
+       "fino": 60
+      }
+     ]
+    }
+   ]
+  },
+  "55": {
+   "nome": "Zandvoort",
+   "gp": "Dutch Grand Prix",
+   "sessioni": [
+    {
+     "anno": 2023,
+     "sessione": "Race",
+     "session_key": 9149,
+     "messaggi": 78,
+     "giri_max_messaggi": 72,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 16,
+       "fino": 21
+      },
+      {
+       "tipo": "VSC",
+       "giro": 64,
+       "fino": 64
+      },
+      {
+       "tipo": "ROSSA",
+       "giro": 64,
+       "fino": null
+      }
+     ]
+    },
+    {
+     "anno": 2024,
+     "sessione": "Race",
+     "session_key": 9582,
+     "messaggi": 84,
+     "giri_max_messaggi": 72,
+     "eventi": []
+    },
+    {
+     "anno": 2025,
+     "sessione": "Race",
+     "session_key": 9920,
+     "messaggi": 110,
+     "giri_max_messaggi": 72,
+     "eventi": [
+      {
+       "tipo": "SC",
+       "giro": 23,
+       "fino": 26
+      },
+      {
+       "tipo": "VSC",
+       "giro": 31,
+       "fino": 32
+      },
+      {
+       "tipo": "SC",
+       "giro": 53,
+       "fino": 57
+      },
+      {
+       "tipo": "SC",
+       "giro": 65,
+       "fino": 68
+      }
+     ]
+    }
+   ]
+  },
+  "12": {
+   "nome": "Kuala Lumpur",
+   "gp": "Bahrain Grand Prix",
+   "sessioni": []
   }
- },
- "ricalcolato": "2026-11-10T21:03:14+00:00"
+ }
 }
