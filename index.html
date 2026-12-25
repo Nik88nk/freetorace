@@ -471,7 +471,8 @@ const GP = {
   'Emilia Romagna Grand Prix':['Emilia Romagna GP','GP dell’Emilia-Romagna'], 'Azerbaijan Grand Prix':['Azerbaijan GP','GP dell’Azerbaigian'],
   'Singapore Grand Prix':['Singapore GP','GP di Singapore'], 'United States Grand Prix':['United States GP','GP degli Stati Uniti'],
   'Mexico City Grand Prix':['Mexico City GP','GP del Messico'], 'Brazilian Grand Prix':['Brazilian GP','GP del Brasile'], 'São Paulo Grand Prix':['São Paulo GP','GP del Brasile'],
-  'Las Vegas Grand Prix':['Las Vegas GP','GP di Las Vegas'], 'Qatar Grand Prix':['Qatar GP','GP del Qatar'], 'Abu Dhabi Grand Prix':['Abu Dhabi GP','GP di Abu Dhabi']
+  'Las Vegas Grand Prix':['Las Vegas GP','GP di Las Vegas'], 'Qatar Grand Prix':['Qatar GP','GP del Qatar'], 'Abu Dhabi Grand Prix':['Abu Dhabi GP','GP di Abu Dhabi'],
+  'Portuguese Grand Prix':['Portuguese GP','GP del Portogallo'], 'Turkish Grand Prix':['Turkish GP','GP di Turchia']
 };
 const gpName = m => { const g = GP[m] || [String(m).replace(/ Grand Prix$/, ' GP')]; return LANG === 'it' ? (g[1] || g[0]) : g[0]; };
 const gpYear = (m, y) => LANG === 'it' ? `${gpName(m)} ${y}` : `${y} ${gpName(m)}`;
@@ -510,7 +511,8 @@ const tname = c => TEAM_NAMES[c.constructorId] || c.name;
 const raceTime = r => new Date(r.date + 'T' + (r.time || '12:00:00Z'));
 const fmtDate = d => d.toLocaleDateString(t('locale'), {day:'numeric', month:'short'});
 async function j(path){ const r = await fetch(API + path); if(!r.ok) throw new Error(r.status); return (await r.json()).MRData; }
-let races=[], winners={}, lastStandings=null, RP=[];
+let races=[], prossimi=[], winners={},   // prossimi: gare dell'anno nuovo, dal nostro calendario, finche' Jolpica non lo pubblica
+     lastStandings=null, RP=[];
 
 // ---------------- la sessione: prossima o in diretta ----------------
 // Una sessione e' «in diretta» fra l'orario del calendario e la durata prevista + 15 minuti.
@@ -523,11 +525,11 @@ function sessionsOf(r){
 }
 function weekendNow(){       // il weekend in corso o il prossimo (finisce 4 ore dopo la partenza della gara)
   const now = Date.now();
-  for(const r of races){ const ss = sessionsOf(r); if(ss.length && ss[ss.length - 1].d + 4*3600e3 > now) return {r, ss}; }
+  for(const r of [...races, ...prossimi]){ const ss = sessionsOf(r); if(ss.length && ss[ss.length - 1].d + 4*3600e3 > now) return {r, ss}; }
   return null;
 }
 function sessNow(){
-  const now = Date.now(), all = races.flatMap(sessionsOf);
+  const now = Date.now(), all = [...races, ...prossimi].flatMap(sessionsOf);
   return {live: all.find(x => now >= x.d && now < x.d + ((DUR[x.s] || 60) + 15)*60e3) || null, next: all.find(x => x.d > now) || null};
 }
 function cdText(ms){
@@ -544,11 +546,12 @@ function cdText(ms){
 // Chiavi dei circuiti del cronometraggio F1: dal circuito di Jolpica e dal nome del GP dei replay (finche' replays.json
 // non porta circuitKey). Stesse tabelle dell'app.
 const JOL_KEY = {albert_park:10, shanghai:49, suzuka:46, bahrain:63, jeddah:149, miami:151, villeneuve:23, monaco:22, catalunya:15, red_bull_ring:19,
-  silverstone:2, spa:7, hungaroring:4, zandvoort:55, monza:39, baku:144, marina_bay:61, americas:9, rodriguez:65, interlagos:14, vegas:152, losail:150, yas_marina:70, imola:6};
+  silverstone:2, spa:7, hungaroring:4, zandvoort:55, monza:39, baku:144, marina_bay:61, americas:9, rodriguez:65, interlagos:14, vegas:152, losail:150, yas_marina:70, imola:6, madring:153, sepang:12, portimao:147, istanbul:59};
 const MEET_KEY = {'Australian Grand Prix':10, 'Chinese Grand Prix':49, 'Japanese Grand Prix':46, 'Bahrain Grand Prix':63, 'Saudi Arabian Grand Prix':149, 'Miami Grand Prix':151,
   'Canadian Grand Prix':23, 'Monaco Grand Prix':22, 'Barcelona Grand Prix':15, 'Austrian Grand Prix':19, 'British Grand Prix':2, 'Belgian Grand Prix':7, 'Hungarian Grand Prix':4,
   'Dutch Grand Prix':55, 'Italian Grand Prix':39, 'Azerbaijan Grand Prix':144, 'Singapore Grand Prix':61, 'United States Grand Prix':9, 'Mexico City Grand Prix':65, 'Mexican Grand Prix':65,
-  'São Paulo Grand Prix':14, 'Brazilian Grand Prix':14, 'Las Vegas Grand Prix':152, 'Qatar Grand Prix':150, 'Abu Dhabi Grand Prix':70, 'Emilia Romagna Grand Prix':6};
+  'São Paulo Grand Prix':14, 'Brazilian Grand Prix':14, 'Las Vegas Grand Prix':152, 'Qatar Grand Prix':150, 'Abu Dhabi Grand Prix':70, 'Emilia Romagna Grand Prix':6,
+  'Portuguese Grand Prix':147, 'Turkish Grand Prix':59};
 const rpKey = x => x.circuitKey != null ? +x.circuitKey : x.meeting === 'Spanish Grand Prix' ? (+x.year <= 2025 ? 15 : null) : (MEET_KEY[x.meeting] ?? null);   // GP di Spagna: Barcellona fino al 2025, Madrid dal 2026
 function lastRace(){
   return RP.filter(x => x && x.session === 'Race' && x.name).sort((a, b) => (Date.parse(b.start) || 0) - (Date.parse(a.start) || 0))[0] || null;
@@ -564,7 +567,7 @@ const rpUrl = (name, tab) => MOBILE ? `live/?replay=${encodeURIComponent(name)}`
 let topSig = '';
 function renderTop(){
   const {live, next} = sessNow(), b = $('band'), lr = demoRace();
-  topSig = [LANG, races.length, RP.length, live && live.d, next && next.d, NARROW()].join('|');
+  topSig = [LANG, races.length, prossimi.length, RP.length, live && live.d, next && next.d, NARROW()].join('|');
   // fascia
   b.classList.toggle('live', !!live);
   b.dataset.ev = live ? 'follow-live' : 'open-app-home';
@@ -736,6 +739,8 @@ async function main(){
     races = rt.RaceTable.Races;
     $('season').textContent = rt.RaceTable.season;
     for(const r of res.RaceTable.Races) winners[r.round] = r.Results[0];
+    if(!sessNow().next) try{ const q = await fetch(`risultati/circuito/calendario_${+rt.RaceTable.season + 1}.json`, {cache:'no-cache'});
+      if(q.ok) prossimi = (await q.json()).MRData.RaceTable.Races; }catch(e){}
     renderTop(); renderCal(); await renderMap();
   }catch(e){ $('cal').innerHTML = `<div class="err">${t('err_cal')}</div>`; renderTop(); }
   try{

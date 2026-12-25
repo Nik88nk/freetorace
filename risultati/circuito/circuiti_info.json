@@ -1,9 +1,9 @@
 {
  "formato": 1,
- "fonte": "formula1.com, pagina del GP 2026 (riquadro Circuit)",
- "creato": "2026-11-12T20:36:54+00:00",
- "calendario": 2026,
- "nota": "record = giro più veloce in gara (Fastest lap time di formula1.com); curve null: non pubblicato su formula1.com, numerazione ufficiale nel disegno MultiViewer",
+ "fonte": "formula1.com, pagina del GP 2027 (riquadro Circuit); fuori calendario: pagina 2026",
+ "creato": "2026-12-25T08:20:47+00:00",
+ "calendario": 2027,
+ "nota": "giri_calcolati: giri e distanza dalla regola FIA 2027 (290 km, Monaco 260), non ancora pubblicati da formula1.com. ultima = gara di riferimento per lo scarto fra via e traguardo. record = giro più veloce in gara (Fastest lap time); curve null: numerazione ufficiale nel disegno MultiViewer",
  "circuiti": {
   "10": {
    "nome": "Melbourne",
@@ -11,8 +11,8 @@
    "slug": "australia",
    "disputato_2026": true,
    "lunghezza_km": 5.278,
-   "giri": 58,
-   "distanza_km": 306.124,
+   "giri": 55,
+   "distanza_km": 290.29,
    "curve": null,
    "record": {
     "tempo": "1:19.813",
@@ -20,8 +20,18 @@
     "anno": 2024
    },
    "prima_edizione": 1996,
-   "fonte": "https://www.formula1.com/en/racing/2026/australia",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/australia",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.278,
+    "giri": 58,
+    "distanza_km": 306.124
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.0,
+   "giri_sprint": 19,
+   "in_calendario_2027": true
   },
   "49": {
    "nome": "Shanghai",
@@ -29,8 +39,8 @@
    "slug": "china",
    "disputato_2026": true,
    "lunghezza_km": 5.451,
-   "giri": 56,
-   "distanza_km": 305.066,
+   "giri": 54,
+   "distanza_km": 294.164,
    "curve": null,
    "record": {
     "tempo": "1:32.238",
@@ -38,8 +48,18 @@
     "anno": 2004
    },
    "prima_edizione": 2004,
-   "fonte": "https://www.formula1.com/en/racing/2026/china",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/china",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.451,
+    "giri": 56,
+    "distanza_km": 305.066
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.19,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "46": {
    "nome": "Suzuka",
@@ -47,8 +67,8 @@
    "slug": "japan",
    "disputato_2026": true,
    "lunghezza_km": 5.807,
-   "giri": 53,
-   "distanza_km": 307.471,
+   "giri": 50,
+   "distanza_km": 290.05,
    "curve": null,
    "record": {
     "tempo": "1:30.965",
@@ -56,38 +76,74 @@
     "anno": 2025
    },
    "prima_edizione": 1987,
-   "fonte": "https://www.formula1.com/en/racing/2026/japan",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/japan",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.807,
+    "giri": 53,
+    "distanza_km": 307.471
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.3,
+   "giri_sprint": 18,
+   "in_calendario_2027": true
   },
   "63": {
    "nome": "Sakhir",
    "gp": "Bahrain Grand Prix",
-   "slug": null,
+   "slug": "bahrain",
    "disputato_2026": false,
-   "lunghezza_km": null,
-   "giri": null,
-   "distanza_km": null,
+   "lunghezza_km": 5.412,
+   "giri": 54,
+   "distanza_km": 292.002,
    "curve": null,
-   "record": null,
-   "prima_edizione": null,
-   "fonte": null,
+   "record": {
+    "tempo": "1:31.447",
+    "pilota": "Pedro de la Rosa",
+    "anno": 2005
+   },
+   "prima_edizione": 2004,
+   "fonte": "https://www.formula1.com/en/racing/2027/bahrain",
    "fonte_curve": null,
-   "nota": "GP non in calendario 2026 (formula1.com: Bahrain e Arabia Saudita di aprile annullati; il Bahrain GP si corre a Kuala Lumpur)"
+   "ultima": {
+    "anno": 2025,
+    "lunghezza_km": 5.412,
+    "giri": 57,
+    "distanza_km": 308.238
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.246,
+   "giri_sprint": 19,
+   "in_calendario_2027": true
   },
   "149": {
    "nome": "Jeddah",
    "gp": "Saudi Arabian Grand Prix",
-   "slug": null,
+   "slug": "saudi-arabia",
    "disputato_2026": false,
-   "lunghezza_km": null,
-   "giri": null,
-   "distanza_km": null,
+   "lunghezza_km": 6.175,
+   "giri": 48,
+   "distanza_km": 296.15,
    "curve": null,
-   "record": null,
-   "prima_edizione": null,
-   "fonte": null,
+   "record": {
+    "tempo": "1:30.734",
+    "pilota": "Lewis Hamilton",
+    "anno": 2021
+   },
+   "prima_edizione": 2021,
+   "fonte": "https://www.formula1.com/en/racing/2027/saudi-arabia",
    "fonte_curve": null,
-   "nota": "GP non in calendario 2026 (formula1.com: Bahrain e Arabia Saudita di aprile annullati; il Bahrain GP si corre a Kuala Lumpur)"
+   "ultima": {
+    "anno": 2025,
+    "lunghezza_km": 6.174,
+    "giri": 50,
+    "distanza_km": 308.45
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.25,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "151": {
    "nome": "Miami",
@@ -95,8 +151,8 @@
    "slug": "miami",
    "disputato_2026": true,
    "lunghezza_km": 5.412,
-   "giri": 57,
-   "distanza_km": 308.326,
+   "giri": 54,
+   "distanza_km": 292.09,
    "curve": null,
    "record": {
     "tempo": "1:29.708",
@@ -104,8 +160,18 @@
     "anno": 2023
    },
    "prima_edizione": 2022,
-   "fonte": "https://www.formula1.com/en/racing/2026/miami",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/miami",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.412,
+    "giri": 57,
+    "distanza_km": 308.326
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.158,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "23": {
    "nome": "Montreal",
@@ -113,8 +179,8 @@
    "slug": "canada",
    "disputato_2026": true,
    "lunghezza_km": 4.361,
-   "giri": 70,
-   "distanza_km": 305.27,
+   "giri": 67,
+   "distanza_km": 292.187,
    "curve": null,
    "record": {
     "tempo": "1:13.078",
@@ -122,8 +188,18 @@
     "anno": 2019
    },
    "prima_edizione": 1978,
-   "fonte": "https://www.formula1.com/en/racing/2026/canada",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/canada",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 4.361,
+    "giri": 70,
+    "distanza_km": 305.27
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.0,
+   "giri_sprint": 23,
+   "in_calendario_2027": true
   },
   "22": {
    "nome": "Monte Carlo",
@@ -140,8 +216,18 @@
     "anno": 2021
    },
    "prima_edizione": 1950,
-   "fonte": "https://www.formula1.com/en/racing/2026/monaco",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/monaco",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 3.337,
+    "giri": 78,
+    "distanza_km": 260.286
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.0,
+   "giri_sprint": 30,
+   "in_calendario_2027": true
   },
   "15": {
    "nome": "Catalunya",
@@ -159,7 +245,8 @@
    },
    "prima_edizione": 1991,
    "fonte": "https://www.formula1.com/en/racing/2026/barcelona-catalunya",
-   "fonte_curve": null
+   "fonte_curve": null,
+   "in_calendario_2027": false
   },
   "19": {
    "nome": "Spielberg",
@@ -167,8 +254,8 @@
    "slug": "austria",
    "disputato_2026": true,
    "lunghezza_km": 4.326,
-   "giri": 71,
-   "distanza_km": 307.026,
+   "giri": 68,
+   "distanza_km": 294.048,
    "curve": null,
    "record": {
     "tempo": "1:07.924",
@@ -176,8 +263,18 @@
     "anno": 2025
    },
    "prima_edizione": 1970,
-   "fonte": "https://www.formula1.com/en/racing/2026/austria",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/austria",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 4.326,
+    "giri": 71,
+    "distanza_km": 307.026
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.12,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "2": {
    "nome": "Silverstone",
@@ -185,8 +282,8 @@
    "slug": "great-britain",
    "disputato_2026": true,
    "lunghezza_km": 5.891,
-   "giri": 52,
-   "distanza_km": 306.198,
+   "giri": 50,
+   "distanza_km": 294.416,
    "curve": null,
    "record": {
     "tempo": "1:27.097",
@@ -194,8 +291,18 @@
     "anno": 2020
    },
    "prima_edizione": 1950,
-   "fonte": "https://www.formula1.com/en/racing/2026/great-britain",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/great-britain",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.891,
+    "giri": 52,
+    "distanza_km": 306.198
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.134,
+   "giri_sprint": 17,
+   "in_calendario_2027": true
   },
   "7": {
    "nome": "Spa-Francorchamps",
@@ -203,8 +310,8 @@
    "slug": "belgium",
    "disputato_2026": true,
    "lunghezza_km": 7.004,
-   "giri": 44,
-   "distanza_km": 308.054,
+   "giri": 42,
+   "distanza_km": 294.046,
    "curve": null,
    "record": {
     "tempo": "1:44.701",
@@ -212,8 +319,18 @@
     "anno": 2024
    },
    "prima_edizione": 1950,
-   "fonte": "https://www.formula1.com/en/racing/2026/belgium",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/belgium",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 7.004,
+    "giri": 44,
+    "distanza_km": 308.054
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.122,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "4": {
    "nome": "Hungaroring",
@@ -221,8 +338,8 @@
    "slug": "hungary",
    "disputato_2026": true,
    "lunghezza_km": 4.381,
-   "giri": 70,
-   "distanza_km": 306.63,
+   "giri": 67,
+   "distanza_km": 293.487,
    "curve": null,
    "record": {
     "tempo": "1:16.627",
@@ -230,8 +347,18 @@
     "anno": 2020
    },
    "prima_edizione": 1986,
-   "fonte": "https://www.formula1.com/en/racing/2026/hungary",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/hungary",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 4.381,
+    "giri": 70,
+    "distanza_km": 306.63
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.04,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "55": {
    "nome": "Zandvoort",
@@ -249,7 +376,8 @@
    },
    "prima_edizione": 1952,
    "fonte": "https://www.formula1.com/en/racing/2026/netherlands",
-   "fonte_curve": null
+   "fonte_curve": null,
+   "in_calendario_2027": false
   },
   "39": {
    "nome": "Monza",
@@ -257,8 +385,8 @@
    "slug": "italy",
    "disputato_2026": true,
    "lunghezza_km": 5.793,
-   "giri": 53,
-   "distanza_km": 306.72,
+   "giri": 51,
+   "distanza_km": 295.134,
    "curve": null,
    "record": {
     "tempo": "1:20.901",
@@ -266,8 +394,18 @@
     "anno": 2025
    },
    "prima_edizione": 1950,
-   "fonte": "https://www.formula1.com/en/racing/2026/italy",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/italy",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.793,
+    "giri": 53,
+    "distanza_km": 306.72
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.309,
+   "giri_sprint": 18,
+   "in_calendario_2027": true
   },
   "153": {
    "nome": "Madring",
@@ -275,8 +413,8 @@
    "slug": "spain",
    "disputato_2026": true,
    "lunghezza_km": 5.414,
-   "giri": 57,
-   "distanza_km": 308.399,
+   "giri": 54,
+   "distanza_km": 292.157,
    "curve": null,
    "record": {
     "tempo": "1:35.587",
@@ -284,8 +422,18 @@
     "anno": 2026
    },
    "prima_edizione": 2026,
-   "fonte": "https://www.formula1.com/en/racing/2026/spain",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/spain",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.414,
+    "giri": 57,
+    "distanza_km": 308.399
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.199,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "144": {
    "nome": "Baku",
@@ -293,8 +441,8 @@
    "slug": "azerbaijan",
    "disputato_2026": true,
    "lunghezza_km": 6.003,
-   "giri": 51,
-   "distanza_km": 306.042,
+   "giri": 49,
+   "distanza_km": 294.036,
    "curve": null,
    "record": {
     "tempo": "1:43.009",
@@ -302,8 +450,18 @@
     "anno": 2019
    },
    "prima_edizione": 2016,
-   "fonte": "https://www.formula1.com/en/racing/2026/azerbaijan",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/azerbaijan",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 6.003,
+    "giri": 51,
+    "distanza_km": 306.042
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.111,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "12": {
    "nome": "Kuala Lumpur",
@@ -322,7 +480,8 @@
    "prima_edizione": 1999,
    "fonte": "https://www.formula1.com/en/racing/2026/bahrain",
    "fonte_curve": null,
-   "nota": "Bahrain Grand Prix 2026 corso a Kuala Lumpur (Sepang): dati del circuito di Sepang"
+   "nota": "Bahrain Grand Prix 2026 corso a Kuala Lumpur (Sepang): dati del circuito di Sepang",
+   "in_calendario_2027": false
   },
   "61": {
    "nome": "Singapore",
@@ -330,8 +489,8 @@
    "slug": "singapore",
    "disputato_2026": true,
    "lunghezza_km": 4.927,
-   "giri": 62,
-   "distanza_km": 305.337,
+   "giri": 59,
+   "distanza_km": 290.556,
    "curve": null,
    "record": {
     "tempo": "1:33.808",
@@ -339,8 +498,18 @@
     "anno": 2025
    },
    "prima_edizione": 2008,
-   "fonte": "https://www.formula1.com/en/racing/2026/singapore",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/singapore",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 4.927,
+    "giri": 62,
+    "distanza_km": 305.337
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.137,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "9": {
    "nome": "Austin",
@@ -348,8 +517,8 @@
    "slug": "united-states",
    "disputato_2026": true,
    "lunghezza_km": 5.513,
-   "giri": 56,
-   "distanza_km": 308.432,
+   "giri": 53,
+   "distanza_km": 291.893,
    "curve": null,
    "record": {
     "tempo": "1:36.169",
@@ -357,8 +526,18 @@
     "anno": 2019
    },
    "prima_edizione": 2012,
-   "fonte": "https://www.formula1.com/en/racing/2026/united-states",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/united-states",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.513,
+    "giri": 56,
+    "distanza_km": 308.432
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.296,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "65": {
    "nome": "Mexico City",
@@ -366,8 +545,8 @@
    "slug": "mexico",
    "disputato_2026": true,
    "lunghezza_km": 4.304,
-   "giri": 71,
-   "distanza_km": 305.354,
+   "giri": 68,
+   "distanza_km": 292.442,
    "curve": null,
    "record": {
     "tempo": "1:17.774",
@@ -375,17 +554,27 @@
     "anno": 2021
    },
    "prima_edizione": 1963,
-   "fonte": "https://www.formula1.com/en/racing/2026/mexico",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/mexico",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 4.304,
+    "giri": 71,
+    "distanza_km": 305.354
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.23,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "14": {
    "nome": "Interlagos",
-   "gp": "São Paulo Grand Prix",
+   "gp": "Brazilian Grand Prix",
    "slug": "brazil",
    "disputato_2026": true,
    "lunghezza_km": 4.309,
-   "giri": 71,
-   "distanza_km": 305.879,
+   "giri": 68,
+   "distanza_km": 292.952,
    "curve": null,
    "record": {
     "tempo": "1:10.540",
@@ -393,8 +582,18 @@
     "anno": 2018
    },
    "prima_edizione": 1973,
-   "fonte": "https://www.formula1.com/en/racing/2026/brazil",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/brazil",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 4.309,
+    "giri": 71,
+    "distanza_km": 305.879
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.06,
+   "giri_sprint": 24,
+   "in_calendario_2027": true
   },
   "152": {
    "nome": "Las Vegas",
@@ -402,8 +601,8 @@
    "slug": "las-vegas",
    "disputato_2026": true,
    "lunghezza_km": 6.201,
-   "giri": 50,
-   "distanza_km": 309.958,
+   "giri": 47,
+   "distanza_km": 291.355,
    "curve": null,
    "record": {
     "tempo": "1:33.365",
@@ -411,8 +610,18 @@
     "anno": 2025
    },
    "prima_edizione": 2023,
-   "fonte": "https://www.formula1.com/en/racing/2026/las-vegas",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/las-vegas",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 6.201,
+    "giri": 50,
+    "distanza_km": 309.958
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.092,
+   "giri_sprint": null,
+   "in_calendario_2027": true
   },
   "150": {
    "nome": "Lusail",
@@ -420,8 +629,8 @@
    "slug": "qatar",
    "disputato_2026": true,
    "lunghezza_km": 5.419,
-   "giri": 57,
-   "distanza_km": 308.611,
+   "giri": 54,
+   "distanza_km": 292.354,
    "curve": null,
    "record": {
     "tempo": "1:22.384",
@@ -429,8 +638,18 @@
     "anno": 2024
    },
    "prima_edizione": 2021,
-   "fonte": "https://www.formula1.com/en/racing/2026/qatar",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/qatar",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.419,
+    "giri": 57,
+    "distanza_km": 308.611
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.272,
+   "giri_sprint": 19,
+   "in_calendario_2027": true
   },
   "70": {
    "nome": "Yas Marina Circuit",
@@ -438,8 +657,8 @@
    "slug": "united-arab-emirates",
    "disputato_2026": true,
    "lunghezza_km": 5.281,
-   "giri": 58,
-   "distanza_km": 306.188,
+   "giri": 55,
+   "distanza_km": 290.345,
    "curve": null,
    "record": {
     "tempo": "1:25.637",
@@ -447,8 +666,74 @@
     "anno": 2024
    },
    "prima_edizione": 2009,
-   "fonte": "https://www.formula1.com/en/racing/2026/united-arab-emirates",
-   "fonte_curve": null
+   "fonte": "https://www.formula1.com/en/racing/2027/united-arab-emirates",
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2026,
+    "lunghezza_km": 5.281,
+    "giri": 58,
+    "distanza_km": 306.188
+   },
+   "giri_calcolati": true,
+   "scarto_km": 0.11,
+   "giri_sprint": 19,
+   "in_calendario_2027": true
+  },
+  "147": {
+   "nome": "Portimão",
+   "gp": "Portuguese Grand Prix",
+   "slug": "portugal",
+   "disputato_2026": false,
+   "curve": null,
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2021,
+    "lunghezza_km": 4.653,
+    "giri": 66,
+    "distanza_km": 306.826
+   },
+   "fonte": "https://www.formula1.com/en/racing/2027/portugal",
+   "lunghezza_km": 4.653,
+   "giri": 63,
+   "distanza_km": 292.867,
+   "giri_calcolati": true,
+   "scarto_km": 0.272,
+   "giri_sprint": null,
+   "record": {
+    "tempo": "1:18.750",
+    "pilota": "Lewis Hamilton",
+    "anno": 2020
+   },
+   "prima_edizione": 2020,
+   "in_calendario_2027": true
+  },
+  "59": {
+   "nome": "Istanbul",
+   "gp": "Turkish Grand Prix",
+   "slug": "turkey",
+   "disputato_2026": false,
+   "curve": null,
+   "fonte_curve": null,
+   "ultima": {
+    "anno": 2021,
+    "lunghezza_km": 5.338,
+    "giri": 58,
+    "distanza_km": 309.396
+   },
+   "fonte": "https://www.formula1.com/en/racing/2027/turkey",
+   "lunghezza_km": 5.338,
+   "giri": 55,
+   "distanza_km": 293.382,
+   "giri_calcolati": true,
+   "scarto_km": 0.208,
+   "giri_sprint": null,
+   "record": {
+    "tempo": "1:24.770",
+    "pilota": "Juan Pablo Montoya",
+    "anno": 2005
+   },
+   "prima_edizione": 2005,
+   "in_calendario_2027": true
   }
  }
 }
