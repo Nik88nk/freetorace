@@ -739,7 +739,7 @@ async function main(){
     races = rt.RaceTable.Races;
     $('season').textContent = rt.RaceTable.season;
     for(const r of res.RaceTable.Races) winners[r.round] = r.Results[0];
-    if(!sessNow().next) try{ const q = await fetch(`risultati/circuito/calendario_${+rt.RaceTable.season + 1}.json`, {cache:'no-cache'});
+    if(!sessNow().next) try{ const q = await fetch(`risultati/circuito/calendario_${+rt.RaceTable.season + (races.length ? 1 : 0)}.json`, {cache:'no-cache'});
       if(q.ok) prossimi = (await q.json()).MRData.RaceTable.Races; }catch(e){}
     renderTop(); renderCal(); await renderMap();
   }catch(e){ $('cal').innerHTML = `<div class="err">${t('err_cal')}</div>`; renderTop(); }

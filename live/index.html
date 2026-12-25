@@ -595,7 +595,7 @@ const DEMO = new URLSearchParams(location.search).has('demo') || !!REPLAY;   // 
 // Il sito dice ai browser di tenere la pagina fino a 10 minuti e le icone sulla schermata Home anche di piu':
 // all'apertura, e tornando all'app dopo un po', si chiede al sito la versione attuale (senza memoria) e,
 // se e' cambiata, si ricarica con ?v=<versione>, un indirizzo nuovo che il telefono non ha in memoria.
-const BUILD = '20261225-092144';
+const BUILD = '20261225-095850';
 async function checkBuild(){
   try{
     const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
@@ -1927,7 +1927,7 @@ async function loadNext(){
       wk.sessions.sort((a,b)=>a.d-b.d); wks.push(wk); } };
     leggi(r.MRData.RaceTable.Races);
     // stagione finita e Jolpica senza l'anno nuovo (25.12.2026): il calendario pubblicato da noi (strumenti/calendario.py, OpenF1)
-    if(!out.length) try{ const y = Math.max(...wks.map(w => w.year)) + 1, q = await fetch(`../risultati/circuito/calendario_${y}.json`, {cache:'no-cache'});
+    if(!out.length) try{ const y = wks.length ? Math.max(...wks.map(w => w.year)) + 1 : +r.MRData.RaceTable.season || new Date().getFullYear(), q = await fetch(`../risultati/circuito/calendario_${y}.json`, {cache:'no-cache'});
       if(q.ok) leggi((await q.json()).MRData.RaceTable.Races); }catch(e){}
     WKS = wks;
     WDC.races = r.MRData.RaceTable.Races.length;
