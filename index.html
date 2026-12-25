@@ -194,6 +194,7 @@ section.latest{padding:22px 0}
 .race .w small{display:block;color:var(--dim);font-weight:400}
 .race.nextr{border-color:var(--accent)}
 .race.done{opacity:.85}
+.race .spr{display:inline-block;background:rgba(255,209,46,.14);color:#ffd12e;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:1px}
 .calacts{margin-top:12px}
 
 /* classifiche */
@@ -382,10 +383,10 @@ const T = {
   share_txt:'Free to Race: free F1 live timing, track map and race strategy. Open it on your PC to get the Windows program:',
   appBar:'Free to Race · replay · Mexico City Grand Prix', open:'Open this tab →', src:'real app footage',
   lat_h:'Latest sessions', lat_all:'All 2026 results, session by session →', lat_pole:'Pole', lat_winner:'Winner', lat_fastest:'Fastest',
-  s_h:'Season', s_sub:'The calendar on the map, with the winners of the races already run.',
+  s_h:'Season', s_sub:'The calendar on the map, with the winners of the races already run.', s_new:(n,s)=>`${n} races, ${s} of them with a Sprint. Dates are the whole weekend.`,
   lg_done:'run', lg_next:'next', lg_todo:'to come', add_cal:'📅 Add this weekend to your calendar',
   winner:'winner', nextw:'next', winner_l:'Winner',
-  st_h:'Standings', after:(r,n)=>`After round ${r} of ${n}.`, drivers:'Drivers', constructors:'Constructors',
+  st_h:'Standings', after:(r,n)=>`After round ${r} of ${n}.`, st_fin:y=>`Final ${y} standings.`, drivers:'Drivers', constructors:'Constructors',
   th_drv:'Driver', th_team:'Team', th_wins:'Wins', th_pts:'Points',
   err_cal:'Calendar not available right now.', err_st:'Standings not available right now.', loading:'Loading…',
   fb_h:'Free to Race is a work in progress 🛠️',
@@ -428,10 +429,10 @@ const T = {
   share_txt:'Free to Race: tempi F1 in diretta, mappa della pista e strategia, gratis. Aprilo sul PC per avere il programma per Windows:',
   appBar:'Free to Race · replay · Gran Premio del Messico', open:'Apri questa scheda →', src:'ripresa vera dell’app',
   lat_h:'Ultime sessioni', lat_all:'Tutti i risultati 2026, sessione per sessione →', lat_pole:'Pole', lat_winner:'Vincitore', lat_fastest:'Il più veloce',
-  s_h:'Il mondiale', s_sub:'Calendario sulla mappa, con i vincitori delle gare già corse.',
+  s_h:'Il mondiale', s_sub:'Calendario sulla mappa, con i vincitori delle gare già corse.', s_new:(n,s)=>`${n} gare, ${s} con la Sprint. Le date sono quelle di tutto il weekend.`,
   lg_done:'già corsa', lg_next:'prossima', lg_todo:'da correre', add_cal:'📅 Aggiungi il weekend al calendario',
   winner:'vincitore', nextw:'prossima', winner_l:'Vincitore',
-  st_h:'Classifiche', after:(r,n)=>`Dopo il round ${r} di ${n}.`, drivers:'Piloti', constructors:'Costruttori',
+  st_h:'Classifiche', after:(r,n)=>`Dopo il round ${r} di ${n}.`, st_fin:y=>`Classifiche finali ${y}.`, drivers:'Piloti', constructors:'Costruttori',
   th_drv:'Pilota', th_team:'Squadra', th_wins:'Vittorie', th_pts:'Punti',
   err_cal:'Calendario non disponibile adesso.', err_st:'Classifiche non disponibili adesso.', loading:'Carico…',
   fb_h:'Free to Race è un work in progress 🛠️',
@@ -495,7 +496,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e => { const v = t(e.dataset.i); if(typeof v === 'string') e.innerHTML = v; });
   document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
   renderTop(); renderTabs(); renderLatest();
-  if(races.length) renderCal();
+  if(calR().length) renderCal();
   if(lastStandings) renderStandings(...lastStandings);
   else $('drivers').innerHTML = `<tr><td colspan="6" class="err">${t('loading')}</td></tr>`;
 }
@@ -511,7 +512,7 @@ const tname = c => TEAM_NAMES[c.constructorId] || c.name;
 const raceTime = r => new Date(r.date + 'T' + (r.time || '12:00:00Z'));
 const fmtDate = d => d.toLocaleDateString(t('locale'), {day:'numeric', month:'short'});
 async function j(path){ const r = await fetch(API + path); if(!r.ok) throw new Error(r.status); return (await r.json()).MRData; }
-let races=[], prossimi=[], winners={},   // prossimi: gare dell'anno nuovo, dal nostro calendario, finche' Jolpica non lo pubblica
+let races=[], prossimi=[], stFin=false, winners={},   // prossimi: gare dell'anno nuovo, dal nostro calendario, finche' Jolpica non lo pubblica
      lastStandings=null, RP=[];
 
 // ---------------- la sessione: prossima o in diretta ----------------
@@ -680,13 +681,22 @@ function addCalendar(){
   a.download = r.raceName.replace(/[^\w]+/g,'_') + '.ics';
   document.body.appendChild(a); a.click(); a.remove();
 }
-function nextRace(){ const now = new Date(); return races.find(r => raceTime(r) > now); }
+// calendario mostrato: l'anno nuovo appena c'e' (il nostro, finche' Jolpica non lo pubblica), senza i vincitori dell'anno finito
+const calR = () => prossimi.length ? prossimi : races, calW = r => prossimi.length ? null : winners[r.round];
+const rName = r => LANG === 'it' ? gpName(r.raceName) : r.raceName.replace(' Grand Prix', '');
+function wkDates(r){                       // «12–14 mar», «30 lug – 1 ago»
+  const ss = sessionsOf(r), a = new Date(ss[0].d), b = new Date(ss[ss.length - 1].d);
+  return a.getMonth() === b.getMonth() ? (LANG === 'it' ? `${a.getDate()}–${fmtDate(b)}` : fmtDate(b).replace(/\d+/, `${a.getDate()}–${b.getDate()}`)) : `${fmtDate(a)} – ${fmtDate(b)}`;
+}
+function nextRace(){ const now = new Date(); return calR().find(r => raceTime(r) > now); }
 function renderCal(){
-  const nx = nextRace();
-  $('cal').innerHTML = races.map(r => {
-    const w = winners[r.round], done = !!w, isNext = nx && nx.round===r.round;
-    const right = done ? `<b style="color:${col(w.Constructor.constructorId)}">${esc(w.Driver.code||w.Driver.familyName)}</b><small>${t('winner')}</small>` : `<span class="tn">${fmtDate(raceTime(r))}</span><small>${isNext?t('nextw'):''}</small>`;
-    return `<div class="race ${done?'done':''} ${isNext?'nextr':''}"><span class="r">${r.round}</span><span class="n">${esc(r.raceName.replace(' Grand Prix',''))}<small>${esc(r.Circuit.Location.locality)} · ${fmtDate(raceTime(r))}</small></span><span class="w">${right}</span></div>`;
+  const nx = nextRace(), R = calR(), nuovo = !Object.keys(winners).length || prossimi.length;
+  $('season').textContent = R[0] ? R[0].season : '';
+  if(nuovo) document.querySelector('#season-sec .sub').textContent = t('s_new')(R.length, R.filter(r => r.Sprint).length);
+  $('cal').innerHTML = R.map(r => {
+    const w = calW(r), done = !!w, isNext = nx && nx.round===r.round;
+    const right = done ? `<b style="color:${col(w.Constructor.constructorId)}">${esc(w.Driver.code||w.Driver.familyName)}</b><small>${t('winner')}</small>` : `<span class="tn">${wkDates(r)}</span><small>${isNext?t('nextw'):''}</small>`;
+    return `<div class="race ${done?'done':''} ${isNext?'nextr':''}"><span class="r">${r.round}</span><span class="n">${esc(rName(r))}${r.Sprint ? '<span class="spr">Sprint</span>' : ''}<small>${esc(r.Circuit.Location.locality)}${done ? ' · ' + fmtDate(raceTime(r)) : ''}</small></span><span class="w">${right}</span></div>`;
   }).join('');
 }
 async function renderMap(){
@@ -700,18 +710,18 @@ async function renderMap(){
   svg.append('path').attr('d', path(d3.geoGraticule10())).attr('fill','none').attr('stroke','#161b23');
   svg.append('g').selectAll('path').data(land.features).join('path').attr('d', path).attr('fill','#1d232d').attr('stroke','#2a313d').attr('stroke-width',.5);
   const nx = nextRace(), tip = $('tip');
-  const pts = races.map(r => proj([+r.Circuit.Location.long, +r.Circuit.Location.lat]));
+  const pts = calR().map(r => proj([+r.Circuit.Location.long, +r.Circuit.Location.lat]));
   svg.append('path').attr('d', d3.line().curve(d3.curveCatmullRom)(pts)).attr('fill','none').attr('stroke','rgba(225,6,0,.25)').attr('stroke-width',1.2).attr('stroke-dasharray','4 4');
-  const g = svg.append('g').selectAll('g').data(races).join('g').attr('transform', (r,i) => `translate(${pts[i][0]},${pts[i][1]})`).style('cursor','pointer');
+  const g = svg.append('g').selectAll('g').data(calR()).join('g').attr('transform', (r,i) => `translate(${pts[i][0]},${pts[i][1]})`).style('cursor','pointer');
   g.each(function(r){
-    const s = d3.select(this), done = !!winners[r.round], isNext = nx && nx.round===r.round;
+    const s = d3.select(this), done = !!calW(r), isNext = nx && nx.round===r.round;
     if(isNext){ s.append('circle').attr('r',14).attr('fill','rgba(225,6,0,.25)').append('animate').attr('attributeName','r').attr('values','8;18;8').attr('dur','2s').attr('repeatCount','indefinite'); }
     s.append('circle').attr('r', isNext?7:5.5).attr('fill', isNext?'#e10600': done?'#5d6577':'#0b0d12').attr('stroke', done&&!isNext?'none':isNext?'#fff':'#8b94a7').attr('stroke-width', isNext?2:1.6);
     s.append('text').text(r.round).attr('x', 9).attr('y', 4).attr('fill', isNext?'#fff':'#8b94a7').attr('font-size', 11).attr('font-weight', 700).attr('font-family','Titillium Web');
   });
   g.on('mousemove', (ev, r) => {
-    const w = winners[r.round], box = $('map').getBoundingClientRect();
-    tip.innerHTML = `<b>${r.round}. ${esc(r.raceName)}</b>${esc(r.Circuit.circuitName)}<br><span class="dim">${raceTime(r).toLocaleDateString(t('locale'),{day:'numeric',month:'long',year:'numeric'})}</span>` +
+    const w = calW(r), box = $('map').getBoundingClientRect();
+    tip.innerHTML = `<b>${r.round}. ${esc(LANG === 'it' ? gpName(r.raceName) : r.raceName)}${r.Sprint ? ' · Sprint' : ''}</b>${esc(r.Circuit.circuitName)}<br><span class="dim">${raceTime(r).toLocaleDateString(t('locale'),{day:'numeric',month:'long',year:'numeric'})}</span>` +
       (w ? `<br>${t('winner_l')}: <b style="display:inline;color:${col(w.Constructor.constructorId)}">${esc(w.Driver.givenName)} ${esc(w.Driver.familyName)}</b> · ${esc(tname(w.Constructor))}` : '');
     tip.style.display = 'block';
     const x = ev.clientX - box.left, y = ev.clientY - box.top;
@@ -719,7 +729,7 @@ async function renderMap(){
   }).on('mouseleave', () => tip.style.display = 'none');
 }
 function renderStandings(dl, cl){
-  if(dl) $('afterRound').textContent = t('after')(dl.round, races.length || '?');
+  if(dl) $('afterRound').textContent = stFin || prossimi.length ? t('st_fin')(dl.season) : t('after')(dl.round, races.length || '?');
   const D = dl ? dl.DriverStandings : [], C = cl ? cl.ConstructorStandings : [];
   $('drivers').innerHTML = D.map(d => { const c = d.Constructors[d.Constructors.length-1];
     return `<tr><td class="p">${d.positionText}</td><td class="bar"><i style="background:${col(c.constructorId)}"></i></td>
@@ -737,14 +747,16 @@ async function main(){
   try{
     const [rt, res] = await Promise.all([j('.json?limit=40'), j('/results/1.json?limit=100')]);
     races = rt.RaceTable.Races;
-    $('season').textContent = rt.RaceTable.season;
     for(const r of res.RaceTable.Races) winners[r.round] = r.Results[0];
     if(!sessNow().next) try{ const q = await fetch(`risultati/circuito/calendario_${+rt.RaceTable.season + (races.length ? 1 : 0)}.json`, {cache:'no-cache'});
       if(q.ok) prossimi = (await q.json()).MRData.RaceTable.Races; }catch(e){}
     renderTop(); renderCal(); await renderMap();
   }catch(e){ $('cal').innerHTML = `<div class="err">${t('err_cal')}</div>`; renderTop(); }
   try{
-    const [ds, cs] = await Promise.all([j('/driverstandings.json?limit=40'), j('/constructorstandings.json?limit=20')]);
+    let [ds, cs] = await Promise.all([j('/driverstandings.json?limit=40'), j('/constructorstandings.json?limit=20')]);
+    if(!ds.StandingsTable.StandingsLists.length){      // stagione nuova senza gare: restano le classifiche finali dell'anno prima
+      const y = +ds.StandingsTable.season - 1, g = async k => (await (await fetch(`https://api.jolpi.ca/ergast/f1/${y}/${k}`)).json()).MRData;
+      [ds, cs] = await Promise.all([g('driverstandings.json?limit=40'), g('constructorstandings.json?limit=20')]); stFin = true; }
     lastStandings = [ds.StandingsTable.StandingsLists[0], cs.StandingsTable.StandingsLists[0]];
     renderStandings(...lastStandings);
   }catch(e){ $('drivers').innerHTML = `<tr><td colspan="6" class="err">${t('err_st')}</td></tr>`; }
